@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">StemLedger</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free_upgrade">Upgrade Pro</string>
+    <string name="tab_recipes">Recipes</string>
+    <string name="tab_wholesale">Wholesale</string>
+    <string name="tab_cooler">Cooler</string>
+    <string name="tab_studio">Studio</string>
+
+    <string name="widget_cooler_header">COOLER PULL</string>
+    <string name="widget_bunches_progress">%1$d / %2$d bunches packed</string>
+    <string name="widget_remaining_varieties">%1$d left</string>
+    <string name="widget_description">Track wholesale flower bunches packed in the studio cooler.</string>
+
+    <string name="shortcut_new_recipe_short">New Recipe</string>
+    <string name="shortcut_new_recipe_long">Add arrangement recipe</string>
+    <string name="shortcut_cooler_short">Cooler Pull</string>
+    <string name="shortcut_cooler_long">Open cooler pull checklist</string>
+
+    <string name="a11y_bunch_surplus_canvas">Bunch surplus chart: %1$d net stems, %2$d waste buffer stems, %3$d surplus stems across %4$d whole bunches</string>
+    <string name="canvas_bunches_badge">%1$d bunches</string>
+    <string name="canvas_title">Bunch &amp; Surplus Ring</string>
+    <string name="legend_net_stems">Net recipe stems</string>
+    <string name="legend_waste_buffer">Shrinkage buffer</string>
+    <string name="legend_bunch_surplus">Whole-bunch surplus</string>
+    <string name="canvas_allocation_bar_label">Tap a stem slice to inspect whole-bunch surplus</string>
+    <string name="canvas_inspection_detail">%1$d bunches × %2$d stems = %3$d ordered (%4$d net + %5$d buffer + %6$d surplus)</string>
+
+    <string name="floating_bar_empty">Add an arrangement recipe to compute wholesale bunches</string>
+    <string name="floating_bar_bunches_surplus">%1$d bunches • +%2$d surplus</string>
+    <string name="floating_bar_quote_total">Retail quote $%1$s</string>
+    <string name="floating_bar_cooler_progress">Cooler %1$d/%2$d</string>
+
+    <string name="action_new_recipe">New Recipe</string>
+    <string name="action_add_variety">Add Stem</string>
+    <string name="empty_recipes_title">Your Recipe Workbench Is Empty</string>
+    <string name="empty_recipes_body">Create a bridal bouquet, centerpiece, or ceremony installation to calculate wholesale bunches automatically.</string>
+    <string name="recipe_card_meta">%1$d× qty • %2$d stems • $%3$s hardgoods</string>
+    <string name="a11y_expand_recipe">Expand or collapse recipe stems</string>
+    <string name="recipe_arrangement_qty_label">Arrangement quantity</string>
+    <string name="a11y_decrease_qty">Decrease arrangement quantity</string>
+    <string name="a11y_increase_qty">Increase arrangement quantity</string>
+    <string name="recipe_line_total_stems">%1$d / unit • %2$d total stems</string>
+    <string name="a11y_decrease_stems">Decrease stems per arrangement</string>
+    <string name="a11y_increase_stems">Increase stems per arrangement</string>
+    <string name="action_add_stem_line">Add Stem Line</string>
+    <string name="a11y_delete_recipe">Delete arrangement recipe</string>
+
+    <string name="dialog_new_recipe_title">New Arrangement Recipe</string>
+    <string name="field_recipe_title">Arrangement Name</string>
+    <string name="field_recipe_category">Category</string>
+    <string name="field_arrangement_qty">Quantity</string>
+    <string name="field_hardgoods_cost">Hardgoods ($)</string>
+    <string name="field_starter_stem_label">Starter stem variety</string>
+    <string name="field_stems_per_unit">Stems per unit</string>
+    <string name="action_save_recipe">Save Recipe</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="dialog_add_stem_prompt">Choose a stem variety and stems per arrangement:</string>
+    <string name="action_add">Add</string>
+    <string name="dialog_new_variety_title">Add Wholesale Stem</string>
+    <string name="field_variety_name">Stem Variety Name</string>
+    <string name="field_bunch_size">Bunch Size</string>
+    <string name="field_bunch_cost">Bunch Cost ($)</string>
+    <string name="action_save">Save</string>
+
+    <string name="wholesale_empty_state">No active event selected. Create an event or recipe first.</string>
+    <string name="wholesale_engine_title">Markup &amp; Shrinkage Engine</string>
+    <string name="slider_waste_pct">Shrinkage &amp; Waste Buffer: %1$d%%</string>
+    <string name="slider_floral_markup">Floral Markup: %1$sx</string>
+    <string name="slider_hardgoods_markup">Hardgoods Markup: %1$sx</string>
+    <string name="slider_labor_pct">Design &amp; Prep Labor: %1$d%%</string>
+    <string name="quote_floral_retail">Floral Retail Subtotal</string>
+    <string name="quote_hardgoods_retail">Hardgoods Retail Subtotal</string>
+    <string name="quote_labor_fee">Studio Labor Fee</string>
+    <string name="quote_strike_fee">Delivery &amp; Strike Fee</string>
+    <string name="quote_grand_total">Client Retail Quote</string>
+    <string name="quote_margin_note">Wholesale outlay $%1$s • Gross margin %2$s%%</string>
+    <string name="action_share_order">Share Order</string>
+    <string name="action_export_csv">Export CSV</string>
+    <string name="wholesale_ledger_heading">Wholesale Bunch Ledger</string>
+    <string name="wholesale_row_detail">%1$d net + %2$d buffer • %3$d/bunch • +%4$d surplus</string>
+    <string name="wholesale_row_bunches">%1$d bunches</string>
+
+    <string name="cooler_header_title">Walk-In Cooler Pull List</string>
+    <string name="cooler_progress_detail">%1$d/%2$d bunches packed • %3$d/%4$d stems</string>
+    <string name="action_reset">Reset</string>
+    <string name="cooler_filter_all">All Stems</string>
+    <string name="cooler_filter_remaining">Unpacked Only</string>
+    <string name="cooler_all_packed_or_empty">All bunches packed or no stems scheduled yet.</string>
+    <string name="cooler_tone_group_header">%1$s (%2$d/%3$d bunches)</string>
+    <string name="a11y_toggle_cooler_packed">Toggle cooler bunch packed status</string>
+    <string name="cooler_item_detail">%1$d× bunches (%2$d/bn = %3$d stems) • +%4$d surplus</string>
+
+    <string name="paywall_title">StemLedger Studio Pro</string>
+    <string name="paywall_subtitle">Unlock Gemini 2.5 Flash invoice &amp; moodboard parsing, branded Client &amp; Cooler PDFs, multi-event archives, and Google Cloud Sync.</string>
+    <string name="paywall_pending_notice">Your Google Play purchase is pending confirmation and will unlock automatically once settled.</string>
+    <string name="paywall_best_value">BEST VALUE</string>
+    <string name="action_restore_purchases">Restore Purchases</string>
+    <string name="action_close">Close</string>
+    <string name="debug_pro_preview_title">Test Mode: Pro Preview</string>
+    <string name="debug_pro_preview_subtitle">Debug-only switch to preview Pro workflows offline without Play checkout.</string>
+
+    <string name="studio_events_title">Wedding &amp; Event Projects</string>
+    <string name="action_new_event">New Event</string>
+    <string name="action_new_event_pro">New Event (Pro)</string>
+    <string name="studio_pdf_title">Branded Studio PDFs</string>
+    <string name="studio_pdf_subtitle_pro">Generate client-ready floral proposals and studio cooler pull sheets offline.</string>
+    <string name="studio_pdf_subtitle_free">Upgrade to Pro to export branded Client Proposal and Cooler Pull PDFs.</string>
+    <string name="action_proposal_pdf">Proposal PDF</string>
+    <string name="action_cooler_pdf">Cooler PDF</string>
+    <string name="studio_ai_title">Gemini Floral Parser</string>
+    <string name="studio_ai_subtitle">Extract wholesaler invoice stem pricing or generate seasonal substitutions from an inspiration photo.</string>
+    <string name="action_ai_invoice">Invoice PDF/Img</string>
+    <string name="action_ai_moodboard">Moodboard Photo</string>
+    <string name="action_ai_sample_preview">Preview Studio Sample</string>
+    <string name="action_import_ai_stems">Add Stems to Catalog</string>
+    <string name="studio_sync_title">Google Cloud Backup</string>
+    <string name="studio_sync_offline_note">Optional Google Sign-In syncs events, recipes, and stem prices across studio devices.</string>
+    <string name="action_google_sign_in">Google Sign-In</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="action_sync_now">Sync Now</string>
+    <string name="studio_settings_title">Backups &amp; Studio Settings</string>
+    <string name="action_export_json">Backup JSON</string>
+    <string name="action_restore_json">Restore JSON</string>
+    <string name="setting_dynamic_color">Use Material You Dynamic Color</string>
+    <string name="pro_status_active">Studio Pro Active — Manage Plan</string>
+    <string name="action_upgrade_pro">Upgrade to Studio Pro</string>
+    <string name="dialog_new_event_title">New Event Project</string>
+    <string name="field_event_name">Event Name</string>
+    <string name="field_client_name">Client Couple / Host</string>
+    <string name="field_event_date">Event Date</string>
+</resources>

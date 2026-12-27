@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free_upgrade">Pro freischalten</string>
+    <string name="tab_recipes">Rezepte</string>
+    <string name="tab_wholesale">Großhandel</string>
+    <string name="tab_cooler">Kühler</string>
+    <string name="tab_studio">Studio</string>
+
+    <string name="widget_cooler_header">KÜHLER-KOMMISSIONIERUNG</string>
+    <string name="widget_bunches_progress">%1$d / %2$d Bunde gepackt</string>
+    <string name="widget_remaining_varieties">%1$d übrig</string>
+    <string name="widget_description">Verfolgen Sie im Studiokühler gepackte Großhandels-Blumenbunde.</string>
+
+    <string name="shortcut_new_recipe_short">Neues Rezept</string>
+    <string name="shortcut_new_recipe_long">Arrangements-Rezept hinzufügen</string>
+    <string name="shortcut_cooler_short">Kühler-Putz</string>
+    <string name="shortcut_cooler_long">Kühler-Kommissionierliste öffnen</string>
+
+    <string name="a11y_bunch_surplus_canvas">Bunde-Überschuss-Diagramm: %1$d Netto-Stiele, %2$d Verderb-Pufferstiele, %3$d Überschuss-Stiele über %4$d ganze Bunde</string>
+    <string name="canvas_bunches_badge">%1$d Bunde</string>
+    <string name="canvas_title">Stiel- &amp; Überschuss-Ring</string>
+    <string name="legend_net_stems">Netto-Rezeptstiele</string>
+    <string name="legend_waste_buffer">Schwundpuffer</string>
+    <string name="legend_bunch_surplus">Ganzbund-Überschuss</string>
+    <string name="canvas_allocation_bar_label">Tippen Sie auf ein Stielschnittchen, um den Ganzbund-Überschuss zu prüfen</string>
+    <string name="canvas_inspection_detail">%1$d Bunde × %2$d Stiele = %3$d bestellt (%4$d Netto + %5$d Puffer + %6$d Überschuss)</string>
+
+    <string name="floating_bar_empty">Fügen Sie ein Arrangement-Rezept hinzu, um Großhandelsbunde zu berechnen</string>
+    <string name="floating_bar_bunches_surplus">%1$d Bunde • +%2$d Überschuss</string>
+    <string name="floating_bar_quote_total">Einzelhandelsangebot $%1$s</string>
+    <string name="floating_bar_cooler_progress">Kühler %1$d/%2$d</string>
+
+    <string name="action_new_recipe">Neues Rezept</string>
+    <string name="action_add_variety">Stiel hinzufügen</string>
+    <string name="empty_recipes_title">Ihre Rezept-Werkbank ist leer</string>
+    <string name="empty_recipes_body">Erstellen Sie einen Brautstrauß, ein Mittelstück oder eine Zeremonieninstallation, um Großhandelsbunde automatisch zu berechnen.</string>
+    <string name="recipe_card_meta">%1$d× Anz. • %2$d Stiele • $%3$s Hartwaren</string>
+    <string name="a11y_expand_recipe">Rezeptstiele aus- oder einklappen</string>
+    <string name="recipe_arrangement_qty_label">Arrangement-Menge</string>
+    <string name="a11y_decrease_qty">Arrangement-Menge verringern</string>
+    <string name="a11y_increase_qty">Arrangement-Menge erhöhen</string>
+    <string name="recipe_line_total_stems">%1$d / Einheit • %2$d Stiele gesamt</string>
+    <string name="a11y_decrease_stems">Stiele pro Arrangement verringern</string>
+    <string name="a11y_increase_stems">Stiele pro Arrangement erhöhen</string>
+    <string name="action_add_stem_line">Stielzeile hinzufügen</string>
+    <string name="a11y_delete_recipe">Arrangements-Rezept löschen</string>
+
+    <string name="dialog_new_recipe_title">Neues Arrangement-Rezept</string>
+    <string name="field_recipe_title">Arrangements-Name</string>
+    <string name="field_recipe_category">Kategorie</string>
+    <string name="field_arrangement_qty">Menge</string>
+    <string name="field_hardgoods_cost">Hartwaren ($)</string>
+    <string name="field_starter_stem_label">Erste Stielsorte</string>
+    <string name="field_stems_per_unit">Stiele pro Einheit</string>
+    <string name="action_save_recipe">Rezept speichern</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="dialog_add_stem_prompt">Wählen Sie eine Stielsorte und Stiele pro Arrangement:</string>
+    <string name="action_add">Hinzufügen</string>
+    <string name="dialog_new_variety_title">Großhandelsstiel hinzufügen</string>
+    <string name="field_variety_name">Stielsortenname</string>
+    <string name="field_bunch_size">Bundgröße</string>
+    <string name="field_bunch_cost">Bundkosten ($)</string>
+    <string name="action_save">Speichern</string>
+
+    <string name="wholesale_empty_state">Kein aktives Event ausgewählt. Erstellen Sie zuerst ein Event oder Rezept.</string>
+    <string name="wholesale_engine_title">Aufschlag- &amp; Schwund-Engine</string>
+    <string name="slider_waste_pct">Schwund- &amp; Abfallpuffer: %1$d%%</string>
+    <string name="slider_floral_markup">Blumenaufschlag: %1$sx</string>
+    <string name="slider_hardgoods_markup">Hartwarenaufschlag: %1$sx</string>
+    <string name="slider_labor_pct">Design- &amp; Vorbereitungsarbeit: %1$d%%</string>
+    <string name="quote_floral_retail">Blumen-Einzelhandel Zwischensumme</string>
+    <string name="quote_hardgoods_retail">Hartwaren-Einzelhandel Zwischensumme</string>
+    <string name="quote_labor_fee">Studio-Arbeitsgebühr</string>
+    <string name="quote_strike_fee">Liefer- &amp; Abbaugebühr</string>
+    <string name="quote_grand_total">Kunden-Einzelhandelsangebot</string>
+    <string name="quote_margin_note">Großhandelsausgabe $%1$s • Bruttomarge %2$s%%</string>
+    <string name="action_share_order">Bestellung teilen</string>
+    <string name="action_export_csv">CSV exportieren</string>
+    <string name="wholesale_ledger_heading">Großhandels-Bund-Journal</string>
+    <string name="wholesale_row_detail">%1$d Netto + %2$d Puffer • %3$d/Bund • +%4$d Überschuss</string>
+    <string name="wholesale_row_bunches">%1$d Bunde</string>
+
+    <string name="cooler_header_title">Kühlraum-Kommissionierliste</string>
+    <string name="cooler_progress_detail">%1$d/%2$d Bunde gepackt • %3$d/%4$d Stiele</string>
+    <string name="action_reset">Zurücksetzen</string>
+    <string name="cooler_filter_all">Alle Stiele</string>
+    <string name="cooler_filter_remaining">Nur Ungepackte</string>
+    <string name="cooler_all_packed_or_empty">Alle Bunde gepackt oder noch keine Stiele geplant.</string>
+    <string name="cooler_tone_group_header">%1$s (%2$d/%3$d Bunde)</string>
+    <string name="a11y_toggle_cooler_packed">Kühlbund-Packstatus umschalten</string>
+    <string name="cooler_item_detail">%1$d× Bunde (%2$d/Bd = %3$d Stiele) • +%4$d Überschuss</string>
+
+    <string name="paywall_title">StemLedger Studio Pro</string>
+    <string name="paywall_subtitle">Schalten Sie Gemini 2.5 Flash Rechnungs- &amp; Moodboard-Parsing, gebrandete Kunden- &amp; Kühl-PDFs, Event-Archive sowie Google Cloud-Sync frei.</string>
+    <string name="paywall_pending_notice">Ihr Google Play-Kauf wartet auf Bestätigung und wird nach Abschluss automatisch freigeschaltet.</string>
+    <string name="paywall_best_value">BESTES PREIS-LEISTUNGS-VERHÄLTNIS</string>
+    <string name="action_restore_purchases">Käufe wiederherstellen</string>
+    <string name="action_close">Schließen</string>
+    <string name="debug_pro_preview_title">Testmodus: Pro-Vorschau</string>
+    <string name="debug_pro_preview_subtitle">Nur-Debug-Schalter, um Pro-Workflows offline ohne Play-Checkout vorab anzusehen.</string>
+
+    <string name="studio_events_title">Hochzeits- &amp; Eventprojekte</string>
+    <string name="action_new_event">Neues Event</string>
+    <string name="action_new_event_pro">Neues Event (Pro)</string>
+    <string name="studio_pdf_title">Gebrandete Studio-PDFs</string>
+    <string name="studio_pdf_subtitle_pro">Generieren Sie kundenfertige Blumenangebote und Studiokühler-Kommissionierlisten offline.</string>
+    <string name="studio_pdf_subtitle_free">Upgrade auf Pro, um gebrandete Kundenangebote und Kühler-PDFs zu exportieren.</string>
+    <string name="action_proposal_pdf">Angebots-PDF</string>
+    <string name="action_cooler_pdf">Kühler-PDF</string>
+    <string name="studio_ai_title">Gemini Blumen-Parser</string>
+    <string name="studio_ai_subtitle">Extrahieren Sie Großhändler-Rechnungsstielpreise oder generieren Sie saisonale Ersetzungen aus einem Inspirationsfoto.</string>
+    <string name="action_ai_invoice">Rechnungs-PDF/Img</string>
+    <string name="action_ai_moodboard">Moodboard-Foto</string>
+    <string name="action_ai_sample_preview">Studio-Beispielvorschau</string>
+    <string name="action_import_ai_stems">Stiele zum Katalog hinzufügen</string>
+    <string name="studio_sync_title">Google Cloud Backup</string>
+    <string name="studio_sync_offline_note">Optionales Google-Anmelden synchronisiert Events, Rezepte und Stielpreise geräteübergreifend im Studio.</string>
+    <string name="action_google_sign_in">Mit Google anmelden</string>
+    <string name="action_sign_out">Abmelden</string>
+    <string name="action_sync_now">Jetzt synchronisieren</string>
+    <string name="studio_settings_title">Backups &amp; Studio-Einstellungen</string>
+    <string name="action_export_json">JSON-Backup</string>
+    <string name="action_restore_json">JSON wiederherstellen</string>
+    <string name="setting_dynamic_color">Material You Dynamische Farben verwenden</string>
+    <string name="pro_status_active">Studio Pro aktiv — Tarif verwalten</string>
+    <string name="action_upgrade_pro">Auf Studio Pro upgraden</string>
+    <string name="dialog_new_event_title">Neues Event-Projekt</string>
+    <string name="field_event_name">Event-Name</string>
+    <string name="field_client_name">Brautpaar / Gastgeber</string>
+    <string name="field_event_date">Event-Datum</string>
+</resources>

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">StemLedger</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free_upgrade">Pro 업그레이드</string>
+    <string name="tab_recipes">레시피</string>
+    <string name="tab_wholesale">도매</string>
+    <string name="tab_cooler">쿨러</string>
+    <string name="tab_studio">스튜디오</string>
+
+    <string name="widget_cooler_header">쿨러 풀</string>
+    <string name="widget_bunches_progress">%1$d / %2$d 번들 포장 완료</string>
+    <string name="widget_remaining_varieties">%1$d개 남음</string>
+    <string name="widget_description">스튜디오 쿨러에 포장된 도매 꽃 번들을 추적합니다.</string>
+
+    <string name="shortcut_new_recipe_short">새 레시피</string>
+    <string name="shortcut_new_recipe_long">어레인지먼트 레시피 추가</string>
+    <string name="shortcut_cooler_short">쿨러 풀</string>
+    <string name="shortcut_cooler_long">쿨러 풀 체크리스트 열기</string>
+
+    <string name="a11y_bunch_surplus_canvas">번들 잉여 차트: 순수스템 %1$d개, 폐기 버퍼 %2$d개, 잉여스템 %3$d개 (총 %4$d 번들)</string>
+    <string name="canvas_bunches_badge">%1$d 번들</string>
+    <string name="canvas_title">스템 &amp; 잉여 링</string>
+    <string name="legend_net_stems">순수 레시피 스템</string>
+    <string name="legend_waste_buffer">로스 버퍼</string>
+    <string name="legend_bunch_surplus">전체 번들 잉여</string>
+    <string name="canvas_allocation_bar_label">스템 슬라이스를 탭하여 전체 번들 잉여 확인</string>
+    <string name="canvas_inspection_detail">%1$d 번들 × %2$d 개 = %3$d 주문 (%4$d 순수 + %5$d 버퍼 + %6$d 잉여)</string>
+
+    <string name="floating_bar_empty">어레인지먼트 레시피를 추가하여 도매 번들 계산</string>
+    <string name="floating_bar_bunches_surplus">%1$d 번들 • +%2$d 잉여</string>
+    <string name="floating_bar_quote_total">소매 견적 $%1$s</string>
+    <string name="floating_bar_cooler_progress">쿨러 %1$d/%2$d</string>
+
+    <string name="action_new_recipe">새 레시피</string>
+    <string name="action_add_variety">스템 추가</string>
+    <string name="empty_recipes_title">레시피 워크벤치가 비어 있습니다</string>
+    <string name="empty_recipes_body">웨딩 부케, 센터피스 또는 예식 연출을 생성하여 도매 번들을 자동으로 계산하세요.</string>
+    <string name="recipe_card_meta">%1$d× 수량 • %2$d 스템 • $%3$s 하드굿즈</string>
+    <string name="a11y_expand_recipe">레시피 스템 펼치기 또는 접기</string>
+    <string name="recipe_arrangement_qty_label">어레인지먼트 수량</string>
+    <string name="a11y_decrease_qty">어레인지먼트 수량 줄이기</string>
+    <string name="a11y_increase_qty">어레인지먼트 수량 늘리기</string>
+    <string name="recipe_line_total_stems">%1$d / 단위 • 총 %2$d 스템</string>
+    <string name="a11y_decrease_stems">어레인지먼트당 스템 수 줄이기</string>
+    <string name="a11y_increase_stems">어레인지먼트당 스템 수 늘리기</string>
+    <string name="action_add_stem_line">스템 행 추가</string>
+    <string name="a11y_delete_recipe">어레인지먼트 레시피 삭제</string>
+
+    <string name="dialog_new_recipe_title">새 어레인지먼트 레시피</string>
+    <string name="field_recipe_title">어레인지먼트 이름</string>
+    <string name="field_recipe_category">카테고리</string>
+    <string name="field_arrangement_qty">수량</string>
+    <string name="field_hardgoods_cost">하드굿즈 비용 ($)</string>
+    <string name="field_starter_stem_label">시작 스템 품종</string>
+    <string name="field_stems_per_unit">유닛당 스템 수</string>
+    <string name="action_save_recipe">레시피 저장</string>
+    <string name="action_cancel">취소</string>
+    <string name="dialog_add_stem_prompt">스템 품종과 어레인지먼트당 스템 수 선택:</string>
+    <string name="action_add">추가</string>
+    <string name="dialog_new_variety_title">도매 스템 추가</string>
+    <string name="field_variety_name">스템 품종 이름</string>
+    <string name="field_bunch_size">번들 크기</string>
+    <string name="field_bunch_cost">번들 비용 ($)</string>
+    <string name="action_save">저장</string>
+
+    <string name="wholesale_empty_state">활성화된 이벤트가 없습니다. 먼저 이벤트나 레시피를 생성하세요.</string>
+    <string name="wholesale_engine_title">마크업 &amp; 로스 관리 엔진</string>
+    <string name="slider_waste_pct">로스 &amp; 폐기 버퍼: %1$d%%</string>
+    <string name="slider_floral_markup">꽃 마크업: %1$sx</string>
+    <string name="slider_hardgoods_markup">하드굿즈 마크업: %1$sx</string>
+    <string name="slider_labor_pct">디자인 &amp; 준비 인건비: %1$d%%</string>
+    <string name="quote_floral_retail">꽃 소매 소계</string>
+    <string name="quote_hardgoods_retail">하드굿즈 소매 소계</string>
+    <string name="quote_labor_fee">스튜디오 인건비</string>
+    <string name="quote_strike_fee">배송 &amp; 회수 비용</string>
+    <string name="quote_grand_total">고객 소매 견적</string>
+    <string name="quote_margin_note">도매 지출 $%1$s • 총마진 %2$s%%</string>
+    <string name="action_share_order">주문 공유</string>
+    <string name="action_export_csv">CSV 내보내기</string>
+    <string name="wholesale_ledger_heading">도매 번들 원장</string>
+    <string name="wholesale_row_detail">%1$d 순수 + %2$d 버퍼 • %3$d/번들 • +%4$d 잉여</string>
+    <string name="wholesale_row_bunches">%1$d 번들</string>
+
+    <string name="cooler_header_title">워크인 쿨러 풀 리스트</string>
+    <string name="cooler_progress_detail">%1$d/%2$d 번들 포장 완료 • %3$d/%4$d 스템</string>
+    <string name="action_reset">초기화</string>
+    <string name="cooler_filter_all">모든 스템</string>
+    <string name="cooler_filter_remaining">미포장만</string>
+    <string name="cooler_all_packed_or_empty">모든 번들이 포장되었거나 아직 예정된 스템이 없습니다.</string>
+    <string name="cooler_tone_group_header">%1$s (%2$d/%3$d 번들)</string>
+    <string name="a11y_toggle_cooler_packed">쿨러 번들 포장 상태 토글</string>
+    <string name="cooler_item_detail">%1$d× 번들 (%2$d/번들 = %3$d 스템) • +%4$d 잉여</string>
+
+    <string name="paywall_title">StemLedger Studio Pro</string>
+    <string name="paywall_subtitle">Gemini 2.5 Flash 인보이스 및 무드보드 파싱, 브랜드 고객 및 쿨러 PDF, 다중 이벤트 아카이브, Google 클라우드 동기화 잠금 해제.</string>
+    <string name="paywall_pending_notice">Google Play 결제 확인 대기 중이며 완료되면 자동으로 잠금 해제됩니다.</string>
+    <string name="paywall_best_value">베스트 가치</string>
+    <string name="action_restore_purchases">구매 복원</string>
+    <string name="action_close">닫기</string>
+    <string name="debug_pro_preview_title">테스트 모드: Pro 미리보기</string>
+    <string name="debug_pro_preview_subtitle">Play 결제 없이 오프라인에서 Pro 워크플로우를 미리 볼 수 있는 디버그 전용 스위치입니다.</string>
+
+    <string name="studio_events_title">웨딩 &amp; 이벤트 프로젝트</string>
+    <string name="action_new_event">새 이벤트</string>
+    <string name="action_new_event_pro">새 이벤트 (Pro)</string>
+    <string name="studio_pdf_title">브랜드 스튜디오 PDF</string>
+    <string name="studio_pdf_subtitle_pro">고객 제출용 플로럴 제안서 및 스튜디오 쿨러 풀 시트를 오프라인으로 생성합니다.</string>
+    <string name="studio_pdf_subtitle_free">Pro로 업그레이드하여 브랜드 고객 제안서 및 쿨러 풀 PDF 내보내기.</string>
+    <string name="action_proposal_pdf">제안서 PDF</string>
+    <string name="action_cooler_pdf">쿨러 PDF</string>
+    <string name="studio_ai_title">Gemini 플로럴 파서</string>
+    <string name="studio_ai_subtitle">도매업체 인보이스 스템 가격 추출 또는 영감 사진에서 계절별 대체 제안.</string>
+    <string name="action_ai_invoice">인보이스 PDF/이미지</string>
+    <string name="action_ai_moodboard">무드보드 사진</string>
+    <string name="action_ai_sample_preview">스튜디오 샘플 미리보기</string>
+    <string name="action_import_ai_stems">카탈로그에 스템 추가</string>
+    <string name="studio_sync_title">Google 클라우드 백업</string>
+    <string name="studio_sync_offline_note">선택 사항인 Google 로그인을 통해 스튜디오 기기 간에 이벤트, 레시피, 스템 가격을 동기화합니다.</string>
+    <string name="action_google_sign_in">Google 로그인</string>
+    <string name="action_sign_out">로그아웃</string>
+    <string name="action_sync_now">지금 동기화</string>
+    <string name="studio_settings_title">백업 &amp; 스튜디오 설정</string>
+    <string name="action_export_json">JSON 백업</string>
+    <string name="action_restore_json">JSON 복원</string>
+    <string name="setting_dynamic_color">Material You 다이내믹 컬러 사용</string>
+    <string name="pro_status_active">스튜디오 Pro 활성화 — 플랜 관리</string>
+    <string name="action_upgrade_pro">Studio Pro로 업그레이드</string>
+    <string name="dialog_new_event_title">새 이벤트 프로젝트</string>
+    <string name="field_event_name">이벤트 이름</string>
+    <string name="field_client_name">클라이언트 커플 / 호스트</string>
+    <string name="field_event_date">이벤트 날짜</string>
+</resources>

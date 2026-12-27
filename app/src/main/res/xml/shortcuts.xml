@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="new_recipe"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_new_recipe_short"
+        android:shortcutLongLabel="@string/shortcut_new_recipe_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.stemledger"
+            android:targetClass="com.northfield.stemledger.MainActivity">
+            <extra
+                android:name="extra_initial_tab"
+                android:value="new_recipe" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="cooler_pull"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_cooler_short"
+        android:shortcutLongLabel="@string/shortcut_cooler_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.stemledger"
+            android:targetClass="com.northfield.stemledger.MainActivity">
+            <extra
+                android:name="extra_initial_tab"
+                android:value="cooler" />
+        </intent>
+    </shortcut>
+</shortcuts>

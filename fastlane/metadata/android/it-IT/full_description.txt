@@ -1,0 +1,19 @@
+StemLedger è il calcolatore offline per il conteggio degli steli, registro prezzi ricette floreali per matrimoni e lista prelievo cella frigorifera per studi floreali indipendenti.
+
+Basta pagare costosi CRM desktop che non funzionano all'interno delle celle frigorifere. StemLedger funziona al 100% offline, senza pubblicità e senza obbligo di registrazione.
+
+FUNZIONALITÀ PRINCIPALI DEL BANCO DI LAVORO
+• Banco di lavoro a schede ricetta a fisarmonica: Crea bouquet da sposa, centrotavola e archi per cerimonie sopra una barra di riepilogo fluttuante per mazzi all'ingrosso e prelievo cella.
+• Arrotondamento mazzi all'ingrosso e calcolo surplus: Aggrega automaticamente le quantità di steli, aggiunge il margine di scarto (es. 10%) e arrotonda per eccesso a veri mazzi all'ingrosso (10, 12, 25 o 50 steli) per vedere gli steli di surplus esatti.
+• Motore ricarico floreale vs. materiali rigidi: Separa ricarico floreale deperibile (3.5x), ricarico vasi/materiali (2x), percentuale di manodopera di design e costi di consegna per preventivi clienti accurati.
+• Anello surplus steli e canvas interattivo: Ispeziona visivamente steli netti, tolleranza di scarto e surplus all'ingrosso per varietà.
+• Lista prelievo cella e widget schermata iniziale: Raggruppa gli steli per palette di colori e spunta i mazzi preparati tramite il widget Jetpack Glance.
+• Condivisione ordini e-export CSV con un tocco: Condividi ordini floreali formattati o fogli di calcolo dettagliati.
+
+FUNZIONALITÀ STUDIO PRO (AGGIORNAMENTO FACOLTATIVO)
+• Parser fatture e moodboard Gemini 2.5 Flash: Estrai prezzi steli da fatture grossista o genera sostituzioni stagionali da foto d'ispirazione tramite selettore foto Android.
+• PDF Studio brandizzati: Esporta proposte floreali pronte per il cliente e fogli di prelievo cella separati.
+• Archivi eventi illimitati e sincronizzazione Google Cloud facoltativa.
+
+PROMESSA SULLA PRIVACY
+Zero pubblicità, zero login forzato, zero SDK di tracciamento e zero autorizzazioni di archiviazione sensibili. Le tue ricette rimangono sul tuo dispositivo.

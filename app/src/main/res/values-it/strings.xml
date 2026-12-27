@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free_upgrade">Aggiorna a Pro</string>
+    <string name="tab_recipes">Ricette</string>
+    <string name="tab_wholesale">Ingrosso</string>
+    <string name="tab_cooler">Cella Frigorifera</string>
+    <string name="tab_studio">Studio</string>
+
+    <string name="widget_cooler_header">PRELIEVO DALLA CELLA</string>
+    <string name="widget_bunches_progress">%1$d / %2$d mazzi preparati</string>
+    <string name="widget_remaining_varieties">%1$d rimanenti</string>
+    <string name="widget_description">Tieni traccia dei mazzi di fiori all\'ingrosso preparati nella cella frigorifera dello studio.</string>
+
+    <string name="shortcut_new_recipe_short">Nuova Ricetta</string>
+    <string name="shortcut_new_recipe_long">Aggiungi ricetta composizione</string>
+    <string name="shortcut_cooler_short">Prelievo Cella</string>
+    <string name="shortcut_cooler_long">Apri elenco prelievo cella</string>
+    
+    <string name="a11y_bunch_surplus_canvas">Grafico surplus mazzi: %1$d steli netti, %2$d steli margine scarto, %3$d steli in surplus su %4$d mazzi interi</string>
+    <string name="canvas_bunches_badge">%1$d mazzi</string>
+    <string name="canvas_title">Anello Steli &amp; Surplus</string>
+    <string name="legend_net_stems">Steli netti ricetta</string>
+    <string name="legend_waste_buffer">Margine calo peso/scarto</string>
+    <string name="legend_bunch_surplus">Surplus mazzi interi</string>
+    <string name="canvas_allocation_bar_label">Tocca una fetta di steli per ispezionare il surplus in mazzi interi</string>
+    <string name="canvas_inspection_detail">%1$d mazzi × %2$d steli = %3$d ordinati (%4$d netti + %5$d margine + %6$d surplus)</string>
+
+    <string name="floating_bar_empty">Aggiungi una ricetta di composizione per calcolare i mazzi all\'ingrosso</string>
+    <string name="floating_bar_bunches_surplus">%1$d mazzi • +%2$d surplus</string>
+    <string name="floating_bar_quote_total">Preventivo al dettaglio $%1$s</string>
+    <string name="floating_bar_cooler_progress">Cella %1$d/%2$d</string>
+
+    <string name="action_new_recipe">Nuova Ricetta</string>
+    <string name="action_add_variety">Aggiungi Stelo</string>
+    <string name="empty_recipes_title">Il tuo banco di lavoro ricette è vuoto</string>
+    <string name="empty_recipes_body">Crea un bouquet da sposa, centrotavola o installazione per cerimonia per calcolare automaticamente i mazzi all\'ingrosso.</string>
+    <string name="recipe_card_meta">%1$d× q.ta • %2$d steli • $%3$s materiali rigidi</string>
+    <string name="a11y_expand_recipe">Espandi o comprimi gli steli della ricetta</string>
+    <string name="recipe_arrangement_qty_label">Quantità composizioni</string>
+    <string name="a11y_decrease_qty">Diminuisci quantità composizioni</string>
+    <string name="a11y_increase_qty">Aumenta quantità composizioni</string>
+    <string name="recipe_line_total_stems">%1$d / unità • %2$d steli totali</string>
+    <string name="a11y_decrease_stems">Diminuisci steli per composizione</string>
+    <string name="a11y_increase_stems">Aumenta steli per composizione</string>
+    <string name="action_add_stem_line">Aggiungi riga stelo</string>
+    <string name="a11y_delete_recipe">Elimina ricetta composizione</string>
+
+    <string name="dialog_new_recipe_title">Nuova Ricetta Composizione</string>
+    <string name="field_recipe_title">Nome Composizione</string>
+    <string name="field_recipe_category">Categoria</string>
+    <string name="field_arrangement_qty">Quantità</string>
+    <string name="field_hardgoods_cost">Materiali rigidi ($)</string>
+    <string name="field_starter_stem_label">Varietà stelo iniziale</string>
+    <string name="field_stems_per_unit">Steli per unità</string>
+    <string name="action_save_recipe">Salva Ricetta</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="dialog_add_stem_prompt">Scegli una varietà di stelo e steli per composizione:</string>
+    <string name="action_add">Aggiungi</string>
+    <string name="dialog_new_variety_title">Aggiungi Stelo all\'Ingrosso</string>
+    <string name="field_variety_name">Nome Varietà Stelo</string>
+    <string name="field_bunch_size">Dimensione Mazzo</string>
+    <string name="field_bunch_cost">Costo Mazzo ($)</string>
+    <string name="action_save">Salva</string>
+
+    <string name="wholesale_empty_state">Nessun evento attivo selezionato. Crea prima un evento o una ricetta.</string>
+    <string name="wholesale_engine_title">Motore Margini &amp; Ricarico</string>
+    <string name="slider_waste_pct">Margine scarto &amp; perdita: %1$d%%</string>
+    <string name="slider_floral_markup">Ricarico Floreale: %1$sx</string>
+    <string name="slider_hardgoods_markup">Ricarico Materiali Rigidi: %1$sx</string>
+    <string name="slider_labor_pct">Manodopera design &amp; preparazione: %1$d%%</string>
+    <string name="quote_floral_retail">Subtotale Dettaglio Floreale</string>
+    <string name="quote_hardgoods_retail">Subtotale Dettaglio Materiali Rigidi</string>
+    <string name="quote_labor_fee">Costo Manodopera Studio</string>
+    <string name="quote_strike_fee">Costo Consegna &amp; Rimozione</string>
+    <string name="quote_grand_total">Preventivo Cliente al Dettaglio</string>
+    <string name="quote_margin_note">Esborso all\'ingrosso $%1$s • Margine lordo %2$s%%</string>
+    <string name="action_share_order">Condividi Ordine</string>
+    <string name="action_export_csv">Esporta CSV</string>
+    <string name="wholesale_ledger_heading">Registro Mazzi all\'Ingrosso</string>
+    <string name="wholesale_row_detail">%1$d netti + %2$d margine • %3$d/mazzo • +%4$d surplus</string>
+    <string name="wholesale_row_bunches">%1$d mazzi</string>
+
+    <string name="cooler_header_title">Lista Prelievo Cella Frigorifera</string>
+    <string name="cooler_progress_detail">%1$d/%2$d mazzi preparati • %3$d/%4$d steli</string>
+    <string name="action_reset">Reimposta</string>
+    <string name="cooler_filter_all">Tutti gli Steli</string>
+    <string name="cooler_filter_remaining">Solo Non Preparati</string>
+    <string name="cooler_all_packed_or_empty">Tutti i mazzi preparati o nessun stelo pianificato.</string>
+    <string name="cooler_tone_group_header">%1$s (%2$d/%3$d mazzi)</string>
+    <string name="a11y_toggle_cooler_packed">Attiva/disattiva stato mazzo preparato in cella</string>
+    <string name="cooler_item_detail">%1$d× mazzi (%2$d/mz = %3$d steli) • +%4$d surplus</string>
+
+    <string name="paywall_title">StemLedger Studio Pro</string>
+    <string name="paywall_subtitle">Sblocca il parsing fatture e moodboard con Gemini 2.5 Flash, PDF brandizzati per clienti e cella, archivi eventi multipli e sincronizzazione Google Cloud.</string>
+    <string name="paywall_pending_notice">Il tuo acquisto su Google Play è in attesa di conferma e si sbloccherà automaticamente una volta completato.</string>
+    <string name="paywall_best_value">MIGLIOR VALORE</string>
+    <string name="action_restore_purchases">Ripristina Acquisti</string>
+    <string name="action_close">Chiudi</string>
+    <string name="debug_pro_preview_title">Modalità Test: Anteprima Pro</string>
+    <string name="debug_pro_preview_subtitle">Interruttore di debug per visualizzare in anteprima i flussi Pro offline senza checkout Play.</string>
+
+    <string name="studio_events_title">Progetti Matrimoni &amp; Eventi</string>
+    <string name="action_new_event">Nuovo Evento</string>
+    <string name="action_new_event_pro">Nuovo Evento (Pro)</string>
+    <string name="studio_pdf_title">PDF Studio Brandizzati</string>
+    <string name="studio_pdf_subtitle_pro">Genera proposte floreali pronte per il cliente e fogli prelievo cella offline.</string>
+    <string name="studio_pdf_subtitle_free">Passa a Pro per esportare proposte clienti e PDF cella brandizzati.</string>
+    <string name="action_proposal_pdf">PDF Proposta</string>
+    <string name="action_cooler_pdf">PDF Cella</string>
+    <string name="studio_ai_title">Parser Floreale Gemini</string>
+    <string name="studio_ai_subtitle">Estrai i prezzi degli steli dalle fatture del grossista o genera sostituzioni stagionali da una foto d\'ispirazione.</string>
+    <string name="action_ai_invoice">Fattura PDF/Img</string>
+    <string name="action_ai_moodboard">Foto Moodboard</string>
+    <string name="action_ai_sample_preview">Anteprima Campione Studio</string>
+    <string name="action_import_ai_stems">Aggiungi Steli al Catalogo</string>
+    <string name="studio_sync_title">Backup Google Cloud</string>
+    <string name="studio_sync_offline_note">L\'accesso Google opzionale sincronizza eventi, ricette e prezzi steli su tutti i dispositivi dello studio.</string>
+    <string name="action_google_sign_in">Accesso Google</string>
+    <string name="action_sign_out">Disconnetti</string>
+    <string name="action_sync_now">Sincronizza Ora</string>
+    <string name="studio_settings_title">Backup &amp; Impostazioni Studio</string>
+    <string name="action_export_json">Backup JSON</string>
+    <string name="action_restore_json">Ripristina JSON</string>
+    <string name="setting_dynamic_color">Usa Colore Dinamico Material You</string>
+    <string name="pro_status_active">Studio Pro Attivo — Gestisci Piano</string>
+    <string name="action_upgrade_pro">Passa a Studio Pro</string>
+    <string name="dialog_new_event_title">Nuovo Progetto Evento</string>
+    <string name="field_event_name">Nome Evento</string>
+    <string name="field_client_name">Sposi / Ospite</string>
+    <string name="field_event_date">Data Evento</string>
+</resources>

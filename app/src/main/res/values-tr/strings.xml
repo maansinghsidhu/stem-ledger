@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free_upgrade">Pro\'ya Yükselt</string>
+    <string name="tab_recipes">Tarifler</string>
+    <string name="tab_wholesale">Toptan</string>
+    <string name="tab_cooler">Soğuk Hava</string>
+    <string name="tab_studio">Stüdyo</string>
+
+    <string name="widget_cooler_header">SOĞUK HAVA TOPLAMA</string>
+    <string name="widget_bunches_progress">%1$d / %2$d demet hazırlandı</string>
+    <string name="widget_remaining_varieties">%1$d kaldı</string>
+    <string name="widget_description">Stüdyo soğuk hava deposunda hazırlanan toptan çiçek demetlerini takip edin.</string>
+
+    <string name="shortcut_new_recipe_short">Yeni Tarif</string>
+    <string name="shortcut_new_recipe_long">Aranjman tarifi ekle</string>
+    <string name="shortcut_cooler_short">Soğuk Hava Toplama</string>
+    <string name="shortcut_cooler_long">Soğuk hava toplama listesini aç</string>
+
+    <string name="a11y_bunch_surplus_canvas">Demet fazlalığı grafiği: %1$d net gövde, %2$d fire tampon gövdesi, %4$d tam demet üzerinde %3$d fazlalık gövde</string>
+    <string name="canvas_bunches_badge">%1$d demet</string>
+    <string name="canvas_title">Gövde &amp; Fazlalık Halkası</string>
+    <string name="legend_net_stems">Net tarif gövdeleri</string>
+    <string name="legend_waste_buffer">Fire ve zayiat tamponu</string>
+    <string name="legend_bunch_surplus">Tam demet fazlalığı</string>
+    <string name="canvas_allocation_bar_label">Tam demet fazlalığını incelemek için bir gövde dilimine dokunun</string>
+    <string name="canvas_inspection_detail">%1$d demet × %2$d gövde = %3$d sipariş edildi (%4$d net + %5$d tampon + %6$d fazlalık)</string>
+
+    <string name="floating_bar_empty">Toptan demetleri hesaplamak için bir aranjman tarifi ekleyin</string>
+    <string name="floating_bar_bunches_surplus">%1$d demet • +%2$d fazlalık</string>
+    <string name="floating_bar_quote_total">Perakende teklif $%1$s</string>
+    <string name="floating_bar_cooler_progress">Soğuk Hava %1$d/%2$d</string>
+
+    <string name="action_new_recipe">Yeni Tarif</string>
+    <string name="action_add_variety">Gövde Ekle</string>
+    <string name="empty_recipes_title">Tarif Çalışma Tezgahınız Boş</string>
+    <string name="empty_recipes_body">Toptan demetleri otomatik olarak hesaplamak için gelin buketleri, orta parça veya tören kurulumu oluşturun.</string>
+    <string name="recipe_card_meta">%1$d× adet • %2$d gövde • $%3$s sert ürünler</string>
+    <string name="a11y_expand_recipe">Tarif gövdelerini genişlet veya daralt</string>
+    <string name="recipe_arrangement_qty_label">Aranjman miktarı</string>
+    <string name="a11y_decrease_qty">Aranjman miktarını azalt</string>
+    <string name="a11y_increase_qty">Aranjman miktarını artır</string>
+    <string name="recipe_line_total_stems">%1$d / birim • toplam %2$d gövde</string>
+    <string name="a11y_decrease_stems">Aranjman başına gövdeyi azalt</string>
+    <string name="a11y_increase_stems">Aranjman başına gövdeyi artır</string>
+    <string name="action_add_stem_line">Gövde Satırı Ekle</string>
+    <string name="a11y_delete_recipe">Aranjman tarifini sil</string>
+
+    <string name="dialog_new_recipe_title">Yeni Aranjman Tarifi</string>
+    <string name="field_recipe_title">Aranjman Adı</string>
+    <string name="field_recipe_category">Kategori</string>
+    <string name="field_arrangement_qty">Miktar</string>
+    <string name="field_hardgoods_cost">Sert Ürünler Maliyeti ($)</string>
+    <string name="field_starter_stem_label">Başlangıç gövde çeşidi</string>
+    <string name="field_stems_per_unit">Birim başına gövde</string>
+    <string name="action_save_recipe"> Tarifi Kaydet</string>
+    <string name="action_cancel">İptal</string>
+    <string name="dialog_add_stem_prompt">Bir gövde çeşidi ve aranjman başına gövde seçin:</string>
+    <string name="action_add">Ekle</string>
+    <string name="dialog_new_variety_title">Toptan Gövde Ekle</string>
+    <string name="field_variety_name">Gövde Çeşit Adı</string>
+    <string name="field_bunch_size">Demet Boyutu</string>
+    <string name="field_bunch_cost">Demet Maliyeti ($)</string>
+    <string name="action_save">Kaydet</string>
+
+    <string name="wholesale_empty_state">Aktif etkinlik seçilmedi. Önce bir etkinlik veya tarif oluşturun.</string>
+    <string name="wholesale_engine_title">Kâr Marjı &amp; Fire Motoru</string>
+    <string name="slider_waste_pct">Fire &amp; Zayiat Tamponu: %1$d%%</string>
+    <string name="slider_floral_markup">Çiçek Kâr Marjı: %1$sx</string>
+    <string name="slider_hardgoods_markup">Sert Ürünler Kâr Marjı: %1$sx</string>
+    <string name="slider_labor_pct">Tasarım &amp; Hazırlık İşçiliği: %1$d%%</string>
+    <string name="quote_floral_retail">Çiçek Perakende Ara Toplamı</string>
+    <string name="quote_hardgoods_retail">Sert Ürünler Perakende Ara Toplamı</string>
+    <string name="quote_labor_fee">Stüdyo İşçilik Ücreti</string>
+    <string name="quote_strike_fee">Teslimat &amp; Söküm Ücreti</string>
+    <string name="quote_grand_total">Müşteri Perakende Teklifi</string>
+    <string name="quote_margin_note">Toptan harcama $%1$s • Brüt kâr marjı %2$s%%</string>
+    <string name="action_share_order">Siparişi Paylaş</string>
+    <string name="action_export_csv">CSV Dışa Aktar</string>
+    <string name="wholesale_ledger_heading">Toptan Demet Defteri</string>
+    <string name="wholesale_row_detail">%1$d net + %2$d tampon • %3$d/demet • +%4$d fazlalık</string>
+    <string name="wholesale_row_bunches">%1$d demet</string>
+
+    <string name="cooler_header_title">Soğuk Hava Deposu Toplama Listesi</string>
+    <string name="cooler_progress_detail">%1$d/%2$d demet hazırlandı • %3$d/%4$d gövde</string>
+    <string name="action_reset">Sıfırla</string>
+    <string name="cooler_filter_all">Tüm Gövdeler</string>
+    <string name="cooler_filter_remaining">Yalnızca Hazırlanmayanlar</string>
+    <string name="cooler_all_packed_or_empty">Tüm demetler hazırlandı veya henüz planlanan gövde yok.</string>
+    <string name="cooler_tone_group_header">%1$s (%2$d/%3$d demet)</string>
+    <string name="a11y_toggle_cooler_packed">Soğuk hava demet hazırlama durumunu değiştir</string>
+    <string name="cooler_item_detail">%1$d× demet (%2$d/dm = %3$d gövde) • +%4$d fazlalık</string>
+
+    <string name="paywall_title">StemLedger Studio Pro</string>
+    <string name="paywall_subtitle">Gemini 2.5 Flash fatura ve moodboard analizi, markalı Müşteri ve Soğuk Hava PDF\'leri, çoklu etkinlik arşivi ve Google Cloud Senkronizasyonu\'nun kilidini açın.</string>
+    <string name="paywall_pending_notice">Google Play satın alımınız onay bekliyor ve tamamlandığında otomatik olarak kilidi açılacaktır.</string>
+    <string name="paywall_best_value">EN İYİ DEĞER</string>
+    <string name="action_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="action_close">Kapat</string>
+    <string name="debug_pro_preview_title">Test Modu: Pro Önizleme</string>
+    <string name="debug_pro_preview_subtitle">Play ödemesi olmadan Pro iş akışlarını çevrimdışı önizlemek için hata ayıklama anahtarı.</string>
+
+    <string name="studio_events_title">Düğün &amp; Etkinlik Projeleri</string>
+    <string name="action_new_event">Yeni Etkinlik</string>
+    <string name="action_new_event_pro">Yeni Etkinlik (Pro)</string>
+    <string name="studio_pdf_title">Markalı Stüdyo PDF\'leri</string>
+    <string name="studio_pdf_subtitle_pro">Müşteriye hazır çiçek teklifleri ve stüdyo soğuk hava toplama sayfaları çevrimdışı üretin.</string>
+    <string name="studio_pdf_subtitle_free">Markalı Müşteri Teklifi ve Soğuk Hava PDF\'lerini dışa aktarmak için Pro\'ya yükseltin.</string>
+    <string name="action_proposal_pdf">Teklif PDF\'i</string>
+    <string name="action_cooler_pdf">Soğuk Hava PDF\'i</string>
+    <string name="studio_ai_title">Gemini Çiçek Ayrıştırıcı</string>
+    <string name="studio_ai_subtitle">Toptancı fatura gövde fiyatlarını çıkarın veya ilham fotoğrafından mevsimsel ikameler üretin.</string>
+    <string name="action_ai_invoice">Fatura PDF/Görsel</string>
+    <string name="action_ai_moodboard">Moodboard Fotoğrafı</string>
+    <string name="action_ai_sample_preview">Stüdyo Örnek Önizlemesi</string>
+    <string name="action_import_ai_stems">Kataloğa Gövde Ekle</string>
+    <string name="studio_sync_title">Google Cloud Yedekleme</string>
+    <string name="studio_sync_offline_note">İsteğe bağlı Google ile Oturum Açma, etkinlikleri, tarifleri ve gövde fiyatlarını tüm stüdyo cihazlarınızda senkronize eder.</string>
+    <string name="action_google_sign_in">Google ile Oturum Aç</string>
+    <string name="action_sign_out">Oturumu Kapat</string>
+    <string name="action_sync_now">Şimdi Senkronize Et</string>
+    <string name="studio_settings_title">Yedeklemeler &amp; Stüdyo Ayarları</string>
+    <string name="action_export_json">JSON Yedekleme</string>
+    <string name="action_restore_json">JSON Geri Yükle</string>
+    <string name="setting_dynamic_color">Material You Dinamik Renk Kullan</string>
+    <string name="pro_status_active">Studio Pro Aktif — Planı Yönet</string>
+    <string name="action_upgrade_pro">Studio Pro\'ya Yükselt</string>
+    <string name="dialog_new_event_title">Yeni Etkinlik Projesi</string>
+    <string name="field_event_name">Etkinlik Adı</string>
+    <string name="field_client_name">Gelin Damat / Ev Sahibi</string>
+    <string name="field_event_date">Etkinlik Tarihi</string>
+</resources>

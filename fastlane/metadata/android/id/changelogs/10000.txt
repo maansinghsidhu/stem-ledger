@@ -1,0 +1,1 @@
+Rilis awal v1.0.0: Workbench Akordion Kartu Resep, Mesin Ikat Grosir & Mark-up, Cincin Batang-Surplus Interaktif, Daftar Periksa Tarik Pendingin & Widget Glance, tingkat Play Billing v8 Pro, parser faktur/moodboard Gemini 2.5 Flash, PDF bermerek, dan lokalisasi Bahasa Indonesia.

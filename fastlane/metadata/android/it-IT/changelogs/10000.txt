@@ -1,0 +1,1 @@
+Rilascio iniziale v1.0.0: Banco ricette a fisarmonica, motore mazzi all'ingrosso, canvas surplus interattivo, lista prelievo cella e widget Glance, Pro Play Billing v8, parser fatture/moodboard Gemini 2.5 Flash, PDF brandizzati e supporto multilingue.

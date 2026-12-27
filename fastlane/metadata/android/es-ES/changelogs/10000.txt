@@ -1,0 +1,1 @@
+Versión inicial v1.0.0: Banco de recetas en acordeón, motor de redondeo mayorista y márgenes, anillo interactivo de excedentes, lista de cámara y widget Glance, nivel Pro con Play Billing v8, analizador Gemini 2.5 Flash, PDFs profesionales y soporte multilingüe.

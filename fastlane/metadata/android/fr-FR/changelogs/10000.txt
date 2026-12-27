@@ -1,0 +1,1 @@
+Version initiale v1.0.0 : Établi de recettes en accordéon, moteur d'arrondi en gros et marges, anneau d'excédents interactif, liste de chambre et widget Glance, version Pro avec Play Billing v8, analyseur Gemini 2.5 Flash, PDF personnalisés et multilingue.

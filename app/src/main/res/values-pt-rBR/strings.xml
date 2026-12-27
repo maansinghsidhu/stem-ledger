@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">StemLedger</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free_upgrade">Atualizar para Pro</string>
+    <string name="tab_recipes">Receitas</string>
+    <string name="tab_wholesale">Atacado</string>
+    <string name="tab_cooler">Câmara</string>
+    <string name="tab_studio">Estúdio</string>
+
+    <string name="widget_cooler_header">SEPARAÇÃO DA CÂMARA</string>
+    <string name="widget_bunches_progress">%1$d / %2$d maços separados</string>
+    <string name="widget_remaining_varieties">%1$d restantes</string>
+    <string name="widget_description">Acompanhe os maços de flores no atacado separados na câmara fria.</string>
+
+    <string name="shortcut_new_recipe_short">Nova receita</string>
+    <string name="shortcut_new_recipe_long">Adicionar receita de arranjo</string>
+    <string name="shortcut_cooler_short">Câmara fria</string>
+    <string name="shortcut_cooler_long">Abrir lista de separação da câmara</string>
+
+    <string name="a11y_bunch_surplus_canvas">Gráfico de sobra de maços: %1$d hastes líquidas, %2$d hastes de margem de perda, %3$d hastes excedentes em %4$d maços inteiros</string>
+    <string name="canvas_bunches_badge">%1$d maços</string>
+    <string name="canvas_title">Anel de Hastes e Excedentes</string>
+    <string name="legend_net_stems">Hastes líquidas da receita</string>
+    <string name="legend_waste_buffer">Margem de perda</string>
+    <string name="legend_bunch_surplus">Excedente de maço inteiro</string>
+    <string name="canvas_allocation_bar_label">Toque em uma fatia para inspecionar o excedente</string>
+    <string name="canvas_inspection_detail">%1$d maços × %2$d hastes = %3$d pedidos (%4$d líquidos + %5$d margem + %6$d excedente)</string>
+
+    <string name="floating_bar_empty">Adicione uma receita de arranjo para calcular os maços de atacado</string>
+    <string name="floating_bar_bunches_surplus">%1$d maços • +%2$d excedente</string>
+    <string name="floating_bar_quote_total">Orçamento $%1$s</string>
+    <string name="floating_bar_cooler_progress">Câmara %1$d/%2$d</string>
+
+    <string name="action_new_recipe">Nova Receita</string>
+    <string name="action_add_variety">Adicionar Haste</string>
+    <string name="empty_recipes_title">Sua Bancada de Receitas Está Vazia</string>
+    <string name="empty_recipes_body">Crie um bouquet de noiva, arranjo de mesa ou instalação de cerimônia para calcular os maços de atacado automaticamente.</string>
+    <string name="recipe_card_meta">%1$d× qtd • %2$d hastes • $%3$s materiais</string>
+    <string name="a11y_expand_recipe">Expandir ou recolher hastes da receita</string>
+    <string name="recipe_arrangement_qty_label">Quantidade de arranjos</string>
+    <string name="a11y_decrease_qty">Diminuir quantidade de arranjos</string>
+    <string name="a11y_increase_qty">Aumentar quantidade de arranjos</string>
+    <string name="recipe_line_total_stems">%1$d / unidade • %2$d hastes totais</string>
+    <string name="a11y_decrease_stems">Diminuir hastes por arranjo</string>
+    <string name="a11y_increase_stems">Aumentar hastes por arranjo</string>
+    <string name="action_add_stem_line">Adicionar Linha de Haste</string>
+    <string name="a11y_delete_recipe">Excluir receita de arranjo</string>
+
+    <string name="dialog_new_recipe_title">Nova Receita de Arranjo</string>
+    <string name="field_recipe_title">Nome do Arranjo</string>
+    <string name="field_recipe_category">Categoria</string>
+    <string name="field_arrangement_qty">Quantidade</string>
+    <string name="field_hardgoods_cost">Materiais ($)</string>
+    <string name="field_starter_stem_label">Variedade de haste inicial</string>
+    <string name="field_stems_per_unit">Hastes por unidade</string>
+    <string name="action_save_recipe">Salvar Receita</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="dialog_add_stem_prompt">Escolha uma variedade de haste e hastes por arranjo:</string>
+    <string name="action_add">Adicionar</string>
+    <string name="dialog_new_variety_title">Adicionar Haste de Atacado</string>
+    <string name="field_variety_name">Nome da Variedade</string>
+    <string name="field_bunch_size">Tamanho do Maço</string>
+    <string name="field_bunch_cost">Custo do Maço ($)</string>
+    <string name="action_save">Salvar</string>
+
+    <string name="wholesale_empty_state">Nenhum evento ativo selecionado. Crie um evento ou receita primeiro.</string>
+    <string name="wholesale_engine_title">Motor de Margem e Perda</string>
+    <string name="slider_waste_pct">Margem de Perda e Desperdício: %1$d%%</string>
+    <string name="slider_floral_markup">Margem Floral: %1$sx</string>
+    <string name="slider_hardgoods_markup">Margem de Materiais: %1$sx</string>
+    <string name="slider_labor_pct">Mão de Obra de Design: %1$d%%</string>
+    <string name="quote_floral_retail">Subtotal Varejo Floral</string>
+    <string name="quote_hardgoods_retail">Subtotal Varejo Materiais</string>
+    <string name="quote_labor_fee">Taxa de Mão de Obra</string>
+    <string name="quote_strike_fee">Taxa de Entrega e Retirada</string>
+    <string name="quote_grand_total">Orçamento para o Cliente</string>
+    <string name="quote_margin_note">Investimento de atacado $%1$s • Margem bruta %2$s%%</string>
+    <string name="action_share_order">Compartilhar Pedido</string>
+    <string name="action_export_csv">Exportar CSV</string>
+    <string name="wholesale_ledger_heading">Livro Razão de Maços de Atacado</string>
+    <string name="wholesale_row_detail">%1$d líquido + %2$d margem • %3$d/maço • +%4$d excedente</string>
+    <string name="wholesale_row_bunches">%1$d maços</string>
+
+    <string name="cooler_header_title">Lista de Separação da Câmara Fria</string>
+    <string name="cooler_progress_detail">%1$d/%2$d maços separados • %3$d/%4$d hastes</string>
+    <string name="action_reset">Redefinir</string>
+    <string name="cooler_filter_all">Todas as Hastes</string>
+    <string name="cooler_filter_remaining">Apenas Pendentes</string>
+    <string name="cooler_all_packed_or_empty">Todos os maços separados ou nenhuma haste programada ainda.</string>
+    <string name="cooler_tone_group_header">%1$s (%2$d/%3$d maços)</string>
+    <string name="a11y_toggle_cooler_packed">Alternar status de separação do maço</string>
+    <string name="cooler_item_detail">%1$d× maços (%2$d/maço = %3$d hastes) • +%4$d excedente</string>
+
+    <string name="paywall_title">StemLedger Studio Pro</string>
+    <string name="paywall_subtitle">Desbloqueie análise de faturas e painéis com Gemini 2.5 Flash, PDFs profissionais, arquivos ilimitados e sincronização com Google Cloud.</string>
+    <string name="paywall_pending_notice">Sua compra no Google Play está pendente de confirmação e será desbloqueada automaticamente assim que concluída.</string>
+    <string name="paywall_best_value">MELHOR VALOR</string>
+    <string name="action_restore_purchases">Restaurar Compras</string>
+    <string name="action_close">Fechar</string>
+    <string name="debug_pro_preview_title">Modo de Teste: Prévia Pro</string>
+    <string name="debug_pro_preview_subtitle">Chave de depuração para testar recursos Pro offline sem pagamento na Play.</string>
+
+    <string name="studio_events_title">Projetos de Casamentos e Eventos</string>
+    <string name="action_new_event">Novo Evento</string>
+    <string name="action_new_event_pro">Novo Evento (Pro)</string>
+    <string name="studio_pdf_title">PDFs de Estúdio com Marca</string>
+    <string name="studio_pdf_subtitle_pro">Gere propostas florais prontas para clientes e folhas de separação de câmara offline.</string>
+    <string name="studio_pdf_subtitle_free">Atualize para o Pro para exportar PDFs profissionais de proposta e câmara.</string>
+    <string name="action_proposal_pdf">PDF Proposta</string>
+    <string name="action_cooler_pdf">PDF Câmara</string>
+    <string name="studio_ai_title">Analisador Floral Gemini</string>
+    <string name="studio_ai_subtitle">Extraia preços de faturas de atacadistas ou gere substituições sazonais a partir de foto de inspiração.</string>
+    <string name="action_ai_invoice">Fatura PDF/Img</string>
+    <string name="action_ai_moodboard">Foto Painel</string>
+    <string name="action_ai_sample_preview">Prévia de Amostra</string>
+    <string name="action_import_ai_stems">Adicionar Hastes ao Catálogo</string>
+    <string name="studio_sync_title">Backup no Google Cloud</string>
+    <string name="studio_sync_offline_note">O login opcional com Google sincroniza eventos, receitas e preços entre dispositivos.</string>
+    <string name="action_google_sign_in">Entrar com o Google</string>
+    <string name="action_sign_out">Sair</string>
+    <string name="action_sync_now">Sincronizar Agora</string>
+    <string name="studio_settings_title">Backups e Configurações</string>
+    <string name="action_export_json">Backup JSON</string>
+    <string name="action_restore_json">Restaurar JSON</string>
+    <string name="setting_dynamic_color">Usar Cor Dinâmica Material You</string>
+    <string name="pro_status_active">Studio Pro Ativo — Gerenciar Plano</string>
+    <string name="action_upgrade_pro">Atualizar para Studio Pro</string>
+    <string name="dialog_new_event_title">Novo Projeto de Evento</string>
+    <string name="field_event_name">Nome do Evento</string>
+    <string name="field_client_name">Anfitriões / Casal</string>
+    <string name="field_event_date">Data do Evento</string>
+</resources>

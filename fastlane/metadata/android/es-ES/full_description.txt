@@ -1,0 +1,19 @@
+StemLedger es la calculadora de tallos para floristas, libro de recetas de bodas y lista de verificación de cámara fría diseñada para estudios florales independientes.
+
+Deja de pagar por software de gestión obsoleto que falla en las cámaras frigoríficas. StemLedger funciona 100% sin conexión, sin anuncios y sin registros obligatorios.
+
+CARACTERÍSTICAS PRINCIPALES
+• Banco de Recetas en Acordeón: Crea ramos de novia, centros de mesa y arcos ceremoniales sobre una barra flotante de resumen de manojos y cámara.
+• Redondeo de Manojos y Margen de Merma: Agrupa los tallos necesarios, añade tu margen de desperdicio (ej. 10%) y redondea a tamaños reales de venta al por mayor (10, 12, 25 o 50 tallos) para ver el excedente exacto.
+• Motor de Márgenes Floral y Materiales: Separa el margen floral perecedero (3.5x), el margen de materiales (2x), la mano de obra y las tarifas de envío para presupuestos precisos.
+• Anillo Interactivo de Excedentes: Inspecciona visualmente los tallos netos, el margen de merma y los sobrantes de manojos por variedad.
+• Lista de Cámara y Widget de Pantalla Principal: Organiza los tallos por paleta de colores y marca los manojos listos en almacenamiento frío, sincronizado con un widget de Glance.
+• Compartir Pedidos y Exportar CSV: Comparte pedidos de mayorista formateados o exporta hojas de costos en CSV.
+
+FUNCIONES STUDIO PRO (OPCIONAL)
+• Analizador Gemini 2.5 Flash: Extrae precios de facturas de mayoristas o genera sustituciones estacionales desde fotos de inspiración mediante el selector de fotos de Android.
+• PDFs de Estudio Profesionales: Exporta propuestas florales para clientes y hojas de preparación de cámara independientes.
+• Archivos Ilimitados y Sincronización Opcional con Google Cloud.
+
+PROMESA DE PRIVACIDAD
+Sin anuncios, sin inicio de sesión obligatorio, sin SDKs de rastreo y sin permisos de almacenamiento invasivos. Tus recetas se quedan en tu dispositivo a menos que elijas la copia de seguridad en la nube.

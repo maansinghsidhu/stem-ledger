@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">StemLedger</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free_upgrade">Actualizar a Pro</string>
+    <string name="tab_recipes">Recetas</string>
+    <string name="tab_wholesale">Mayorista</string>
+    <string name="tab_cooler">Cámara</string>
+    <string name="tab_studio">Estudio</string>
+
+    <string name="widget_cooler_header">PREPARACIÓN DE CÁMARA</string>
+    <string name="widget_bunches_progress">%1$d / %2$d manojos empacados</string>
+    <string name="widget_remaining_varieties">%1$d restantes</string>
+    <string name="widget_description">Realiza un seguimiento de los manojos de flores al por mayor empacados en la cámara frigorífica.</string>
+
+    <string name="shortcut_new_recipe_short">Nueva receta</string>
+    <string name="shortcut_new_recipe_long">Añadir receta de arreglo</string>
+    <string name="shortcut_cooler_short">Cámara fría</string>
+    <string name="shortcut_cooler_long">Abrir lista de verificación de cámara</string>
+
+    <string name="a11y_bunch_surplus_canvas">Gráfico de excedente de manojos: %1$d tallos netos, %2$d tallos de margen de merma, %3$d tallos de excedente en %4$d manojos enteros</string>
+    <string name="canvas_bunches_badge">%1$d manojos</string>
+    <string name="canvas_title">Anillo de Tallos y Excedentes</string>
+    <string name="legend_net_stems">Tallos netos de receta</string>
+    <string name="legend_waste_buffer">Margen de merma</string>
+    <string name="legend_bunch_surplus">Excedente de manojo entero</string>
+    <string name="canvas_allocation_bar_label">Toca una porción para inspeccionar el excedente</string>
+    <string name="canvas_inspection_detail">%1$d manojos × %2$d tallos = %3$d pedidos (%4$d netos + %5$d margen + %6$d excedente)</string>
+
+    <string name="floating_bar_empty">Añade una receta de arreglo para calcular los manojos al por mayor</string>
+    <string name="floating_bar_bunches_surplus">%1$d manojos • +%2$d excedente</string>
+    <string name="floating_bar_quote_total">Presupuesto $%1$s</string>
+    <string name="floating_bar_cooler_progress">Cámara %1$d/%2$d</string>
+
+    <string name="action_new_recipe">Nueva Receta</string>
+    <string name="action_add_variety">Añadir Tallo</string>
+    <string name="empty_recipes_title">Tu Banco de Recetas Está Vacío</string>
+    <string name="empty_recipes_body">Crea un ramo de novia, centro de mesa o instalación de ceremonia para calcular los manojos al por mayor automáticamente.</string>
+    <string name="recipe_card_meta">%1$d× cant • %2$d tallos • $%3$s materiales</string>
+    <string name="a11y_expand_recipe">Expandir o contraer tallos de receta</string>
+    <string name="recipe_arrangement_qty_label">Cantidad de arreglos</string>
+    <string name="a11y_decrease_qty">Disminuir cantidad de arreglos</string>
+    <string name="a11y_increase_qty">Aumentar cantidad de arreglos</string>
+    <string name="recipe_line_total_stems">%1$d / unidad • %2$d tallos totales</string>
+    <string name="a11y_decrease_stems">Disminuir tallos por arreglo</string>
+    <string name="a11y_increase_stems">Aumentar tallos por arreglo</string>
+    <string name="action_add_stem_line">Añadir Línea de Tallo</string>
+    <string name="a11y_delete_recipe">Eliminar receta de arreglo</string>
+
+    <string name="dialog_new_recipe_title">Nueva Receta de Arreglo</string>
+    <string name="field_recipe_title">Nombre del Arreglo</string>
+    <string name="field_recipe_category">Categoría</string>
+    <string name="field_arrangement_qty">Cantidad</string>
+    <string name="field_hardgoods_cost">Materiales ($)</string>
+    <string name="field_starter_stem_label">Variedad de tallo inicial</string>
+    <string name="field_stems_per_unit">Tallos por unidad</string>
+    <string name="action_save_recipe">Guardar Receta</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="dialog_add_stem_prompt">Elige una variedad de tallo y tallos por arreglo:</string>
+    <string name="action_add">Añadir</string>
+    <string name="dialog_new_variety_title">Añadir Tallo Mayorista</string>
+    <string name="field_variety_name">Nombre de Variedad</string>
+    <string name="field_bunch_size">Tamaño de Manojο</string>
+    <string name="field_bunch_cost">Costo de Manojο ($)</string>
+    <string name="action_save">Guardar</string>
+
+    <string name="wholesale_empty_state">Ningún evento activo seleccionado. Crea un evento o receta primero.</string>
+    <string name="wholesale_engine_title">Motor de Margen y Merma</string>
+    <string name="slider_waste_pct">Margen de Merma y Desperdicio: %1$d%%</string>
+    <string name="slider_floral_markup">Margen Floral: %1$sx</string>
+    <string name="slider_hardgoods_markup">Margen de Materiales: %1$sx</string>
+    <string name="slider_labor_pct">Mano de Obra de Diseño: %1$d%%</string>
+    <string name="quote_floral_retail">Subtotal Minorista Floral</string>
+    <string name="quote_hardgoods_retail">Subtotal Minorista Materiales</string>
+    <string name="quote_labor_fee">Tarifa de Mano de Obra</string>
+    <string name="quote_strike_fee">Tarifa de Envío y Retiro</string>
+    <string name="quote_grand_total">Presupuesto al Cliente</string>
+    <string name="quote_margin_note">Inversión mayorista $%1$s • Margen bruto %2$s%%</string>
+    <string name="action_share_order">Compartir Pedido</string>
+    <string name="action_export_csv">Exportar CSV</string>
+    <string name="wholesale_ledger_heading">Libro Mayor de Manojos Mayoristas</string>
+    <string name="wholesale_row_detail">%1$d neto + %2$d margen • %3$d/manojo • +%4$d excedente</string>
+    <string name="wholesale_row_bunches">%1$d manojos</string>
+
+    <string name="cooler_header_title">Lista de Cámara Frigorífica</string>
+    <string name="cooler_progress_detail">%1$d/%2$d manojos empacados • %3$d/%4$d tallos</string>
+    <string name="action_reset">Restablecer</string>
+    <string name="cooler_filter_all">Todos los Tallos</string>
+    <string name="cooler_filter_remaining">Solo Pendientes</string>
+    <string name="cooler_all_packed_or_empty">Todos los manojos empacados o sin tallos programados aún.</string>
+    <string name="cooler_tone_group_header">%1$s (%2$d/%3$d manojos)</string>
+    <string name="a11y_toggle_cooler_packed">Alternar estado de empaque de manojo</string>
+    <string name="cooler_item_detail">%1$d× manojos (%2$d/man = %3$d tallos) • +%4$d excedente</string>
+
+    <string name="paywall_title">StemLedger Studio Pro</string>
+    <string name="paywall_subtitle">Desbloquea análisis de facturas y tableros de inspiración con Gemini 2.5 Flash, PDFs profesionales, archivos ilimitados y sincronización con Google Cloud.</string>
+    <string name="paywall_pending_notice">Tu compra en Google Play está pendiente de confirmación y se desbloqueará automáticamente al completarse.</string>
+    <string name="paywall_best_value">MEJOR VALOR</string>
+    <string name="action_restore_purchases">Restaurar Compras</string>
+    <string name="action_close">Cerrar</string>
+    <string name="debug_pro_preview_title">Modo de Prueba: Vista Previa Pro</string>
+    <string name="debug_pro_preview_subtitle">Interruptor de depuración para probar funciones Pro sin pago de Play.</string>
+
+    <string name="studio_events_title">Proyectos de Bodas y Eventos</string>
+    <string name="action_new_event">Nuevo Evento</string>
+    <string name="action_new_event_pro">Nuevo Evento (Pro)</string>
+    <string name="studio_pdf_title">PDFs de Estudio con Marca</string>
+    <string name="studio_pdf_subtitle_pro">Genera propuestas florales para clientes y hojas de cámara frigorífica sin conexión.</string>
+    <string name="studio_pdf_subtitle_free">Actualiza a Pro para exportar PDFs profesionales de propuesta y cámara.</string>
+    <string name="action_proposal_pdf">PDF Propuesta</string>
+    <string name="action_cooler_pdf">PDF Cámara</string>
+    <string name="studio_ai_title">Analizador Floral Gemini</string>
+    <string name="studio_ai_subtitle">Extrae precios de facturas mayoristas o genera sustituciones estacionales desde una foto de inspiración.</string>
+    <string name="action_ai_invoice">Factura PDF/Img</string>
+    <string name="action_ai_moodboard">Foto Tablero</string>
+    <string name="action_ai_sample_preview">Vista Previa de Muestra</string>
+    <string name="action_import_ai_stems">Añadir Tallos al Catálogo</string>
+    <string name="studio_sync_title">Copia de Seguridad en Google Cloud</string>
+    <string name="studio_sync_offline_note">El inicio de sesión opcional con Google sincroniza eventos, recetas y precios entre dispositivos.</string>
+    <string name="action_google_sign_in">Iniciar Sesión con Google</string>
+    <string name="action_sign_out">Cerrar Sesión</string>
+    <string name="action_sync_now">Sincronizar Ahora</string>
+    <string name="studio_settings_title">Copias de Seguridad y Ajustes</string>
+    <string name="action_export_json">Copia JSON</string>
+    <string name="action_restore_json">Restaurar JSON</string>
+    <string name="setting_dynamic_color">Usar Color Dinámico Material You</string>
+    <string name="pro_status_active">Studio Pro Activo — Gestionar Plan</string>
+    <string name="action_upgrade_pro">Actualizar a Studio Pro</string>
+    <string name="dialog_new_event_title">Nuevo Proyecto de Evento</string>
+    <string name="field_event_name">Nombre del Evento</string>
+    <string name="field_client_name">Pareja Anfitriona / Cliente</string>
+    <string name="field_event_date">Fecha del Evento</string>
+</resources>

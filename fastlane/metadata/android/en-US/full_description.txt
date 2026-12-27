@@ -1,0 +1,19 @@
+StemLedger is the offline florist stem count calculator, wedding flower recipe pricing ledger, and cooler pull checklist built for independent floral studios.
+
+Stop paying for bloated desktop-only floral CRMs that fail inside walk-in coolers. StemLedger works 100% offline with zero ads and zero forced sign-up.
+
+CORE WORKBENCH FEATURES
+• Recipe-Card Accordion Workbench: Build bridal bouquets, centerpieces, and ceremony arch installations above a live floating wholesale-bunch and cooler-pull summary bar.
+• Wholesale Bunch Rounding & Surplus Math: Automatically aggregate stem counts across all arrangements, add your waste/shrinkage buffer (e.g. 10%), and round up to real wholesale bunch sizes (10, 12, 25, or 50 stems) to see exact leftover tuck-in stems.
+• Floral vs. Hardgoods Markup Engine: Separate perishable floral markup (3.5x), hardgoods/vessel markup (2x), studio design labor percentage, and delivery/strike fees for accurate client retail quotes and gross margin tracking.
+• Interactive Bunch-Surplus Ring & Allocation Canvas: Inspect net stems, shrinkage allowance, and wholesale surplus visually by variety.
+• Cooler Pull Checklist & Home Screen Widget: Group stems by color palette and check off packed bunches in cold storage, synced directly to a Jetpack Glance home-screen widget.
+• One-Tap Wholesale Share & CSV Export: Share formatted wholesale flower orders or detailed cost-breakdown CSV spreadsheets.
+
+STUDIO PRO FEATURES (OPTIONAL UPGRADE)
+• Gemini 2.5 Flash Invoice & Moodboard Parser: Extract stem prices and bunch sizes from wholesaler invoices or generate seasonal stem substitutions from client inspiration photos via Android Photo Picker.
+• Branded Studio PDFs: Export client-ready Floral Proposals and separate Studio Cooler Pull & Recipe Sheets.
+• Unlimited Event Archives & Optional Google Cloud Sync across devices.
+
+PRIVACY PROMISE
+Zero ads, zero forced login, zero tracking SDKs, and zero sensitive storage permissions. Your recipes stay on your device unless you choose optional cloud backup.

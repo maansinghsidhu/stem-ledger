@@ -1,0 +1,19 @@
+StemLedger ist der Offline-Blumenstiel-Zählrechner, das Hochzeitsblumen-Rezept-Preiskalkulationsjournal und die Kommissionierliste für unabhängige Blumenstudios.
+
+Schluss mit überflüssigen Desktop-CRMs, die im Kühlraum versagen. StemLedger arbeitet zu 100 % offline – ohne Werbung und ohne Registrierungszwang.
+
+HAUPTFUNKTIONEN DER WERKBANK
+• Rezept-Karten-Akkordeon-Werkbank: Erstellen Sie Brautsträuße, Tischschmuck und Zeremonienbögen über einer interaktiven Zusammenfassungsleiste für Großhandelsbunde und Kühlung.
+• Großhandels-Bund-Rundung &amp; Überschuss-Mathematik: Aggregieren Sie Stielmengen automatisch, fügen Sie Ihren Abfallpuffer hinzu (z. B. 10 %) und runden Sie auf echte Großhandelsbunde auf (10, 12, 25 oder 50 Stiele), um exakte Überschüsse zu sehen.
+• Blumen- vs. Hartwaren-Aufschlag-Engine: Trennen Sie verderbliche Blumenaufschläge (3,5x), Gefäß-/Hartwarenaufschläge (2x), Design-Arbeitskosten und Liefergebühren für präzise Kundenangebote.
+• Interaktiver Bund-Überschuss-Ring &amp; Zuordnungs-Canvas: Prüfen Sie Nettostiele, Schwundpuffer und Großhandelsüberschüsse visuell nach Sorten.
+• Kühlraum-Kommissionierliste &amp; Startbildschirm-Widget: Sortieren Sie Stiele nach Farbpaletten und haken Sie gepackte Bunde direkt über das Jetpack Glance-Widget ab.
+• Ein-Tipp-Großhandelsteilung &amp; CSV-Export: Teilen Sie formatierte Blumenbestellungen oder detaillierte Kosten-Tabellen.
+
+STUDIO PRO-FUNKTIONEN (OPTIONALES UPGRADE)
+• Gemini 2.5 Flash Rechnungs- &amp; Moodboard-Parser: Extrahieren Sie Stielpreise aus Großhändlerrechnungen oder generieren Sie saisonale Ersatzsorten per Android-Fotoauswahl.
+• Gebrandete Studio-PDFs: Exportieren Sie kundenfertige Blumenangebote und separate Kühler-Kommissionierblätter.
+• Unbegrenzte Event-Archive &amp; optionale Google Cloud-Synchronisierung.
+
+DATENSCHUTZ-VERSPRECHEN
+Keine Werbung, kein Zwanglogin, keine Tracking-SDKs und keine sensiblen Speicherberechtigungen. Ihre Rezepte bleiben lokal auf Ihrem Gerät.

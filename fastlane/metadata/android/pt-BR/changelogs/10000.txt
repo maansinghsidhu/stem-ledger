@@ -1,0 +1,1 @@
+Versão inicial v1.0.0: Bancada de receitas em acordeón, motor de arredondamento de atacado, anel interativo de excedentes, lista de câmara e widget Glance, plano Pro com Play Billing v8, analisador Gemini 2.5 Flash, PDFs personalizados e suporte multilíngue.

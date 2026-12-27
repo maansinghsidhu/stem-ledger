@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">StemLedger</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free_upgrade">Proにアップグレード</string>
+    <string name="tab_recipes">レシピ</string>
+    <string name="tab_wholesale">卸売</string>
+    <string name="tab_cooler">クーラー</string>
+    <string name="tab_studio">スタジオ</string>
+
+    <string name="widget_cooler_header">クーラーピック</string>
+    <string name="widget_bunches_progress">%1$d / %2$d バンドル梱包済み</string>
+    <string name="widget_remaining_varieties">残り %1$d</string>
+    <string name="widget_description">スタジオクーラー内の卸売フラワーバンドルを追跡します。</string>
+
+    <string name="shortcut_new_recipe_short">新規レシピ</string>
+    <string name="shortcut_new_recipe_long">アレンジメントレシピを追加</string>
+    <string name="shortcut_cooler_short">クーラーピック</string>
+    <string name="shortcut_cooler_long">クーラーピックチェックリストを開く</string>
+
+    <string name="a11y_bunch_surplus_canvas">バンドル余剰チャート: 正味ステム %1$d本、廃棄バッファ %2$d本、余剰ステム %3$d本 (計 %4$d バンドル)</string>
+    <string name="canvas_bunches_badge">%1$d バンドル</string>
+    <string name="canvas_title">ステム &amp; 余剰リング</string>
+    <string name="legend_net_stems">正味レシピステム</string>
+    <string name="legend_waste_buffer">ロスバッファ</string>
+    <string name="legend_bunch_surplus">全バンドル余剰</string>
+    <string name="canvas_allocation_bar_label">ステムスライスをタップして全バンドル余剰を確認</string>
+    <string name="canvas_inspection_detail">%1$d バンドル × %2$d 本 = %3$d 発注 (%4$d 正味 + %5$d バッファ + %6$d 余剰)</string>
+
+    <string name="floating_bar_empty">アレンジメントレシピを追加して卸売バンドルを計算</string>
+    <string name="floating_bar_bunches_surplus">%1$d バンドル • +%2$d 余剰</string>
+    <string name="floating_bar_quote_total">小売見積 $%1$s</string>
+    <string name="floating_bar_cooler_progress">クーラー %1$d/%2$d</string>
+
+    <string name="action_new_recipe">新規レシピ</string>
+    <string name="action_add_variety">ステム追加</string>
+    <string name="empty_recipes_title">レシピワークベンチが空です</string>
+    <string name="empty_recipes_body">ブライダルブーケ、センターピース、またはセレモニー装飾を作成して、卸売バンドルを自動計算します。</string>
+    <string name="recipe_card_meta">%1$d× 数量 • %2$d ステム • $%3$s ハードグッズ</string>
+    <string name="a11y_expand_recipe">レシピステムを展開または折りたたむ</string>
+    <string name="recipe_arrangement_qty_label">アレンジメント数量</string>
+    <string name="a11y_decrease_qty">アレンジメント数量を減らす</string>
+    <string name="a11y_increase_qty">アレンジメント数量を増やす</string>
+    <string name="recipe_line_total_stems">%1$d / ユニット • 計 %2$d ステム</string>
+    <string name="a11y_decrease_stems">アレンジメントあたりのステム数を減らす</string>
+    <string name="a11y_increase_stems">アレンジメントあたりのステム数を増やす</string>
+    <string name="action_add_stem_line">ステム行を追加</string>
+    <string name="a11y_delete_recipe">アレンジメントレシピを削除</string>
+
+    <string name="dialog_new_recipe_title">新規アレンジメントレシピ</string>
+    <string name="field_recipe_title">アレンジメント名</string>
+    <string name="field_recipe_category">カテゴリ</string>
+    <string name="field_arrangement_qty">数量</string>
+    <string name="field_hardgoods_cost">ハードグッズ費用 ($)</string>
+    <string name="field_starter_stem_label">スターターステム品種</string>
+    <string name="field_stems_per_unit">1ユニットあたりステム数</string>
+    <string name="action_save_recipe">レシピを保存</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="dialog_add_stem_prompt">ステム品種とアレンジメントあたりステム数を選択:</string>
+    <string name="action_add">追加</string>
+    <string name="dialog_new_variety_title">卸売ステムを追加</string>
+    <string name="field_variety_name">ステム品種名</string>
+    <string name="field_bunch_size">バンドルサイズ</string>
+    <string name="field_bunch_cost">バンドル費用 ($)</string>
+    <string name="action_save">保存</string>
+
+    <string name="wholesale_empty_state">アクティブなイベントが選択されていません。最初にイベントまたはレシピを作成してください。</string>
+    <string name="wholesale_engine_title">マークアップ &amp; ロス管理エンジン</string>
+    <string name="slider_waste_pct">ロス &amp; 廃棄バッファ: %1$d%%</string>
+    <string name="slider_floral_markup">フラワーマークアップ: %1$sx</string>
+    <string name="slider_hardgoods_markup">ハードグッズマークアップ: %1$sx</string>
+    <string name="slider_labor_pct">デザイン &amp; 準備労力: %1$d%%</string>
+    <string name="quote_floral_retail">フラワー小売小計</string>
+    <string name="quote_hardgoods_retail">ハードグッズ小売小計</string>
+    <string name="quote_labor_fee">スタジオ労力フィー</string>
+    <string name="quote_strike_fee">配送 &amp; 回収フィー</string>
+    <string name="quote_grand_total">クライアント小売見積</string>
+    <string name="quote_margin_note">卸売支出 $%1$s • 粗利益 %2$s%%</string>
+    <string name="action_share_order">注文を共有</string>
+    <string name="action_export_csv">CSVエクスポート</string>
+    <string name="wholesale_ledger_heading">卸売バンドル台帳</string>
+    <string name="wholesale_row_detail">%1$d 正味 + %2$d バッファ • %3$d/バンドル • +%4$d 余剰</string>
+    <string name="wholesale_row_bunches">%1$d バンドル</string>
+
+    <string name="cooler_header_title">ウォークインクーラーピックリスト</string>
+    <string name="cooler_progress_detail">%1$d/%2$d バンドル梱包済み • %3$d/%4$d ステム</string>
+    <string name="action_reset">リセット</string>
+    <string name="cooler_filter_all">すべてのステム</string>
+    <string name="cooler_filter_remaining">未梱包のみ</string>
+    <string name="cooler_all_packed_or_empty">すべてのバンドルが梱包済むか、まだステムが予定されていません。</string>
+    <string name="cooler_tone_group_header">%1$s (%2$d/%3$d バンドル)</string>
+    <string name="a11y_toggle_cooler_packed">クーラーバンドルの梱包状態を切り替える</string>
+    <string name="cooler_item_detail">%1$d× バンドル (%2$d/バンドル = %3$d ステム) • +%4$d 余剰</string>
+
+    <string name="paywall_title">StemLedger Studio Pro</string>
+    <string name="paywall_subtitle">Gemini 2.5 Flashによる請求書・ムードボード解析、ブランド付きクライアント・クーラーPDF、マルチイベントアーカイブ、Googleクラウド同期を解除します。</string>
+    <string name="paywall_pending_notice">Google Playのご購入の確認待ちです。処理完了後に自動的に解除されます。</string>
+    <string name="paywall_best_value">ベストバリュー</string>
+    <string name="action_restore_purchases">購入を復元</string>
+    <string name="action_close">閉じる</string>
+    <string name="debug_pro_preview_title">テストモード: Proプレビュー</string>
+    <string name="debug_pro_preview_subtitle">Play決済なしでProワークフローをオフラインプレビューするためのデバッグ専用スイッチです。</string>
+
+    <string name="studio_events_title">ウェディング &amp; イベントプロジェクト</string>
+    <string name="action_new_event">新規イベント</string>
+    <string name="action_new_event_pro">新規イベント (Pro)</string>
+    <string name="studio_pdf_title">ブランド付きスタジオPDF</string>
+    <string name="studio_pdf_subtitle_pro">クライアント提出用フラワー提案書およびスタジオクーラーピックシートをオフラインで生成します。</string>
+    <string name="studio_pdf_subtitle_free">Proにアップグレードして、ブランド付きクライアント提案書およびクーラーピックPDFをエクスポート。</string>
+    <string name="action_proposal_pdf">提案書PDF</string>
+    <string name="action_cooler_pdf">クーラーPDF</string>
+    <string name="studio_ai_title">Geminiフラワーパーサー</string>
+    <string name="studio_ai_subtitle">卸売業者請求書のステム価格抽出や、インスピレーション写真からの季節代替提案を行います。</string>
+    <string name="action_ai_invoice">請求書PDF/画像</string>
+    <string name="action_ai_moodboard">ムードボード写真</string>
+    <string name="action_ai_sample_preview">スタジオサンプルプレビュー</string>
+    <string name="action_import_ai_stems">カタログにステムを追加</string>
+    <string name="studio_sync_title">Googleクラウドバックアップ</string>
+    <string name="studio_sync_offline_note">オプションのGoogleサインインで、イベント、レシピ、ステム価格をスタジオデバイス間で同期します。</string>
+    <string name="action_google_sign_in">Googleサインイン</string>
+    <string name="action_sign_out">サインアウト</string>
+    <string name="action_sync_now">今すぐ同期</string>
+    <string name="studio_settings_title">バックアップ &amp; スタジオ設定</string>
+    <string name="action_export_json">JSONバックアップ</string>
+    <string name="action_restore_json">JSON復元</string>
+    <string name="setting_dynamic_color">Material Youダイナミックカラーを使用</string>
+    <string name="pro_status_active">スタジオPro有効 — プラン管理</string>
+    <string name="action_upgrade_pro">Studio Proにアップグレード</string>
+    <string name="dialog_new_event_title">新規イベントプロジェクト</string>
+    <string name="field_event_name">イベント名</string>
+    <string name="field_client_name">クライアントカップル / 主催者</string>
+    <string name="field_event_date">イベント日</string>
+</resources>
