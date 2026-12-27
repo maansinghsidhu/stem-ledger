@@ -4,8 +4,8 @@ import android.content.Context
 import android.net.Uri
 import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
-import com.google.firebase.ai.GenerativeBackend
 import com.google.firebase.ai.ai
+import com.google.firebase.ai.type.GenerativeBackend
 import com.google.firebase.ai.type.content
 import com.northfield.stemledger.domain.AiParseMode
 import com.northfield.stemledger.domain.MoodboardSubstitutionResult
