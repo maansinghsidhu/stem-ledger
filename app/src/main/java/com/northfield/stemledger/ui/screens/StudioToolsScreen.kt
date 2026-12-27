@@ -49,6 +49,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.stemledger.R
 import com.northfield.stemledger.domain.AiParseMode
+import com.northfield.stemledger.domain.MoodboardSubstitutionResult
 import com.northfield.stemledger.ui.StemLedgerUiState
 import com.northfield.stemledger.ui.theme.tabular
 import java.util.Locale
@@ -77,28 +78,14 @@ fun StudioToolsScreen(
     var pendingAiMode by remember { mutableStateOf(AiParseMode.WHOLESALER_INVOICE) }
     var showNewEventDialog by remember { mutableStateOf(false) }
 
-    val photoPicker = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.PickVisualMedia(),
-    ) { uri ->
-        if (uri != null) {
-            onAnalyzeMedia(uri, pendingAiMode)
-        }
+    val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) onAnalyzeMedia(uri, pendingAiMode)
     }
-
-    val pdfPicker = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument(),
-    ) { uri ->
-        if (uri != null) {
-            onAnalyzeMedia(uri, AiParseMode.WHOLESALER_INVOICE)
-        }
+    val pdfPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) onAnalyzeMedia(uri, AiParseMode.WHOLESALER_INVOICE)
     }
-
-    val backupRestorePicker = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument(),
-    ) { uri ->
-        if (uri != null) {
-            onImportBackup(uri)
-        }
+    val backupRestorePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) onImportBackup(uri)
     }
 
     LazyColumn(
@@ -121,24 +108,16 @@ fun StudioToolsScreen(
                 },
             )
         }
-
         item(key = "pdf_card") {
-            PdfExportCard(
-                isPro = state.billingState.isPro,
-                onExportClientPdf = onExportClientPdf,
-                onExportCoolerPdf = onExportCoolerPdf,
-            )
+            PdfExportCard(state.billingState.isPro, onExportClientPdf, onExportCoolerPdf)
         }
-
         item(key = "ai_card") {
             AiParserCard(
                 state = state,
                 onPickMoodboard = {
                     if (state.billingState.isPro) {
                         pendingAiMode = AiParseMode.INSPIRATION_MOODBOARD
-                        photoPicker.launch(
-                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
-                        )
+                        photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                     } else {
                         onOpenPaywall()
                     }
@@ -155,7 +134,6 @@ fun StudioToolsScreen(
                 onImportAiStems = onImportAiStems,
             )
         }
-
         item(key = "cloud_card") {
             CloudSyncCard(
                 state = state,
@@ -164,7 +142,6 @@ fun StudioToolsScreen(
                 onSyncNow = onSyncCloud,
             )
         }
-
         item(key = "backup_settings_card") {
             BackupAndSettingsCard(
                 state = state,
@@ -237,24 +214,13 @@ private fun EventsSwitcherCard(
                     },
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 14.dp, vertical = 10.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = event.name,
-                                style = MaterialTheme.typography.titleMedium,
-                            )
-                            Text(
-                                text = "${event.clientName} • ${event.eventDateLabel}",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
+                    Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
+                        Text(text = event.name, style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            text = "${event.clientName} • ${event.eventDateLabel}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
                 }
             }
@@ -277,10 +243,7 @@ private fun PdfExportCard(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text(
-                text = stringResource(R.string.studio_pdf_title),
-                style = MaterialTheme.typography.titleLarge,
-            )
+            Text(text = stringResource(R.string.studio_pdf_title), style = MaterialTheme.typography.titleLarge)
             Text(
                 text = if (isPro) {
                     stringResource(R.string.studio_pdf_subtitle_pro)
@@ -356,89 +319,99 @@ private fun AiParserCard(
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                 )
-                Text(
-                    text = stringResource(R.string.studio_ai_title),
-                    style = MaterialTheme.typography.titleLarge,
-                )
+                Text(text = stringResource(R.string.studio_ai_title), style = MaterialTheme.typography.titleLarge)
             }
             Text(
                 text = stringResource(R.string.studio_ai_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-
             if (state.isAiBusy) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.CenterHorizontally))
             } else {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Button(
-                        onClick = onPickInvoice,
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("btn_ai_parse_invoice"),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.action_ai_invoice),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                    OutlinedButton(
-                        onClick = onPickMoodboard,
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("btn_ai_moodboard"),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.action_ai_moodboard),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
-                TextButton(
-                    onClick = onRunPreviewSample,
-                    modifier = Modifier.testTag("btn_ai_sample_preview"),
-                ) {
-                    Text(text = stringResource(R.string.action_ai_sample_preview))
-                }
+                AiActionButtonsRow(onPickInvoice, onPickMoodboard, onRunPreviewSample)
             }
+            state.aiResult?.let { AiResultPreviewBox(result = it, onImportAiStems = onImportAiStems) }
+        }
+    }
+}
 
-            state.aiResult?.let { result ->
-                Surface(
-                    shape = RoundedCornerShape(14.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("card_ai_result_preview"),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Text(
-                            text = result.summary,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        result.stems.forEach { stem ->
-                            val costFmt = String.format(Locale.US, "%.2f", stem.wholesaleBunchCost)
-                            Text(
-                                text = "• ${stem.name} (${stem.bunchSize}/bn, $$costFmt)",
-                                style = MaterialTheme.typography.bodySmall.tabular(),
-                            )
-                        }
-                        FilledTonalButton(
-                            onClick = onImportAiStems,
-                            modifier = Modifier.testTag("btn_import_ai_stems"),
-                        ) {
-                            Text(text = stringResource(R.string.action_import_ai_stems))
-                        }
-                    }
-                }
+@Composable
+private fun AiActionButtonsRow(
+    onPickInvoice: () -> Unit,
+    onPickMoodboard: () -> Unit,
+    onRunPreviewSample: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(
+            onClick = onPickInvoice,
+            modifier = Modifier
+                .weight(1f)
+                .testTag("btn_ai_parse_invoice"),
+        ) {
+            Text(
+                text = stringResource(R.string.action_ai_invoice),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        OutlinedButton(
+            onClick = onPickMoodboard,
+            modifier = Modifier
+                .weight(1f)
+                .testTag("btn_ai_moodboard"),
+        ) {
+            Text(
+                text = stringResource(R.string.action_ai_moodboard),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+    TextButton(
+        onClick = onRunPreviewSample,
+        modifier = Modifier.testTag("btn_ai_sample_preview"),
+    ) {
+        Text(text = stringResource(R.string.action_ai_sample_preview))
+    }
+}
+
+@Composable
+private fun AiResultPreviewBox(
+    result: MoodboardSubstitutionResult,
+    onImportAiStems: () -> Unit,
+) {
+    Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("card_ai_result_preview"),
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                text = result.summary,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            result.stems.forEach { stem ->
+                val costFmt = String.format(Locale.US, "%.2f", stem.wholesaleBunchCost)
+                Text(
+                    text = "• ${stem.name} (${stem.bunchSize}/bn, $$costFmt)",
+                    style = MaterialTheme.typography.bodySmall.tabular(),
+                )
+            }
+            FilledTonalButton(
+                onClick = onImportAiStems,
+                modifier = Modifier.testTag("btn_import_ai_stems"),
+            ) {
+                Text(text = stringResource(R.string.action_import_ai_stems))
             }
         }
     }
@@ -470,10 +443,7 @@ private fun CloudSyncCard(
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.secondary,
                 )
-                Text(
-                    text = stringResource(R.string.studio_sync_title),
-                    style = MaterialTheme.typography.titleLarge,
-                )
+                Text(text = stringResource(R.string.studio_sync_title), style = MaterialTheme.typography.titleLarge)
             }
             Text(
                 text = sync.userEmail ?: stringResource(R.string.studio_sync_offline_note),
@@ -489,17 +459,11 @@ private fun CloudSyncCard(
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!sync.isSignedIn) {
-                    OutlinedButton(
-                        onClick = onSignIn,
-                        modifier = Modifier.testTag("btn_google_sign_in"),
-                    ) {
+                    OutlinedButton(onClick = onSignIn, modifier = Modifier.testTag("btn_google_sign_in")) {
                         Text(text = stringResource(R.string.action_google_sign_in))
                     }
                 } else {
-                    OutlinedButton(
-                        onClick = onSignOut,
-                        modifier = Modifier.testTag("btn_google_sign_out"),
-                    ) {
+                    OutlinedButton(onClick = onSignOut, modifier = Modifier.testTag("btn_google_sign_out")) {
                         Text(text = stringResource(R.string.action_sign_out))
                     }
                 }
@@ -533,83 +497,23 @@ private fun BackupAndSettingsCard(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = stringResource(R.string.studio_settings_title),
-                style = MaterialTheme.typography.titleLarge,
-            )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                OutlinedButton(
-                    onClick = onExportBackup,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("btn_export_json_backup"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Upload,
-                        contentDescription = null,
-                        modifier = Modifier.padding(end = 6.dp),
-                    )
-                    Text(text = stringResource(R.string.action_export_json))
-                }
-                OutlinedButton(
-                    onClick = onRestoreBackup,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("btn_import_json_backup"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Download,
-                        contentDescription = null,
-                        modifier = Modifier.padding(end = 6.dp),
-                    )
-                    Text(text = stringResource(R.string.action_restore_json))
-                }
-            }
-
+            Text(text = stringResource(R.string.studio_settings_title), style = MaterialTheme.typography.titleLarge)
+            BackupActionsRow(onExportBackup = onExportBackup, onRestoreBackup = onRestoreBackup)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = stringResource(R.string.setting_dynamic_color),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+                Text(text = stringResource(R.string.setting_dynamic_color), style = MaterialTheme.typography.bodyMedium)
                 Switch(
                     checked = state.preferences.dynamicColorEnabled,
                     onCheckedChange = onToggleDynamicColor,
                     modifier = Modifier.testTag("switch_dynamic_color"),
                 )
             }
-
             if (state.billingState.isDebugPreviewAvailable) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.debug_pro_preview_title),
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                        Text(
-                            text = stringResource(R.string.debug_pro_preview_subtitle),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Switch(
-                        checked = state.billingState.isPro,
-                        onCheckedChange = onToggleDebugPro,
-                        modifier = Modifier.testTag("switch_settings_pro_preview"),
-                    )
-                }
+                DebugProToggleRow(isPro = state.billingState.isPro, onToggle = onToggleDebugPro)
             }
-
             Button(
                 onClick = onOpenPaywall,
                 modifier = Modifier
@@ -625,6 +529,64 @@ private fun BackupAndSettingsCard(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun BackupActionsRow(onExportBackup: () -> Unit, onRestoreBackup: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        OutlinedButton(
+            onClick = onExportBackup,
+            modifier = Modifier
+                .weight(1f)
+                .testTag("btn_export_json_backup"),
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Upload,
+                contentDescription = null,
+                modifier = Modifier.padding(end = 6.dp),
+            )
+            Text(text = stringResource(R.string.action_export_json))
+        }
+        OutlinedButton(
+            onClick = onRestoreBackup,
+            modifier = Modifier
+                .weight(1f)
+                .testTag("btn_import_json_backup"),
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Download,
+                contentDescription = null,
+                modifier = Modifier.padding(end = 6.dp),
+            )
+            Text(text = stringResource(R.string.action_restore_json))
+        }
+    }
+}
+
+@Composable
+private fun DebugProToggleRow(isPro: Boolean, onToggle: (Boolean) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(text = stringResource(R.string.debug_pro_preview_title), style = MaterialTheme.typography.bodyMedium)
+            Text(
+                text = stringResource(R.string.debug_pro_preview_subtitle),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Switch(
+            checked = isPro,
+            onCheckedChange = onToggle,
+            modifier = Modifier.testTag("switch_settings_pro_preview"),
+        )
     }
 }
 

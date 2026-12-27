@@ -246,28 +246,14 @@ class PlayBillingManager(
         var hasPending = false
 
         for (purchase in purchases) {
-            val matchingProduct = purchase.products.firstOrNull { productId ->
-                productId in BillingProductIds.SUBSCRIPTION_IDS ||
-                    productId in BillingProductIds.ONE_TIME_IDS
-            } ?: continue
-
+            val matchingProduct = findMatchingProductId(purchase) ?: continue
             when (purchase.purchaseState) {
                 Purchase.PurchaseState.PURCHASED -> {
-                    if (!purchase.isAcknowledged) {
-                        val ackParams = AcknowledgePurchaseParams.newBuilder()
-                            .setPurchaseToken(purchase.purchaseToken)
-                            .build()
-                        val ackResult = billingClient.acknowledgePurchase(ackParams)
-                        if (ackResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                            foundPurchasedId = matchingProduct
-                        }
-                    } else {
+                    if (ensureAcknowledged(purchase)) {
                         foundPurchasedId = matchingProduct
                     }
                 }
-                Purchase.PurchaseState.PENDING -> {
-                    hasPending = true
-                }
+                Purchase.PurchaseState.PENDING -> hasPending = true
                 else -> Unit
             }
         }
@@ -276,6 +262,22 @@ class PlayBillingManager(
         activePlayProductId = foundPurchasedId
         _billingState.update { it.copy(isPendingPurchase = hasPending) }
         recomputeEntitlement()
+    }
+
+    private fun findMatchingProductId(purchase: Purchase): String? {
+        return purchase.products.firstOrNull { productId ->
+            productId in BillingProductIds.SUBSCRIPTION_IDS ||
+                productId in BillingProductIds.ONE_TIME_IDS
+        }
+    }
+
+    private suspend fun ensureAcknowledged(purchase: Purchase): Boolean {
+        if (purchase.isAcknowledged) return true
+        val ackParams = AcknowledgePurchaseParams.newBuilder()
+            .setPurchaseToken(purchase.purchaseToken)
+            .build()
+        return billingClient.acknowledgePurchase(ackParams).responseCode ==
+            BillingClient.BillingResponseCode.OK
     }
 
     private fun updateOffersFromCache() {

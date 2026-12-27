@@ -45,82 +45,86 @@ fun FloatingWorkbenchBar(
         tonalElevation = 4.dp,
     ) {
         if (summary == null) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
+            Text(
+                text = stringResource(R.string.floating_bar_empty),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+            )
+        } else {
+            FloatingSummaryContent(
+                summary = summary,
+                onOpenWholesale = onOpenWholesale,
+                onOpenCooler = onOpenCooler,
+            )
+        }
+    }
+}
+
+@Composable
+private fun FloatingSummaryContent(
+    summary: EventQuoteSummary,
+    onOpenWholesale: () -> Unit,
+    onOpenCooler: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Surface(
+            onClick = onOpenWholesale,
+            shape = RoundedCornerShape(14.dp),
+            color = MaterialTheme.colorScheme.primaryContainer,
+            modifier = Modifier
+                .weight(1f)
+                .testTag("btn_floating_wholesale_summary"),
+        ) {
+            Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
                 Text(
-                    text = stringResource(R.string.floating_bar_empty),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    text = stringResource(
+                        R.string.floating_bar_bunches_surplus,
+                        summary.totalBunches,
+                        summary.totalSurplusStems,
+                    ),
+                    style = MaterialTheme.typography.labelLarge.tabular(),
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = stringResource(
+                        R.string.floating_bar_quote_total,
+                        String.format(Locale.US, "%.2f", summary.grandRetailTotal),
+                    ),
+                    style = MaterialTheme.typography.bodySmall.tabular(),
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
-        } else {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Surface(
-                    onClick = onOpenWholesale,
-                    shape = RoundedCornerShape(14.dp),
-                    color = MaterialTheme.colorScheme.primaryContainer,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("btn_floating_wholesale_summary"),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                    ) {
-                        Text(
-                            text = stringResource(
-                                R.string.floating_bar_bunches_surplus,
-                                summary.totalBunches,
-                                summary.totalSurplusStems,
-                            ),
-                            style = MaterialTheme.typography.labelLarge.tabular(),
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        Text(
-                            text = stringResource(
-                                R.string.floating_bar_quote_total,
-                                String.format(Locale.US, "%.2f", summary.grandRetailTotal),
-                            ),
-                            style = MaterialTheme.typography.bodySmall.tabular(),
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
+        }
 
-                FilledTonalButton(
-                    onClick = onOpenCooler,
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.testTag("btn_floating_cooler_pull"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Inventory2,
-                        contentDescription = null,
-                        modifier = Modifier.padding(end = 6.dp),
-                    )
-                    Text(
-                        text = stringResource(
-                            R.string.floating_bar_cooler_progress,
-                            summary.packedBunches,
-                            summary.totalBunches,
-                        ),
-                        style = MaterialTheme.typography.labelLarge.tabular(),
-                    )
-                }
-            }
+        FilledTonalButton(
+            onClick = onOpenCooler,
+            shape = RoundedCornerShape(14.dp),
+            modifier = Modifier.testTag("btn_floating_cooler_pull"),
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Inventory2,
+                contentDescription = null,
+                modifier = Modifier.padding(end = 6.dp),
+            )
+            Text(
+                text = stringResource(
+                    R.string.floating_bar_cooler_progress,
+                    summary.packedBunches,
+                    summary.totalBunches,
+                ),
+                style = MaterialTheme.typography.labelLarge.tabular(),
+            )
         }
     }
 }

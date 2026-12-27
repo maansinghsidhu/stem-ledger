@@ -10,6 +10,7 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.WriteBatch
 import com.northfield.stemledger.BuildConfig
 import com.northfield.stemledger.data.local.StemLedgerDao
 import com.northfield.stemledger.data.local.toDomain
@@ -41,8 +42,7 @@ class CloudSyncRepository(
     }
 
     fun refreshAuthState() {
-        val firebaseAvailable = FirebaseApp.getApps(context).isNotEmpty()
-        if (!firebaseAvailable) {
+        if (FirebaseApp.getApps(context).isEmpty()) {
             _syncState.value = CloudSyncState(
                 isFirebaseConfigured = false,
                 lastSyncMessage = "Local-only mode (Firebase config absent in this build).",
@@ -50,8 +50,7 @@ class CloudSyncRepository(
             return
         }
         runCatching {
-            val auth = getTenantAuth()
-            val user = auth.currentUser
+            val user = getTenantAuth().currentUser
             _syncState.value = CloudSyncState(
                 isFirebaseConfigured = true,
                 isSignedIn = user != null,
@@ -67,31 +66,7 @@ class CloudSyncRepository(
     }
 
     suspend fun signInWithGoogle(activity: Activity) {
-        if (FirebaseApp.getApps(context).isEmpty()) {
-            _syncState.value = _syncState.value.copy(
-                lastSyncMessage = "Firebase is not configured in this build.",
-            )
-            return
-        }
-        val clientIdRes = context.resources.getIdentifier(
-            "default_web_client_id",
-            "string",
-            context.packageName,
-        )
-        if (clientIdRes == 0) {
-            _syncState.value = _syncState.value.copy(
-                lastSyncMessage = "Google OAuth web client ID is not provisioned yet; working offline.",
-            )
-            return
-        }
-        val webClientId = context.getString(clientIdRes)
-        if (webClientId.isBlank()) {
-            _syncState.value = _syncState.value.copy(
-                lastSyncMessage = "Google OAuth web client ID is blank.",
-            )
-            return
-        }
-
+        val webClientId = resolveWebClientId() ?: return
         _syncState.value = _syncState.value.copy(isSyncing = true, lastSyncMessage = null)
         runCatching {
             val credentialManager = CredentialManager.create(activity)
@@ -105,8 +80,7 @@ class CloudSyncRepository(
             val result = credentialManager.getCredential(activity, request)
             val googleCred = GoogleIdTokenCredential.createFrom(result.credential.data)
             val authCred = GoogleAuthProvider.getCredential(googleCred.idToken, null)
-            val authResult = getTenantAuth().signInWithCredential(authCred).await()
-            val user = authResult.user
+            val user = getTenantAuth().signInWithCredential(authCred).await().user
             _syncState.value = CloudSyncState(
                 isFirebaseConfigured = true,
                 isSignedIn = user != null,
@@ -123,6 +97,25 @@ class CloudSyncRepository(
         }
     }
 
+    private fun resolveWebClientId(): String? {
+        val clientId = if (FirebaseApp.getApps(context).isNotEmpty()) {
+            val resId = context.resources.getIdentifier(
+                "default_web_client_id",
+                "string",
+                context.packageName,
+            )
+            if (resId != 0) context.getString(resId).takeIf { it.isNotBlank() } else null
+        } else {
+            null
+        }
+        if (clientId == null) {
+            _syncState.value = _syncState.value.copy(
+                lastSyncMessage = "Google OAuth web client ID is not provisioned yet; working offline.",
+            )
+        }
+        return clientId
+    }
+
     fun signOut() {
         if (FirebaseApp.getApps(context).isNotEmpty()) {
             runCatching { getTenantAuth().signOut() }
@@ -132,13 +125,10 @@ class CloudSyncRepository(
 
     suspend fun syncStudioRecords() = withContext(Dispatchers.IO) {
         if (FirebaseApp.getApps(context).isEmpty()) {
-            _syncState.value = _syncState.value.copy(
-                lastSyncMessage = "Offline local storage active.",
-            )
+            _syncState.value = _syncState.value.copy(lastSyncMessage = "Offline local storage active.")
             return@withContext
         }
-        val auth = runCatching { getTenantAuth() }.getOrNull()
-        val uid = auth?.currentUser?.uid
+        val uid = runCatching { getTenantAuth().currentUser?.uid }.getOrNull()
         if (uid.isNullOrBlank()) {
             _syncState.value = _syncState.value.copy(
                 lastSyncMessage = "Sign in with Google first to sync to Cloud Firestore.",
@@ -152,70 +142,10 @@ class CloudSyncRepository(
                 FirebaseApp.getInstance(),
                 BuildConfig.FIRESTORE_DATABASE_ID,
             )
-            val userRoot = db.collection("users").document(uid)
-            val events = dao.getAllEvents().map { it.toDomain() }
-            val recipes = dao.getAllRecipes().map { it.toDomain() }
-            val varieties = dao.getAllVarieties().map { it.toDomain() }
-
-            val batch = db.batch()
-            for (event in events) {
-                val docRef = userRoot.collection("records")
-                    .document("wedding_events")
-                    .collection("items")
-                    .document(event.id.toString())
-                batch.set(
-                    docRef,
-                    mapOf(
-                        "id" to event.id,
-                        "name" to event.name,
-                        "clientName" to event.clientName,
-                        "eventDateLabel" to event.eventDateLabel,
-                        "wasteShrinkagePct" to event.wasteShrinkagePct,
-                        "floralMarkupMultiplier" to event.floralMarkupMultiplier,
-                        "hardgoodsMarkupMultiplier" to event.hardgoodsMarkupMultiplier,
-                        "laborPct" to event.laborPct,
-                        "strikeFee" to event.strikeFee,
-                    ),
-                )
-            }
-            for (recipe in recipes) {
-                val docRef = userRoot.collection("records")
-                    .document("arrangement_recipes")
-                    .collection("items")
-                    .document(recipe.id.toString())
-                batch.set(
-                    docRef,
-                    mapOf(
-                        "id" to recipe.id,
-                        "eventId" to recipe.eventId,
-                        "title" to recipe.title,
-                        "category" to recipe.category,
-                        "quantity" to recipe.quantity,
-                        "hardgoodsCostPerUnit" to recipe.hardgoodsCostPerUnit,
-                    ),
-                )
-            }
-            for (variety in varieties) {
-                val docRef = userRoot.collection("records")
-                    .document("stem_catalog")
-                    .collection("items")
-                    .document(variety.id.toString())
-                batch.set(
-                    docRef,
-                    mapOf(
-                        "id" to variety.id,
-                        "name" to variety.name,
-                        "colorTone" to variety.colorTone.name,
-                        "bunchSize" to variety.bunchSize,
-                        "wholesaleBunchCost" to variety.wholesaleBunchCost,
-                        "isPacked" to variety.isPacked,
-                    ),
-                )
-            }
-            batch.commit().await()
+            val counts = commitStudioBatch(db, uid)
             _syncState.value = _syncState.value.copy(
                 isSyncing = false,
-                lastSyncMessage = "Synced ${events.size} events, ${recipes.size} recipes, ${varieties.size} stems.",
+                lastSyncMessage = counts,
             )
         }.onFailure { err ->
             _syncState.value = _syncState.value.copy(
@@ -223,6 +153,65 @@ class CloudSyncRepository(
                 lastSyncMessage = err.localizedMessage ?: "Cloud sync failed.",
             )
         }
+    }
+
+    private suspend fun commitStudioBatch(db: FirebaseFirestore, uid: String): String {
+        val userRoot = db.collection("users").document(uid)
+        val events = dao.getAllEvents().map { it.toDomain() }
+        val recipes = dao.getAllRecipes().map { it.toDomain() }
+        val varieties = dao.getAllVarieties().map { it.toDomain() }
+
+        val batch: WriteBatch = db.batch()
+        events.forEach { event ->
+            val ref = userRoot.collection("records").document("wedding_events")
+                .collection("items").document(event.id.toString())
+            batch.set(
+                ref,
+                mapOf(
+                    "id" to event.id,
+                    "name" to event.name,
+                    "clientName" to event.clientName,
+                    "eventDateLabel" to event.eventDateLabel,
+                    "wasteShrinkagePct" to event.wasteShrinkagePct,
+                    "floralMarkupMultiplier" to event.floralMarkupMultiplier,
+                    "hardgoodsMarkupMultiplier" to event.hardgoodsMarkupMultiplier,
+                    "laborPct" to event.laborPct,
+                    "strikeFee" to event.strikeFee,
+                ),
+            )
+        }
+        recipes.forEach { recipe ->
+            val ref = userRoot.collection("records").document("arrangement_recipes")
+                .collection("items").document(recipe.id.toString())
+            batch.set(
+                ref,
+                mapOf(
+                    "id" to recipe.id,
+                    "eventId" to recipe.eventId,
+                    "title" to recipe.title,
+                    "category" to recipe.category,
+                    "quantity" to recipe.quantity,
+                    "hardgoodsCostPerUnit" to recipe.hardgoodsCostPerUnit,
+                ),
+            )
+        }
+        varieties.forEach { variety ->
+            val ref = userRoot.collection("records").document("stem_catalog")
+                .collection("items").document(variety.id.toString())
+            batch.set(
+                ref,
+                mapOf(
+                    "id" to variety.id,
+                    "name" to variety.name,
+                    "colorTone" to variety.colorTone.name,
+                    "bunchSize" to variety.bunchSize,
+                    "wholesaleBunchCost" to variety.wholesaleBunchCost,
+                    "isPacked" to variety.isPacked,
+                ),
+            )
+        }
+        batch.commit().await()
+        return "Synced ${events.size} events, ${recipes.size} recipes, ${varieties.size} stems."
     }
 
     private fun getTenantAuth(): FirebaseAuth {

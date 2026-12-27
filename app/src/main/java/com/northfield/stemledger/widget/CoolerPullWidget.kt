@@ -126,30 +126,7 @@ private fun CoolerPullWidgetContent(
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(
-            modifier = GlanceModifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = context.getString(R.string.widget_cooler_header),
-                style = TextStyle(
-                    color = ColorProvider(Color(0xFF8C3B4A)),
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                ),
-            )
-            Spacer(modifier = GlanceModifier.defaultWeight())
-            if (snapshot.eventDateLabel.isNotBlank()) {
-                Text(
-                    text = snapshot.eventDateLabel,
-                    style = TextStyle(
-                        color = ColorProvider(Color(0xFF3E6B48)),
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Medium,
-                    ),
-                )
-            }
-        }
+        WidgetHeaderRow(context = context, dateLabel = snapshot.eventDateLabel)
         Spacer(modifier = GlanceModifier.height(4.dp))
         Text(
             text = snapshot.eventName,
@@ -168,31 +145,67 @@ private fun CoolerPullWidgetContent(
             backgroundColor = ColorProvider(Color(0xFFE8E1D3)),
         )
         Spacer(modifier = GlanceModifier.height(8.dp))
-        Row(
-            modifier = GlanceModifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+        WidgetProgressFooter(context = context, snapshot = snapshot)
+    }
+}
+
+@Composable
+private fun WidgetHeaderRow(context: Context, dateLabel: String) {
+    Row(
+        modifier = GlanceModifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = context.getString(R.string.widget_cooler_header),
+            style = TextStyle(
+                color = ColorProvider(Color(0xFF8C3B4A)),
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+            ),
+        )
+        Spacer(modifier = GlanceModifier.defaultWeight())
+        if (dateLabel.isNotBlank()) {
             Text(
-                text = context.getString(
-                    R.string.widget_bunches_progress,
-                    snapshot.packedBunches,
-                    snapshot.totalBunches,
-                ),
+                text = dateLabel,
                 style = TextStyle(
-                    color = ColorProvider(Color(0xFF1D211E)),
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                ),
-            )
-            Spacer(modifier = GlanceModifier.defaultWeight())
-            Text(
-                text = context.getString(R.string.widget_remaining_varieties, snapshot.remainingVarieties),
-                style = TextStyle(
-                    color = ColorProvider(Color(0xFF4A524C)),
-                    fontSize = 12.sp,
+                    color = ColorProvider(Color(0xFF3E6B48)),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Medium,
                 ),
             )
         }
+    }
+}
+
+@Composable
+private fun WidgetProgressFooter(
+    context: Context,
+    snapshot: CoolerPullWidgetSnapshot,
+) {
+    Row(
+        modifier = GlanceModifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = context.getString(
+                R.string.widget_bunches_progress,
+                snapshot.packedBunches,
+                snapshot.totalBunches,
+            ),
+            style = TextStyle(
+                color = ColorProvider(Color(0xFF1D211E)),
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold,
+            ),
+        )
+        Spacer(modifier = GlanceModifier.defaultWeight())
+        Text(
+            text = context.getString(R.string.widget_remaining_varieties, snapshot.remainingVarieties),
+            style = TextStyle(
+                color = ColorProvider(Color(0xFF4A524C)),
+                fontSize = 12.sp,
+            ),
+        )
     }
 }
 

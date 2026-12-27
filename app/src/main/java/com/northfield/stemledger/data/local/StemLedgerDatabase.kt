@@ -58,7 +58,13 @@ object StarterStudioSeeder {
                 strikeFee = 275.0,
             ),
         )
+        val varietyIds = seedVarieties(dao)
+        seedRecipesAndLines(dao, eventId, varietyIds)
+        seedPriceHistory(dao)
+        eventId
+    }
 
+    private suspend fun seedVarieties(dao: StemLedgerDao): SeedVarietyIds {
         val roseId = dao.upsertVariety(
             StemVarietyEntity(
                 name = "Garden Rose 'Juliet'",
@@ -113,7 +119,14 @@ object StarterStudioSeeder {
                 notes = "Searing optional if wilting",
             ),
         )
+        return SeedVarietyIds(roseId, ranunculusId, dahliaId, terracottaRoseId, eucalyptusId, helleboreId)
+    }
 
+    private suspend fun seedRecipesAndLines(
+        dao: StemLedgerDao,
+        eventId: Long,
+        v: SeedVarietyIds,
+    ) {
         val bridalId = dao.upsertRecipe(
             ArrangementRecipeEntity(
                 eventId = eventId,
@@ -148,21 +161,22 @@ object StarterStudioSeeder {
             ),
         )
 
-        val seedLines = listOf(
-            RecipeStemLineEntity(recipeId = bridalId, varietyId = roseId, stemsPerUnit = 7),
-            RecipeStemLineEntity(recipeId = bridalId, varietyId = ranunculusId, stemsPerUnit = 8),
-            RecipeStemLineEntity(recipeId = bridalId, varietyId = dahliaId, stemsPerUnit = 4),
-            RecipeStemLineEntity(recipeId = bridalId, varietyId = eucalyptusId, stemsPerUnit = 6),
-            RecipeStemLineEntity(recipeId = centerpieceId, varietyId = roseId, stemsPerUnit = 4),
-            RecipeStemLineEntity(recipeId = centerpieceId, varietyId = terracottaRoseId, stemsPerUnit = 5),
-            RecipeStemLineEntity(recipeId = centerpieceId, varietyId = helleboreId, stemsPerUnit = 3),
-            RecipeStemLineEntity(recipeId = centerpieceId, varietyId = eucalyptusId, stemsPerUnit = 4),
-            RecipeStemLineEntity(recipeId = archId, varietyId = dahliaId, stemsPerUnit = 12),
-            RecipeStemLineEntity(recipeId = archId, varietyId = terracottaRoseId, stemsPerUnit = 15),
-            RecipeStemLineEntity(recipeId = archId, varietyId = eucalyptusId, stemsPerUnit = 18),
-        )
-        seedLines.forEach { dao.upsertLine(it) }
+        listOf(
+            RecipeStemLineEntity(recipeId = bridalId, varietyId = v.roseId, stemsPerUnit = 7),
+            RecipeStemLineEntity(recipeId = bridalId, varietyId = v.ranunculusId, stemsPerUnit = 8),
+            RecipeStemLineEntity(recipeId = bridalId, varietyId = v.dahliaId, stemsPerUnit = 4),
+            RecipeStemLineEntity(recipeId = bridalId, varietyId = v.eucalyptusId, stemsPerUnit = 6),
+            RecipeStemLineEntity(recipeId = centerpieceId, varietyId = v.roseId, stemsPerUnit = 4),
+            RecipeStemLineEntity(recipeId = centerpieceId, varietyId = v.terracottaRoseId, stemsPerUnit = 5),
+            RecipeStemLineEntity(recipeId = centerpieceId, varietyId = v.helleboreId, stemsPerUnit = 3),
+            RecipeStemLineEntity(recipeId = centerpieceId, varietyId = v.eucalyptusId, stemsPerUnit = 4),
+            RecipeStemLineEntity(recipeId = archId, varietyId = v.dahliaId, stemsPerUnit = 12),
+            RecipeStemLineEntity(recipeId = archId, varietyId = v.terracottaRoseId, stemsPerUnit = 15),
+            RecipeStemLineEntity(recipeId = archId, varietyId = v.eucalyptusId, stemsPerUnit = 18),
+        ).forEach { dao.upsertLine(it) }
+    }
 
+    private suspend fun seedPriceHistory(dao: StemLedgerDao) {
         val now = System.currentTimeMillis()
         dao.upsertPriceHistory(
             PriceHistoryEntity(
@@ -180,7 +194,14 @@ object StarterStudioSeeder {
                 recordedAtEpochMs = now,
             ),
         )
-
-        eventId
     }
+
+    private data class SeedVarietyIds(
+        val roseId: Long,
+        val ranunculusId: Long,
+        val dahliaId: Long,
+        val terracottaRoseId: Long,
+        val eucalyptusId: Long,
+        val helleboreId: Long,
+    )
 }

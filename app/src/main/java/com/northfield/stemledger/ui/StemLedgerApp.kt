@@ -73,64 +73,13 @@ fun StemLedgerApp(
             )
         },
     ) { innerPadding ->
-        Box(
+        WorkbenchBody(
+            state = state,
+            viewModel = viewModel,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(top = innerPadding.calculateTopPadding()),
-        ) {
-            if (state.isLoading) {
-                CircularProgressIndicator(
-                    modifier = Modifier.align(Alignment.Center),
-                )
-            } else {
-                when (state.activeTab) {
-                    StudioWorkbenchTab.RECIPES -> WorkbenchScreen(
-                        state = state,
-                        onToggleRecipeExpanded = viewModel::toggleRecipeExpanded,
-                        onAdjustRecipeQty = viewModel::adjustRecipeQuantity,
-                        onDeleteRecipe = viewModel::deleteRecipe,
-                        onAdjustStemLine = viewModel::adjustStemLine,
-                        onAddStemLine = viewModel::addStemLineToRecipe,
-                        onOpenNewRecipeDialog = { viewModel.setShowNewRecipeDialog(true) },
-                        onAddVariety = viewModel::addStemVariety,
-                    )
-
-                    StudioWorkbenchTab.WHOLESALE -> WholesaleSurplusScreen(
-                        state = state,
-                        onSelectVariety = viewModel::selectVarietyForInspection,
-                        onUpdatePricing = viewModel::updateActiveEventPricing,
-                        onShareOrder = viewModel::shareWholesalerOrder,
-                        onExportCsv = viewModel::exportCostCsv,
-                    )
-
-                    StudioWorkbenchTab.COOLER -> CoolerPullScreen(
-                        state = state,
-                        onTogglePacked = viewModel::toggleVarietyPacked,
-                        onToggleUnpackedOnly = viewModel::toggleCoolerUnpackedOnly,
-                        onResetChecks = viewModel::clearAllCoolerChecks,
-                    )
-
-                    StudioWorkbenchTab.TOOLS -> StudioToolsScreen(
-                        state = state,
-                        onExportClientPdf = viewModel::exportClientProposalPdf,
-                        onExportCoolerPdf = viewModel::exportCoolerPullPdf,
-                        onAnalyzeMedia = viewModel::analyzePhotoOrInvoice,
-                        onRunAiPreview = viewModel::runAiOfflineSample,
-                        onImportAiStems = viewModel::importAiStemsToCatalog,
-                        onSignInGoogle = viewModel::signInWithGoogle,
-                        onSignOutGoogle = viewModel::signOutGoogle,
-                        onSyncCloud = viewModel::syncCloudRecords,
-                        onExportBackup = viewModel::exportJsonBackup,
-                        onImportBackup = viewModel::importJsonBackup,
-                        onToggleDynamicColor = viewModel::setDynamicColor,
-                        onToggleDebugProPreview = viewModel::setDebugProPreview,
-                        onOpenPaywall = { viewModel.setShowPaywallSheet(true) },
-                        onCreateEvent = viewModel::createNewEvent,
-                        onSelectEvent = viewModel::selectEvent,
-                    )
-                }
-            }
-        }
+        )
     }
 
     if (state.showNewRecipeDialog) {
@@ -146,13 +95,71 @@ fun StemLedgerApp(
             billingState = state.billingState,
             onDismiss = { viewModel.setShowPaywallSheet(false) },
             onSelectOffer = { productId ->
-                (context as? Activity)?.let { activity ->
-                    viewModel.launchBillingPurchase(activity, productId)
-                }
+                (context as? Activity)?.let { viewModel.launchBillingPurchase(it, productId) }
             },
             onRestorePurchases = viewModel::restorePurchases,
             onToggleDebugPreview = viewModel::setDebugProPreview,
         )
+    }
+}
+
+@Composable
+private fun WorkbenchBody(
+    state: StemLedgerUiState,
+    viewModel: StemLedgerViewModel,
+    modifier: Modifier = Modifier,
+) {
+    Box(modifier = modifier) {
+        if (state.isLoading) {
+            CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+        } else {
+            when (state.activeTab) {
+                StudioWorkbenchTab.RECIPES -> WorkbenchScreen(
+                    state = state,
+                    onToggleRecipeExpanded = viewModel::toggleRecipeExpanded,
+                    onAdjustRecipeQty = viewModel::adjustRecipeQuantity,
+                    onDeleteRecipe = viewModel::deleteRecipe,
+                    onAdjustStemLine = viewModel::adjustStemLine,
+                    onAddStemLine = viewModel::addStemLineToRecipe,
+                    onOpenNewRecipeDialog = { viewModel.setShowNewRecipeDialog(true) },
+                    onAddVariety = viewModel::addStemVariety,
+                )
+
+                StudioWorkbenchTab.WHOLESALE -> WholesaleSurplusScreen(
+                    state = state,
+                    onSelectVariety = viewModel::selectVarietyForInspection,
+                    onUpdatePricing = viewModel::updateActiveEventPricing,
+                    onShareOrder = viewModel::shareWholesalerOrder,
+                    onExportCsv = viewModel::exportCostCsv,
+                )
+
+                StudioWorkbenchTab.COOLER -> CoolerPullScreen(
+                    state = state,
+                    onTogglePacked = viewModel::toggleVarietyPacked,
+                    onToggleUnpackedOnly = viewModel::toggleCoolerUnpackedOnly,
+                    onResetChecks = viewModel::clearAllCoolerChecks,
+                )
+
+                StudioWorkbenchTab.TOOLS -> StudioToolsScreen(
+                    state = state,
+                    onExportClientPdf = { viewModel.exportPdf(PdfExportKind.CLIENT_PROPOSAL) },
+                    onExportCoolerPdf = { viewModel.exportPdf(PdfExportKind.COOLER_PULL) },
+                    onAnalyzeMedia = viewModel::analyzePhotoOrInvoice,
+                    onRunAiPreview = viewModel::runAiOfflineSample,
+                    onImportAiStems = viewModel::importAiStemsToCatalog,
+                    onSignInGoogle = viewModel::signInWithGoogle,
+                    onSignOutGoogle = viewModel::signOutGoogle,
+                    onSyncCloud = viewModel::syncCloudRecords,
+                    onExportBackup = viewModel::exportJsonBackup,
+                    onImportBackup = viewModel::importJsonBackup,
+                    onToggleDynamicColor = viewModel::setDynamicColor,
+                    onToggleDebugProPreview = viewModel::setDebugProPreview,
+                    onOpenPaywall = { viewModel.setShowPaywallSheet(true) },
+                    onCreateEvent = viewModel::createNewEvent,
+                    onSelectEvent = viewModel::selectEvent,
+                )
+            }
+        }
     }
 }
 
@@ -197,80 +204,75 @@ private fun StudioWorkbenchHeader(
                         modifier = Modifier.testTag("text_active_event_title"),
                     )
                 }
-                Surface(
-                    onClick = onOpenPaywall,
-                    shape = RoundedCornerShape(50),
-                    color = if (isPro) {
-                        MaterialTheme.colorScheme.secondaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.primaryContainer
-                    },
-                    modifier = Modifier.testTag("btn_open_paywall"),
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.AutoAwesome,
-                            contentDescription = null,
-                            tint = if (isPro) {
-                                MaterialTheme.colorScheme.onSecondaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.onPrimaryContainer
-                            },
-                        )
-                        Text(
-                            text = if (isPro) {
-                                stringResource(R.string.badge_pro)
-                            } else {
-                                stringResource(R.string.badge_free_upgrade)
-                            },
-                            style = MaterialTheme.typography.labelMedium,
-                            color = if (isPro) {
-                                MaterialTheme.colorScheme.onSecondaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.onPrimaryContainer
-                            },
-                        )
-                    }
-                }
+                StudioProBadge(isPro = isPro, onClick = onOpenPaywall)
             }
+            WorkbenchTabsRow(activeTab = activeTab, onSelectTab = onSelectTab)
+        }
+    }
+}
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                WorkbenchPillTab(
-                    label = stringResource(R.string.tab_recipes),
-                    selected = activeTab == StudioWorkbenchTab.RECIPES,
-                    testTag = "tab_recipes",
-                    onClick = { onSelectTab(StudioWorkbenchTab.RECIPES) },
-                    modifier = Modifier.weight(1f),
-                )
-                WorkbenchPillTab(
-                    label = stringResource(R.string.tab_wholesale),
-                    selected = activeTab == StudioWorkbenchTab.WHOLESALE,
-                    testTag = "tab_wholesale",
-                    onClick = { onSelectTab(StudioWorkbenchTab.WHOLESALE) },
-                    modifier = Modifier.weight(1f),
-                )
-                WorkbenchPillTab(
-                    label = stringResource(R.string.tab_cooler),
-                    selected = activeTab == StudioWorkbenchTab.COOLER,
-                    testTag = "tab_cooler",
-                    onClick = { onSelectTab(StudioWorkbenchTab.COOLER) },
-                    modifier = Modifier.weight(1f),
-                )
-                WorkbenchPillTab(
-                    label = stringResource(R.string.tab_studio),
-                    selected = activeTab == StudioWorkbenchTab.TOOLS,
-                    testTag = "tab_studio",
-                    onClick = { onSelectTab(StudioWorkbenchTab.TOOLS) },
-                    modifier = Modifier.weight(1f),
-                )
-            }
+@Composable
+private fun StudioProBadge(isPro: Boolean, onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(50),
+        color = if (isPro) {
+            MaterialTheme.colorScheme.secondaryContainer
+        } else {
+            MaterialTheme.colorScheme.primaryContainer
+        },
+        modifier = Modifier.testTag("btn_open_paywall"),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.AutoAwesome,
+                contentDescription = null,
+                tint = if (isPro) {
+                    MaterialTheme.colorScheme.onSecondaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onPrimaryContainer
+                },
+            )
+            Text(
+                text = if (isPro) stringResource(R.string.badge_pro) else stringResource(R.string.badge_free_upgrade),
+                style = MaterialTheme.typography.labelMedium,
+                color = if (isPro) {
+                    MaterialTheme.colorScheme.onSecondaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onPrimaryContainer
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun WorkbenchTabsRow(
+    activeTab: StudioWorkbenchTab,
+    onSelectTab: (StudioWorkbenchTab) -> Unit,
+) {
+    val tabs = listOf(
+        Triple(StudioWorkbenchTab.RECIPES, R.string.tab_recipes, "tab_recipes"),
+        Triple(StudioWorkbenchTab.WHOLESALE, R.string.tab_wholesale, "tab_wholesale"),
+        Triple(StudioWorkbenchTab.COOLER, R.string.tab_cooler, "tab_cooler"),
+        Triple(StudioWorkbenchTab.TOOLS, R.string.tab_studio, "tab_studio"),
+    )
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        tabs.forEach { (tab, labelRes, tag) ->
+            WorkbenchPillTab(
+                label = stringResource(labelRes),
+                selected = activeTab == tab,
+                testTag = tag,
+                onClick = { onSelectTab(tab) },
+                modifier = Modifier.weight(1f),
+            )
         }
     }
 }
@@ -286,11 +288,7 @@ private fun WorkbenchPillTab(
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(14.dp),
-        color = if (selected) {
-            MaterialTheme.colorScheme.primary
-        } else {
-            MaterialTheme.colorScheme.surfaceContainer
-        },
+        color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainer,
         modifier = modifier.testTag(testTag),
     ) {
         Box(

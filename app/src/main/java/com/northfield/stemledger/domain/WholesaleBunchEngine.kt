@@ -18,50 +18,12 @@ object WholesaleBunchEngine {
         val safeStrikeFee = max(0.0, event.strikeFee)
 
         val eventRecipes = recipes.filter { it.eventId == event.id }
-        val recipeById = eventRecipes.associateBy { it.id }
-        val varietyById = varieties.associateBy { it.id }
-
-        val netByVariety = linkedMapOf<Long, Int>()
-        val sharesByVariety = linkedMapOf<Long, MutableList<RecipeStemShare>>()
-
-        for (line in lines) {
-            val recipe = recipeById[line.recipeId] ?: continue
-            if (varietyById[line.varietyId] == null) continue
-            val stemCount = max(0, recipe.quantity) * max(0, line.stemsPerUnit)
-            if (stemCount == 0) continue
-
-            netByVariety[line.varietyId] = (netByVariety[line.varietyId] ?: 0) + stemCount
-            sharesByVariety.getOrPut(line.varietyId) { mutableListOf() }
-                .add(RecipeStemShare(recipe.id, recipe.title, stemCount))
-        }
-
-        val allocations = netByVariety.entries.mapNotNull { (varietyId, netStems) ->
-            val variety = varietyById[varietyId] ?: return@mapNotNull null
-            val safeBunchSize = max(1, variety.bunchSize)
-            val safeBunchCost = max(0.0, variety.wholesaleBunchCost)
-            val requiredWithWaste = ceil(netStems * (1.0 + safeWastePct / 100.0)).toInt()
-            val wasteBuffer = max(0, requiredWithWaste - netStems)
-            val bunchesNeeded = if (requiredWithWaste == 0) {
-                0
-            } else {
-                ceil(requiredWithWaste.toDouble() / safeBunchSize.toDouble()).toInt()
-            }
-            val purchasedStems = bunchesNeeded * safeBunchSize
-            val surplusStems = max(0, purchasedStems - requiredWithWaste)
-            val wholesaleCost = bunchesNeeded * safeBunchCost
-
-            StemAllocationSummary(
-                variety = variety,
-                netStems = netStems,
-                wasteBufferStems = wasteBuffer,
-                requiredWithWasteStems = requiredWithWaste,
-                bunchesNeeded = bunchesNeeded,
-                purchasedStems = purchasedStems,
-                surplusStems = surplusStems,
-                wholesaleCost = wholesaleCost,
-                recipeBreakdown = sharesByVariety[varietyId].orEmpty(),
-            )
-        }.sortedByDescending { it.purchasedStems }
+        val allocations = buildAllocations(
+            eventRecipes = eventRecipes,
+            lines = lines,
+            varieties = varieties,
+            wastePct = safeWastePct,
+        )
 
         val hardgoodsWholesaleCost = eventRecipes.sumOf {
             max(0, it.quantity) * max(0.0, it.hardgoodsCostPerUnit)
@@ -96,6 +58,72 @@ object WholesaleBunchEngine {
             grandRetailTotal = grandRetailTotal,
             grossMarginPct = grossMarginPct,
             allocations = allocations,
+        )
+    }
+
+    private fun buildAllocations(
+        eventRecipes: List<ArrangementRecipe>,
+        lines: List<RecipeStemLine>,
+        varieties: List<StemVariety>,
+        wastePct: Double,
+    ): List<StemAllocationSummary> {
+        val recipeById = eventRecipes.associateBy { it.id }
+        val varietyById = varieties.associateBy { it.id }
+        val netByVariety = linkedMapOf<Long, Int>()
+        val sharesByVariety = linkedMapOf<Long, MutableList<RecipeStemShare>>()
+
+        for (line in lines) {
+            val recipe = recipeById[line.recipeId]
+            val stemCount = if (recipe != null && varietyById.containsKey(line.varietyId)) {
+                max(0, recipe.quantity) * max(0, line.stemsPerUnit)
+            } else {
+                0
+            }
+            if (recipe != null && stemCount > 0) {
+                netByVariety[line.varietyId] = (netByVariety[line.varietyId] ?: 0) + stemCount
+                sharesByVariety.getOrPut(line.varietyId) { mutableListOf() }
+                    .add(RecipeStemShare(recipe.id, recipe.title, stemCount))
+            }
+        }
+
+        return netByVariety.entries.mapNotNull { (varietyId, netStems) ->
+            varietyById[varietyId]?.let { variety ->
+                summarizeVariety(
+                    variety = variety,
+                    netStems = netStems,
+                    wastePct = wastePct,
+                    shares = sharesByVariety[varietyId].orEmpty(),
+                )
+            }
+        }.sortedByDescending { it.purchasedStems }
+    }
+
+    private fun summarizeVariety(
+        variety: StemVariety,
+        netStems: Int,
+        wastePct: Double,
+        shares: List<RecipeStemShare>,
+    ): StemAllocationSummary {
+        val safeBunchSize = max(1, variety.bunchSize)
+        val safeBunchCost = max(0.0, variety.wholesaleBunchCost)
+        val requiredWithWaste = ceil(netStems * (1.0 + wastePct / 100.0)).toInt()
+        val wasteBuffer = max(0, requiredWithWaste - netStems)
+        val bunchesNeeded = if (requiredWithWaste == 0) {
+            0
+        } else {
+            ceil(requiredWithWaste.toDouble() / safeBunchSize.toDouble()).toInt()
+        }
+        val purchasedStems = bunchesNeeded * safeBunchSize
+        return StemAllocationSummary(
+            variety = variety,
+            netStems = netStems,
+            wasteBufferStems = wasteBuffer,
+            requiredWithWasteStems = requiredWithWaste,
+            bunchesNeeded = bunchesNeeded,
+            purchasedStems = purchasedStems,
+            surplusStems = max(0, purchasedStems - requiredWithWaste),
+            wholesaleCost = bunchesNeeded * safeBunchCost,
+            recipeBreakdown = shares,
         )
     }
 

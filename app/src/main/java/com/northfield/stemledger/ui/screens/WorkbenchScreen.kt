@@ -63,6 +63,8 @@ import com.northfield.stemledger.domain.ArrangementRecipe
 import com.northfield.stemledger.domain.RecipeStemLine
 import com.northfield.stemledger.domain.StemColorTone
 import com.northfield.stemledger.domain.StemVariety
+import com.northfield.stemledger.ui.NewRecipeDraft
+import com.northfield.stemledger.ui.NewVarietyDraft
 import com.northfield.stemledger.ui.StemLedgerUiState
 import com.northfield.stemledger.ui.theme.tabular
 import java.util.Locale
@@ -76,13 +78,12 @@ fun WorkbenchScreen(
     onAdjustStemLine: (RecipeStemLine, Int) -> Unit,
     onAddStemLine: (Long, Long, Int) -> Unit,
     onOpenNewRecipeDialog: () -> Unit,
-    onAddVariety: (String, StemColorTone, Int, Double) -> Unit,
+    onAddVariety: (NewVarietyDraft) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val haptic = LocalHapticFeedback.current
     var addStemTargetRecipe by remember { mutableStateOf<ArrangementRecipe?>(null) }
     var showNewVarietyDialog by remember { mutableStateOf(false) }
-
     val varietyById = remember(state.varieties) { state.varieties.associateBy { it.id } }
 
     LazyColumn(
@@ -93,93 +94,25 @@ fun WorkbenchScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item(key = "workbench_actions_header") {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Button(
-                    onClick = onOpenNewRecipeDialog,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("btn_new_recipe"),
-                    shape = RoundedCornerShape(14.dp),
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Add,
-                        contentDescription = null,
-                        modifier = Modifier.padding(end = 6.dp),
-                    )
-                    Text(
-                        text = stringResource(R.string.action_new_recipe),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-
-                OutlinedButton(
-                    onClick = { showNewVarietyDialog = true },
-                    modifier = Modifier.testTag("btn_add_stem_catalog"),
-                    shape = RoundedCornerShape(14.dp),
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.LocalFlorist,
-                        contentDescription = null,
-                        modifier = Modifier.padding(end = 6.dp),
-                    )
-                    Text(
-                        text = stringResource(R.string.action_add_variety),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
+            WorkbenchActionsRow(
+                onNewRecipe = onOpenNewRecipeDialog,
+                onNewVariety = { showNewVarietyDialog = true },
+            )
         }
 
         if (state.recipes.isEmpty()) {
             item(key = "empty_recipes") {
-                Surface(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("card_empty_recipes"),
-                    shape = RoundedCornerShape(22.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainer,
-                ) {
-                    Column(
-                        modifier = Modifier.padding(24.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.empty_recipes_title),
-                            style = MaterialTheme.typography.titleLarge,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        Text(
-                            text = stringResource(R.string.empty_recipes_body),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Button(
-                            onClick = onOpenNewRecipeDialog,
-                            modifier = Modifier.testTag("btn_empty_create_recipe"),
-                        ) {
-                            Text(text = stringResource(R.string.action_new_recipe))
-                        }
-                    }
-                }
+                EmptyRecipesCard(onCreateClick = onOpenNewRecipeDialog)
             }
         } else {
             items(state.recipes, key = { it.id }) { recipe ->
                 val recipeLines = state.lines.filter { it.recipeId == recipe.id }
-                val stemsPerUnitTotal = recipeLines.sumOf { it.stemsPerUnit }
-                val totalStemsForRecipe = stemsPerUnitTotal * recipe.quantity
-
+                val totalStems = recipeLines.sumOf { it.stemsPerUnit } * recipe.quantity
                 RecipeAccordionCard(
                     recipe = recipe,
                     lines = recipeLines,
                     varietyById = varietyById,
-                    totalStemsForRecipe = totalStemsForRecipe,
+                    totalStemsForRecipe = totalStems,
                     onToggleExpand = {
                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onToggleRecipeExpanded(recipe)
@@ -211,11 +144,92 @@ fun WorkbenchScreen(
     if (showNewVarietyDialog) {
         NewVarietyDialog(
             onDismiss = { showNewVarietyDialog = false },
-            onConfirm = { name, tone, bunchSize, cost ->
-                onAddVariety(name, tone, bunchSize, cost)
+            onConfirm = { draft ->
+                onAddVariety(draft)
                 showNewVarietyDialog = false
             },
         )
+    }
+}
+
+@Composable
+private fun WorkbenchActionsRow(
+    onNewRecipe: () -> Unit,
+    onNewVariety: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Button(
+            onClick = onNewRecipe,
+            modifier = Modifier
+                .weight(1f)
+                .testTag("btn_new_recipe"),
+            shape = RoundedCornerShape(14.dp),
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Add,
+                contentDescription = null,
+                modifier = Modifier.padding(end = 6.dp),
+            )
+            Text(
+                text = stringResource(R.string.action_new_recipe),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        OutlinedButton(
+            onClick = onNewVariety,
+            modifier = Modifier.testTag("btn_add_stem_catalog"),
+            shape = RoundedCornerShape(14.dp),
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.LocalFlorist,
+                contentDescription = null,
+                modifier = Modifier.padding(end = 6.dp),
+            )
+            Text(
+                text = stringResource(R.string.action_add_variety),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+@Composable
+private fun EmptyRecipesCard(onCreateClick: () -> Unit) {
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("card_empty_recipes"),
+        shape = RoundedCornerShape(22.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+    ) {
+        Column(
+            modifier = Modifier.padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.empty_recipes_title),
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                text = stringResource(R.string.empty_recipes_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Button(
+                onClick = onCreateClick,
+                modifier = Modifier.testTag("btn_empty_create_recipe"),
+            ) {
+                Text(text = stringResource(R.string.action_new_recipe))
+            }
+        }
     }
 }
 
@@ -240,51 +254,11 @@ private fun RecipeAccordionCard(
         tonalElevation = if (recipe.isExpanded) 2.dp else 0.dp,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable(onClick = onToggleExpand)
-                    .padding(horizontal = 16.dp, vertical = 14.dp)
-                    .testTag("btn_toggle_recipe_${recipe.id}"),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = recipe.category.uppercase(Locale.US),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                    Text(
-                        text = recipe.title,
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        text = stringResource(
-                            R.string.recipe_card_meta,
-                            recipe.quantity,
-                            totalStemsForRecipe,
-                            String.format(Locale.US, "%.2f", recipe.hardgoodsCostPerUnit),
-                        ),
-                        style = MaterialTheme.typography.bodySmall.tabular(),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-
-                Icon(
-                    imageVector = if (recipe.isExpanded) {
-                        Icons.Rounded.ExpandLess
-                    } else {
-                        Icons.Rounded.ExpandMore
-                    },
-                    contentDescription = stringResource(R.string.a11y_expand_recipe),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-
+            RecipeHeaderRow(
+                recipe = recipe,
+                totalStemsForRecipe = totalStemsForRecipe,
+                onToggleExpand = onToggleExpand,
+            )
             AnimatedVisibility(
                 visible = recipe.isExpanded,
                 enter = expandVertically(),
@@ -297,153 +271,231 @@ private fun RecipeAccordionCard(
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.recipe_arrangement_qty_label),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        ) {
-                            IconButton(
-                                onClick = { onAdjustQty(-1) },
-                                modifier = Modifier
-                                    .size(48.dp)
-                                    .testTag("btn_recipe_qty_minus_${recipe.id}"),
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.Remove,
-                                    contentDescription = stringResource(R.string.a11y_decrease_qty),
-                                )
-                            }
-                            Text(
-                                text = recipe.quantity.toString(),
-                                style = MaterialTheme.typography.titleMedium.tabular(),
-                                modifier = Modifier.testTag("text_recipe_qty_${recipe.id}"),
-                            )
-                            IconButton(
-                                onClick = { onAdjustQty(1) },
-                                modifier = Modifier
-                                    .size(48.dp)
-                                    .testTag("btn_recipe_qty_plus_${recipe.id}"),
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.Add,
-                                    contentDescription = stringResource(R.string.a11y_increase_qty),
-                                )
-                            }
-                        }
-                    }
-
+                    RecipeQuantityRow(recipe = recipe, onAdjustQty = onAdjustQty)
                     lines.forEach { line ->
-                        val variety = varietyById[line.varietyId]
-                        if (variety != null) {
-                            Surface(
-                                shape = RoundedCornerShape(12.dp),
-                                color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(horizontal = 12.dp, vertical = 6.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(10.dp)
-                                            .clip(CircleShape)
-                                            .background(Color(variety.colorTone.swatchArgb)),
-                                    )
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        Text(
-                                            text = variety.name,
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                        )
-                                        Text(
-                                            text = stringResource(
-                                                R.string.recipe_line_total_stems,
-                                                line.stemsPerUnit,
-                                                line.stemsPerUnit * recipe.quantity,
-                                            ),
-                                            style = MaterialTheme.typography.labelSmall.tabular(),
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        )
-                                    }
-                                    IconButton(
-                                        onClick = { onAdjustLine(line, -1) },
-                                        modifier = Modifier
-                                            .size(48.dp)
-                                            .testTag("btn_line_minus_${line.id}"),
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Rounded.Remove,
-                                            contentDescription = stringResource(R.string.a11y_decrease_stems),
-                                        )
-                                    }
-                                    Text(
-                                        text = line.stemsPerUnit.toString(),
-                                        style = MaterialTheme.typography.labelLarge.tabular(),
-                                    )
-                                    IconButton(
-                                        onClick = { onAdjustLine(line, 1) },
-                                        modifier = Modifier
-                                            .size(48.dp)
-                                            .testTag("btn_line_plus_${line.id}"),
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Rounded.Add,
-                                            contentDescription = stringResource(R.string.a11y_increase_stems),
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        FilledTonalButton(
-                            onClick = onOpenAddStem,
-                            modifier = Modifier.testTag("btn_add_stem_to_recipe_${recipe.id}"),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Add,
-                                contentDescription = null,
-                                modifier = Modifier.padding(end = 4.dp),
-                            )
-                            Text(text = stringResource(R.string.action_add_stem_line))
-                        }
-
-                        IconButton(
-                            onClick = onDeleteRecipe,
-                            modifier = Modifier
-                                .size(48.dp)
-                                .testTag("btn_delete_recipe_${recipe.id}"),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.DeleteOutline,
-                                contentDescription = stringResource(R.string.a11y_delete_recipe),
-                                tint = MaterialTheme.colorScheme.error,
+                        varietyById[line.varietyId]?.let { variety ->
+                            RecipeStemLineRow(
+                                line = line,
+                                variety = variety,
+                                recipeQty = recipe.quantity,
+                                onAdjustLine = onAdjustLine,
                             )
                         }
                     }
+                    RecipeFooterActions(
+                        recipeId = recipe.id,
+                        onOpenAddStem = onOpenAddStem,
+                        onDeleteRecipe = onDeleteRecipe,
+                    )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun RecipeHeaderRow(
+    recipe: ArrangementRecipe,
+    totalStemsForRecipe: Int,
+    onToggleExpand: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onToggleExpand)
+            .padding(horizontal = 16.dp, vertical = 14.dp)
+            .testTag("btn_toggle_recipe_${recipe.id}"),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = recipe.category.uppercase(Locale.US),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Text(
+                text = recipe.title,
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = stringResource(
+                    R.string.recipe_card_meta,
+                    recipe.quantity,
+                    totalStemsForRecipe,
+                    String.format(Locale.US, "%.2f", recipe.hardgoodsCostPerUnit),
+                ),
+                style = MaterialTheme.typography.bodySmall.tabular(),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Icon(
+            imageVector = if (recipe.isExpanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+            contentDescription = stringResource(R.string.a11y_expand_recipe),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun RecipeQuantityRow(
+    recipe: ArrangementRecipe,
+    onAdjustQty: (Int) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text(
+            text = stringResource(R.string.recipe_arrangement_qty_label),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            IconButton(
+                onClick = { onAdjustQty(-1) },
+                modifier = Modifier
+                    .size(48.dp)
+                    .testTag("btn_recipe_qty_minus_${recipe.id}"),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Remove,
+                    contentDescription = stringResource(R.string.a11y_decrease_qty),
+                )
+            }
+            Text(
+                text = recipe.quantity.toString(),
+                style = MaterialTheme.typography.titleMedium.tabular(),
+                modifier = Modifier.testTag("text_recipe_qty_${recipe.id}"),
+            )
+            IconButton(
+                onClick = { onAdjustQty(1) },
+                modifier = Modifier
+                    .size(48.dp)
+                    .testTag("btn_recipe_qty_plus_${recipe.id}"),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Add,
+                    contentDescription = stringResource(R.string.a11y_increase_qty),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun RecipeStemLineRow(
+    line: RecipeStemLine,
+    variety: StemVariety,
+    recipeQty: Int,
+    onAdjustLine: (RecipeStemLine, Int) -> Unit,
+) {
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(10.dp)
+                    .clip(CircleShape)
+                    .background(Color(variety.colorTone.swatchArgb)),
+            )
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = variety.name,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = stringResource(
+                        R.string.recipe_line_total_stems,
+                        line.stemsPerUnit,
+                        line.stemsPerUnit * recipeQty,
+                    ),
+                    style = MaterialTheme.typography.labelSmall.tabular(),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            IconButton(
+                onClick = { onAdjustLine(line, -1) },
+                modifier = Modifier
+                    .size(48.dp)
+                    .testTag("btn_line_minus_${line.id}"),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Remove,
+                    contentDescription = stringResource(R.string.a11y_decrease_stems),
+                )
+            }
+            Text(
+                text = line.stemsPerUnit.toString(),
+                style = MaterialTheme.typography.labelLarge.tabular(),
+            )
+            IconButton(
+                onClick = { onAdjustLine(line, 1) },
+                modifier = Modifier
+                    .size(48.dp)
+                    .testTag("btn_line_plus_${line.id}"),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Add,
+                    contentDescription = stringResource(R.string.a11y_increase_stems),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun RecipeFooterActions(
+    recipeId: Long,
+    onOpenAddStem: () -> Unit,
+    onDeleteRecipe: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        FilledTonalButton(
+            onClick = onOpenAddStem,
+            modifier = Modifier.testTag("btn_add_stem_to_recipe_$recipeId"),
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Add,
+                contentDescription = null,
+                modifier = Modifier.padding(end = 4.dp),
+            )
+            Text(text = stringResource(R.string.action_add_stem_line))
+        }
+        IconButton(
+            onClick = onDeleteRecipe,
+            modifier = Modifier
+                .size(48.dp)
+                .testTag("btn_delete_recipe_$recipeId"),
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.DeleteOutline,
+                contentDescription = stringResource(R.string.a11y_delete_recipe),
+                tint = MaterialTheme.colorScheme.error,
+            )
         }
     }
 }
@@ -453,7 +505,7 @@ private fun RecipeAccordionCard(
 fun NewRecipeDialog(
     varieties: List<StemVariety>,
     onDismiss: () -> Unit,
-    onCreate: (String, String, Int, Double, Long?, Int) -> Unit,
+    onCreate: (NewRecipeDraft) -> Unit,
 ) {
     var title by remember { mutableStateOf("") }
     var category by remember { mutableStateOf("Bridal Bouquet") }
@@ -471,98 +523,34 @@ fun NewRecipeDialog(
             )
         },
         text = {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .semantics { testTagsAsResourceId = true },
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                OutlinedTextField(
-                    value = title,
-                    onValueChange = { title = it },
-                    label = { Text(text = stringResource(R.string.field_recipe_title)) },
-                    singleLine = true,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("input_recipe_title"),
-                )
-                OutlinedTextField(
-                    value = category,
-                    onValueChange = { category = it },
-                    label = { Text(text = stringResource(R.string.field_recipe_category)) },
-                    singleLine = true,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("input_recipe_category"),
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
-                        value = qtyText,
-                        onValueChange = { qtyText = it.filter(Char::isDigit) },
-                        label = { Text(text = stringResource(R.string.field_arrangement_qty)) },
-                        singleLine = true,
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("input_recipe_qty"),
-                    )
-                    OutlinedTextField(
-                        value = hardgoodsText,
-                        onValueChange = { hardgoodsText = it },
-                        label = { Text(text = stringResource(R.string.field_hardgoods_cost)) },
-                        singleLine = true,
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("input_recipe_hardgoods"),
-                    )
-                }
-                if (varieties.isNotEmpty()) {
-                    Text(
-                        text = stringResource(R.string.field_starter_stem_label),
-                        style = MaterialTheme.typography.labelMedium,
-                    )
-                    varieties.take(4).forEach { variety ->
-                        val selected = selectedVarietyId == variety.id
-                        Surface(
-                            onClick = { selectedVarietyId = variety.id },
-                            shape = RoundedCornerShape(10.dp),
-                            color = if (selected) {
-                                MaterialTheme.colorScheme.primaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.surfaceContainerHigh
-                            },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("pick_starter_variety_${variety.id}"),
-                        ) {
-                            Text(
-                                text = variety.name,
-                                style = MaterialTheme.typography.bodySmall,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-                            )
-                        }
-                    }
-                    OutlinedTextField(
-                        value = stemsText,
-                        onValueChange = { stemsText = it.filter(Char::isDigit) },
-                        label = { Text(text = stringResource(R.string.field_stems_per_unit)) },
-                        singleLine = true,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("input_recipe_stems_per_unit"),
-                    )
-                }
-            }
+            NewRecipeFormBody(
+                title = title,
+                onTitleChange = { title = it },
+                category = category,
+                onCategoryChange = { category = it },
+                qtyText = qtyText,
+                onQtyChange = { qtyText = it.filter(Char::isDigit) },
+                hardgoodsText = hardgoodsText,
+                onHardgoodsChange = { hardgoodsText = it },
+                varieties = varieties,
+                selectedVarietyId = selectedVarietyId,
+                onSelectVariety = { selectedVarietyId = it },
+                stemsText = stemsText,
+                onStemsChange = { stemsText = it.filter(Char::isDigit) },
+            )
         },
         confirmButton = {
             Button(
                 onClick = {
                     onCreate(
-                        title,
-                        category,
-                        qtyText.toIntOrNull() ?: 1,
-                        hardgoodsText.toDoubleOrNull() ?: 0.0,
-                        selectedVarietyId,
-                        stemsText.toIntOrNull() ?: 0,
+                        NewRecipeDraft(
+                            title = title,
+                            category = category,
+                            quantity = qtyText.toIntOrNull() ?: 1,
+                            hardgoodsCostPerUnit = hardgoodsText.toDoubleOrNull() ?: 0.0,
+                            initialVarietyId = selectedVarietyId,
+                            initialStemsPerUnit = stemsText.toIntOrNull() ?: 0,
+                        ),
                     )
                 },
                 modifier = Modifier
@@ -582,6 +570,123 @@ fun NewRecipeDialog(
                 Text(text = stringResource(R.string.action_cancel))
             }
         },
+    )
+}
+
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+private fun NewRecipeFormBody(
+    title: String,
+    onTitleChange: (String) -> Unit,
+    category: String,
+    onCategoryChange: (String) -> Unit,
+    qtyText: String,
+    onQtyChange: (String) -> Unit,
+    hardgoodsText: String,
+    onHardgoodsChange: (String) -> Unit,
+    varieties: List<StemVariety>,
+    selectedVarietyId: Long?,
+    onSelectVariety: (Long) -> Unit,
+    stemsText: String,
+    onStemsChange: (String) -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .semantics { testTagsAsResourceId = true },
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        OutlinedTextField(
+            value = title,
+            onValueChange = onTitleChange,
+            label = { Text(text = stringResource(R.string.field_recipe_title)) },
+            singleLine = true,
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("input_recipe_title"),
+        )
+        OutlinedTextField(
+            value = category,
+            onValueChange = onCategoryChange,
+            label = { Text(text = stringResource(R.string.field_recipe_category)) },
+            singleLine = true,
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("input_recipe_category"),
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedTextField(
+                value = qtyText,
+                onValueChange = onQtyChange,
+                label = { Text(text = stringResource(R.string.field_arrangement_qty)) },
+                singleLine = true,
+                modifier = Modifier
+                    .weight(1f)
+                    .testTag("input_recipe_qty"),
+            )
+            OutlinedTextField(
+                value = hardgoodsText,
+                onValueChange = onHardgoodsChange,
+                label = { Text(text = stringResource(R.string.field_hardgoods_cost)) },
+                singleLine = true,
+                modifier = Modifier
+                    .weight(1f)
+                    .testTag("input_recipe_hardgoods"),
+            )
+        }
+        if (varieties.isNotEmpty()) {
+            StarterVarietyPicker(
+                varieties = varieties.take(4),
+                selectedVarietyId = selectedVarietyId,
+                onSelect = onSelectVariety,
+                stemsText = stemsText,
+                onStemsChange = onStemsChange,
+            )
+        }
+    }
+}
+
+@Composable
+private fun StarterVarietyPicker(
+    varieties: List<StemVariety>,
+    selectedVarietyId: Long?,
+    onSelect: (Long) -> Unit,
+    stemsText: String,
+    onStemsChange: (String) -> Unit,
+) {
+    Text(
+        text = stringResource(R.string.field_starter_stem_label),
+        style = MaterialTheme.typography.labelMedium,
+    )
+    varieties.forEach { variety ->
+        val selected = selectedVarietyId == variety.id
+        Surface(
+            onClick = { onSelect(variety.id) },
+            shape = RoundedCornerShape(10.dp),
+            color = if (selected) {
+                MaterialTheme.colorScheme.primaryContainer
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerHigh
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("pick_starter_variety_${variety.id}"),
+        ) {
+            Text(
+                text = variety.name,
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+            )
+        }
+    }
+    OutlinedTextField(
+        value = stemsText,
+        onValueChange = onStemsChange,
+        label = { Text(text = stringResource(R.string.field_stems_per_unit)) },
+        singleLine = true,
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("input_recipe_stems_per_unit"),
     )
 }
 
@@ -616,36 +721,11 @@ private fun AddStemToRecipeDialog(
                     style = MaterialTheme.typography.bodySmall,
                 )
                 varieties.take(6).forEach { variety ->
-                    val selected = variety.id == selectedVarietyId
-                    Surface(
-                        onClick = { selectedVarietyId = variety.id },
-                        shape = RoundedCornerShape(10.dp),
-                        color = if (selected) {
-                            MaterialTheme.colorScheme.primaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.surfaceContainerHigh
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("pick_variety_for_line_${variety.id}"),
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(10.dp)
-                                    .clip(CircleShape)
-                                    .background(Color(variety.colorTone.swatchArgb)),
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = variety.name,
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                        }
-                    }
+                    VarietyChoiceRow(
+                        variety = variety,
+                        selected = variety.id == selectedVarietyId,
+                        onSelect = { selectedVarietyId = variety.id },
+                    )
                 }
                 OutlinedTextField(
                     value = stemsCountText,
@@ -683,11 +763,45 @@ private fun AddStemToRecipeDialog(
     )
 }
 
+@Composable
+private fun VarietyChoiceRow(
+    variety: StemVariety,
+    selected: Boolean,
+    onSelect: () -> Unit,
+) {
+    Surface(
+        onClick = onSelect,
+        shape = RoundedCornerShape(10.dp),
+        color = if (selected) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerHigh
+        },
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("pick_variety_for_line_${variety.id}"),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(10.dp)
+                    .clip(CircleShape)
+                    .background(Color(variety.colorTone.swatchArgb)),
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(text = variety.name, style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun NewVarietyDialog(
     onDismiss: () -> Unit,
-    onConfirm: (String, StemColorTone, Int, Double) -> Unit,
+    onConfirm: (NewVarietyDraft) -> Unit,
 ) {
     var name by remember { mutableStateOf("") }
     var bunchSize by remember { mutableStateOf("25") }
@@ -738,47 +852,19 @@ private fun NewVarietyDialog(
                             .testTag("input_variety_cost"),
                     )
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf(
-                        StemColorTone.BLUSH,
-                        StemColorTone.IVORY,
-                        StemColorTone.TERRACOTTA,
-                        StemColorTone.EUCALYPTUS,
-                    ).forEach { candidate ->
-                        Surface(
-                            onClick = { tone = candidate },
-                            shape = RoundedCornerShape(10.dp),
-                            color = if (tone == candidate) {
-                                MaterialTheme.colorScheme.primaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.surfaceContainerHigh
-                            },
-                            modifier = Modifier.height(36.dp),
-                        ) {
-                            Box(
-                                modifier = Modifier.padding(horizontal = 10.dp),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(16.dp)
-                                        .clip(CircleShape)
-                                        .background(Color(candidate.swatchArgb)),
-                                )
-                            }
-                        }
-                    }
-                }
+                ColorToneSwatchRow(selectedTone = tone, onSelect = { tone = it })
             }
         },
         confirmButton = {
             Button(
                 onClick = {
                     onConfirm(
-                        name,
-                        tone,
-                        bunchSize.toIntOrNull() ?: 25,
-                        cost.toDoubleOrNull() ?: 24.0,
+                        NewVarietyDraft(
+                            name = name,
+                            colorTone = tone,
+                            bunchSize = bunchSize.toIntOrNull() ?: 25,
+                            wholesaleBunchCost = cost.toDoubleOrNull() ?: 24.0,
+                        ),
                     )
                 },
                 modifier = Modifier
@@ -797,4 +883,42 @@ private fun NewVarietyDialog(
             }
         },
     )
+}
+
+@Composable
+private fun ColorToneSwatchRow(
+    selectedTone: StemColorTone,
+    onSelect: (StemColorTone) -> Unit,
+) {
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        listOf(
+            StemColorTone.BLUSH,
+            StemColorTone.IVORY,
+            StemColorTone.TERRACOTTA,
+            StemColorTone.EUCALYPTUS,
+        ).forEach { candidate ->
+            Surface(
+                onClick = { onSelect(candidate) },
+                shape = RoundedCornerShape(10.dp),
+                color = if (selectedTone == candidate) {
+                    MaterialTheme.colorScheme.primaryContainer
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerHigh
+                },
+                modifier = Modifier.height(36.dp),
+            ) {
+                Box(
+                    modifier = Modifier.padding(horizontal = 10.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(16.dp)
+                            .clip(CircleShape)
+                            .background(Color(candidate.swatchArgb)),
+                    )
+                }
+            }
+        }
+    }
 }

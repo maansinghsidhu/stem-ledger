@@ -58,6 +58,27 @@ enum class StudioWorkbenchTab {
     TOOLS,
 }
 
+enum class PdfExportKind {
+    CLIENT_PROPOSAL,
+    COOLER_PULL,
+}
+
+data class NewRecipeDraft(
+    val title: String,
+    val category: String,
+    val quantity: Int,
+    val hardgoodsCostPerUnit: Double,
+    val initialVarietyId: Long?,
+    val initialStemsPerUnit: Int,
+)
+
+data class NewVarietyDraft(
+    val name: String,
+    val colorTone: StemColorTone,
+    val bunchSize: Int,
+    val wholesaleBunchCost: Double,
+)
+
 data class StemLedgerUiState(
     val isLoading: Boolean = true,
     val activeTab: StudioWorkbenchTab = StudioWorkbenchTab.RECIPES,
@@ -143,13 +164,7 @@ class StemLedgerViewModel @JvmOverloads constructor(
         paywallSheetFlow,
         newRecipeDialogFlow,
     ) { tab, selectedVar, unpackedOnly, showPaywall, showNewRecipe ->
-        UiFlagsSnapshot(
-            activeTab = tab,
-            selectedVarietyId = selectedVar,
-            coolerUnpackedOnly = unpackedOnly,
-            showPaywallSheet = showPaywall,
-            showNewRecipeDialog = showNewRecipe,
-        )
+        UiFlagsSnapshot(tab, selectedVar, unpackedOnly, showPaywall, showNewRecipe)
     }
 
     val uiState: StateFlow<StemLedgerUiState> = combine(
@@ -257,45 +272,32 @@ class StemLedgerViewModel @JvmOverloads constructor(
         }
     }
 
-    fun updateRecipeHardgoodsCost(recipe: ArrangementRecipe, cost: Double) {
-        viewModelScope.launch(Dispatchers.IO) {
-            dao.upsertRecipe(recipe.copy(hardgoodsCostPerUnit = max(0.0, cost)).toEntity())
-        }
-    }
-
     fun setShowNewRecipeDialog(show: Boolean) {
         newRecipeDialogFlow.value = show
     }
 
-    fun createRecipe(
-        title: String,
-        category: String,
-        quantity: Int,
-        hardgoodsCostPerUnit: Double,
-        initialVarietyId: Long?,
-        initialStemsPerUnit: Int,
-    ) {
+    fun createRecipe(draft: NewRecipeDraft) {
         val eventId = uiState.value.activeEvent?.id ?: return
-        val cleanTitle = title.trim().ifBlank { "Custom Arrangement" }
-        val cleanCategory = category.trim().ifBlank { "Centerpiece" }
+        val cleanTitle = draft.title.trim().ifBlank { "Custom Arrangement" }
+        val cleanCategory = draft.category.trim().ifBlank { "Centerpiece" }
         viewModelScope.launch(Dispatchers.IO) {
             val newId = dao.upsertRecipe(
                 ArrangementRecipeEntity(
                     eventId = eventId,
                     title = cleanTitle,
                     category = cleanCategory,
-                    quantity = max(1, quantity),
-                    hardgoodsCostPerUnit = max(0.0, hardgoodsCostPerUnit),
+                    quantity = max(1, draft.quantity),
+                    hardgoodsCostPerUnit = max(0.0, draft.hardgoodsCostPerUnit),
                     isExpanded = true,
                     sortOrder = uiState.value.recipes.size,
                 ),
             )
-            if (initialVarietyId != null && initialStemsPerUnit > 0) {
+            if (draft.initialVarietyId != null && draft.initialStemsPerUnit > 0) {
                 dao.upsertLine(
                     RecipeStemLineEntity(
                         recipeId = newId,
-                        varietyId = initialVarietyId,
-                        stemsPerUnit = initialStemsPerUnit,
+                        varietyId = draft.initialVarietyId,
+                        stemsPerUnit = draft.initialStemsPerUnit,
                     ),
                 )
             }
@@ -340,25 +342,18 @@ class StemLedgerViewModel @JvmOverloads constructor(
         }
     }
 
-    fun addStemVariety(
-        name: String,
-        colorTone: StemColorTone,
-        bunchSize: Int,
-        wholesaleBunchCost: Double,
-        notes: String = "",
-    ) {
-        val cleanName = name.trim()
+    fun addStemVariety(draft: NewVarietyDraft) {
+        val cleanName = draft.name.trim()
         if (cleanName.isBlank()) return
-        val safeBunch = max(1, bunchSize)
-        val safeCost = max(0.0, wholesaleBunchCost)
+        val safeBunch = max(1, draft.bunchSize)
+        val safeCost = max(0.0, draft.wholesaleBunchCost)
         viewModelScope.launch(Dispatchers.IO) {
             dao.upsertVariety(
                 StemVarietyEntity(
                     name = cleanName,
-                    colorTone = colorTone.name,
+                    colorTone = draft.colorTone.name,
                     bunchSize = safeBunch,
                     wholesaleBunchCost = safeCost,
-                    notes = notes.trim(),
                 ),
             )
             dao.upsertPriceHistory(
@@ -452,42 +447,29 @@ class StemLedgerViewModel @JvmOverloads constructor(
         }
     }
 
-    fun exportClientProposalPdf() {
+    fun exportPdf(kind: PdfExportKind) {
+        val event = uiState.value.activeEvent
+        val summary = uiState.value.quoteSummary
         if (!uiState.value.billingState.isPro) {
             paywallSheetFlow.value = true
-            return
-        }
-        val event = uiState.value.activeEvent ?: return
-        val summary = uiState.value.quoteSummary ?: return
-        viewModelScope.launch {
-            val file = FloralPdfExporter.exportClientProposalPdf(
-                context = getApplication(),
-                event = event,
-                recipes = uiState.value.recipes,
-                summary = summary,
-            )
-            _sideEffects.emit(
-                StudioSideEffect.ShareFile(file, "application/pdf", "Floral Proposal — ${event.name}"),
-            )
-        }
-    }
+        } else if (event != null && summary != null) {
+            viewModelScope.launch {
+                val (file, subject) = when (kind) {
+                    PdfExportKind.CLIENT_PROPOSAL -> FloralPdfExporter.exportClientProposalPdf(
+                        context = getApplication(),
+                        event = event,
+                        recipes = uiState.value.recipes,
+                        summary = summary,
+                    ) to "Floral Proposal — ${event.name}"
 
-    fun exportCoolerPullPdf() {
-        if (!uiState.value.billingState.isPro) {
-            paywallSheetFlow.value = true
-            return
-        }
-        val event = uiState.value.activeEvent ?: return
-        val summary = uiState.value.quoteSummary ?: return
-        viewModelScope.launch {
-            val file = FloralPdfExporter.exportCoolerPullPdf(
-                context = getApplication(),
-                event = event,
-                summary = summary,
-            )
-            _sideEffects.emit(
-                StudioSideEffect.ShareFile(file, "application/pdf", "Cooler Pull Sheet — ${event.name}"),
-            )
+                    PdfExportKind.COOLER_PULL -> FloralPdfExporter.exportCoolerPullPdf(
+                        context = getApplication(),
+                        event = event,
+                        summary = summary,
+                    ) to "Cooler Pull Sheet — ${event.name}"
+                }
+                _sideEffects.emit(StudioSideEffect.ShareFile(file, "application/pdf", subject))
+            }
         }
     }
 
