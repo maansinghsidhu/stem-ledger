@@ -1,0 +1,19 @@
+StemLedger, bağımsız çiçek stüdyoları için tasarlanmış çevrimdışı çiçek gövde sayım hesaplayıcısı, düğün çiçeği tarif fiyatlandırma defteri ve soğuk hava deposu toplama listesidir.
+
+Soğuk hava depolarında çalışmayan şişkin masaüstü CRM'lerine para ödemeyi bırakın. StemLedger %100 çevrimdışı çalışır; reklamsızdır ve zorunlu oturum açma gerektirmez.
+
+TEMEL ÇALIŞMA TEZGAHI ÖZELLİKLERİ
+• Tarif Kartı Akordeon Tezgahı: Yüzen bir toptan demet ve soğuk hava toplama özet çubuğunun üzerinde gelin buketleri, orta parça ve tören kemeri kurulumları oluşturun.
+• Toptan Demet Yuvarlama &amp; Fazlalık Matematiği: Tüm aranjmanlardaki gövde sayılarını otomatik olarak toplayın, fire/zayiat tamponunuzu ekleyin (örn. %10) ve tam fazla gövdeleri görmek için gerçek toptan demet boyutlarına (10, 12, 25 veya 50 gövde) yuvarlayın.
+• Çiçek ve Sert Ürünler Kâr Marjı Motoru: Hassas müşteri teklifleri ve brüt kâr takibi için bozulabilir çiçek kâr marjını (3.5x), sert ürün/vazo kâr marjını (2x), stüdyo işçilik yüzdesini ve teslimat ücretlerini ayırın.
+• İnteraktif Gövde-Fazlalık Halkası &amp; Dağıtım Paneli: Çeşitlere göre net gövdeleri, fire payını ve toptan fazlalıkları görsel olarak inceleyin.
+• Soğuk Hava Toplama Listesi &amp; Ana Ekran Widget'ı: Gövdeleri renk paletlerine göre gruplayın ve Jetpack Glance ana ekran widget'ı üzerinden hazırlanan demetleri işaretleyin.
+• Tek Dokunuşla Toptan Paylaşım &amp; CSV Dışa Aktarma: Biçimlendirilmiş çiçek siparişlerini veya ayrıntılı maliyet tablolarını paylaşın.
+
+STÜDYO PRO ÖZELLİKLERİ (İSTEĞE BAĞLI YÜKSELTME)
+• Gemini 2.5 Flash Fatura &amp; Moodboard Ayrıştırıcı: Toptancı faturalarından gövde fiyatlarını çıkarın veya Android Fotoğraf Seçici ile ilham fotoğrafından mevsimsel ikameler üretin.
+• Markalı Stüdyo PDF'leri: Müşteriye hazır Çiçek Teklifleri ve ayrı Stüdyo Soğuk Hava Toplama Sayfaları dışa aktarın.
+• Sınırsız Etkinlik Arşivi ve Cihazlar Arası İsteğe Bağlı Google Cloud Senkronizasyonu.
+
+GİZLİLİK SÖZÜ
+Reklam yok, zorunlu oturum açma yok, takip SDK'sı yok ve hassas depolama izni yok. İsteğe bağlı bulut yedeklemesini seçmediğiniz sürece tarifleriniz cihazınızda kalır.

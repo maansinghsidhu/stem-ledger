@@ -1,0 +1,1 @@
+Calcolatore steli, arrotondamento mazzi all\'ingrosso e lista prelievo cella.

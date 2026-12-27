@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free_upgrade">Tingkatkan Pro</string>
+    <string name="tab_recipes">Resep</string>
+    <string name="tab_wholesale">Grosir</string>
+    <string name="tab_cooler">Pendingin</string>
+    <string name="tab_studio">Studio</string>
+
+    <string name="widget_cooler_header">DAFTAR PENDINGIN</string>
+    <string name="widget_bunches_progress">%1$d / %2$d ikat dikemas</string>
+    <string name="widget_remaining_varieties">%1$d tersisa</string>
+    <string name="widget_description">Lacak ikatan bunga grosir yang dikemas di pendingin studio.</string>
+
+    <string name="shortcut_new_recipe_short">Resep Baru</string>
+    <string name="shortcut_new_recipe_long">Tambah resep rangkaian</string>
+    <string name="shortcut_cooler_short">Tarik Pendingin</string>
+    <string name="shortcut_cooler_long">Buka daftar periksa tarik pendingin</string>
+
+    <string name="a11y_bunch_surplus_canvas">Bagan surplus ikat: %1$d batang bersih, %2$d batang cadangan susut, %3$d batang surplus dari %4$d ikat penuh</string>
+    <string name="canvas_bunches_badge">%1$d ikat</string>
+    <string name="canvas_title">Cincin Batang &amp; Surplus</string>
+    <string name="legend_net_stems">Batang resep bersih</string>
+    <string name="legend_waste_buffer">Cadangan susut</string>
+    <string name="legend_bunch_surplus">Surplus ikat penuh</string>
+    <string name="canvas_allocation_bar_label">Ketuk irisan batang untuk memeriksa surplus ikat penuh</string>
+    <string name="canvas_inspection_detail">%1$d ikat × %2$d batang = %3$d dipesan (%4$d bersih + %5$d cadangan + %6$d surplus)</string>
+
+    <string name="floating_bar_empty">Tambahkan resep rangkaian untuk menghitung ikat grosir</string>
+    <string name="floating_bar_bunches_surplus">%1$d ikat • +%2$d surplus</string>
+    <string name="floating_bar_quote_total">Kutipan eceran $%1$s</string>
+    <string name="floating_bar_cooler_progress">Pendingin %1$d/%2$d</string>
+
+    <string name="action_new_recipe">Resep Baru</string>
+    <string name="action_add_variety">Tambah Batang</string>
+    <string name="empty_recipes_title">Workbench Resep Anda Kosong</string>
+    <string name="empty_recipes_body">Buat karangan bunga pengantin, hiasan meja, atau instalasi upacara untuk menghitung ikat grosir secara otomatis.</string>
+    <string name="recipe_card_meta">%1$d× jml • %2$d batang • $%3$s dekorasi keras</string>
+    <string name="a11y_expand_recipe">Perluas atau ciutkan batang resep</string>
+    <string name="recipe_arrangement_qty_label">Jumlah rangkaian</string>
+    <string name="a11y_decrease_qty">Kurangi jumlah rangkaian</string>
+    <string name="a11y_increase_qty">Tambah jumlah rangkaian</string>
+    <string name="recipe_line_total_stems">%1$d / unit • %2$d total batang</string>
+    <string name="a11y_decrease_stems">Kurangi batang per rangkaian</string>
+    <string name="a11y_increase_stems">Tambah batang per rangkaian</string>
+    <string name="action_add_stem_line">Tambah Baris Batang</string>
+    <string name="a11y_delete_recipe">Hapus resep rangkaian</string>
+
+    <string name="dialog_new_recipe_title">Resep Rangkaian Baru</string>
+    <string name="field_recipe_title">Nama Rangkaian</string>
+    <string name="field_recipe_category">Kategori</string>
+    <string name="field_arrangement_qty">Jumlah</string>
+    <string name="field_hardgoods_cost">Biaya Dekorasi Keras ($)</string>
+    <string name="field_starter_stem_label">Varietas batang awal</string>
+    <string name="field_stems_per_unit">Batang per unit</string>
+    <string name="action_save_recipe">Simpan Resep</string>
+    <string name="action_cancel">Batal</string>
+    <string name="dialog_add_stem_prompt">Pilih varietas batang dan batang per rangkaian:</string>
+    <string name="action_add">Tambah</string>
+    <string name="dialog_new_variety_title">Tambah Batang Grosir</string>
+    <string name="field_variety_name">Nama Varietas Batang</string>
+    <string name="field_bunch_size">Ukuran Ikat</string>
+    <string name="field_bunch_cost">Biaya Ikat ($)</string>
+    <string name="action_save">Simpan</string>
+
+    <string name="wholesale_empty_state">Tidak ada acara aktif yang dipilih. Buat acara atau resep terlebih dahulu.</string>
+    <string name="wholesale_engine_title">Mesin Margin &amp; Susut</string>
+    <string name="slider_waste_pct">Penyusutan &amp; Cadangan Limbah: %1$d%%</string>
+    <string name="slider_floral_markup">Mark-up Bunga: %1$sx</string>
+    <string name="slider_hardgoods_markup">Mark-up Dekorasi Keras: %1$sx</string>
+    <string name="slider_labor_pct">Tenaga Desain &amp; Persiapan: %1$d%%</string>
+    <string name="quote_floral_retail">Subtotal Eceran Bunga</string>
+    <string name="quote_hardgoods_retail">Subtotal Eceran Dekorasi Keras</string>
+    <string name="quote_labor_fee">Biaya Tenaga Studio</string>
+    <string name="quote_strike_fee">Biaya Pengiriman &amp; Bongkar</string>
+    <string name="quote_grand_total">Kutipan Eceran Klien</string>
+    <string name="quote_margin_note">Pengeluaran grosir $%1$s • Margin kotor %2$s%%</string>
+    <string name="action_share_order">Bagikan Pesanan</string>
+    <string name="action_export_csv">Ekspor CSV</string>
+    <string name="wholesale_ledger_heading">Buku Besar Ikat Grosir</string>
+    <string name="wholesale_row_detail">%1$d bersih + %2$d cadangan • %3$d/ikat • +%4$d surplus</string>
+    <string name="wholesale_row_bunches">%1$d ikat</string>
+
+    <string name="cooler_header_title">Daftar Tarik Pendingin Walk-In</string>
+    <string name="cooler_progress_detail">%1$d/%2$d ikat dikemas • %3$d/%4$d batang</string>
+    <string name="action_reset">Atur Ulang</string>
+    <string name="cooler_filter_all">Semua Batang</string>
+    <string name="cooler_filter_remaining">Belum Dikemas Saja</string>
+    <string name="cooler_all_packed_or_empty">Semua ikat telah dikemas atau belum ada batang yang dijadwalkan.</string>
+    <string name="cooler_tone_group_header">%1$s (%2$d/%3$d ikat)</string>
+    <string name="a11y_toggle_cooler_packed">Alihkan status kemas ikat pendingin</string>
+    <string name="cooler_item_detail">%1$d× ikat (%2$d/bn = %3$d batang) • +%4$d surplus</string>
+
+    <string name="paywall_title">StemLedger Studio Pro</string>
+    <string name="paywall_subtitle">Buka parsing faktur &amp; moodboard Gemini 2.5 Flash, PDF Klien &amp; Pendingin bermerek, arsip multi-acara, dan Sinkronisasi Google Cloud.</string>
+    <string name="paywall_pending_notice">Pembelian Google Play Anda sedang menunggu konfirmasi dan akan terbuka secara otomatis setelah selesai.</string>
+    <string name="paywall_best_value">NILAI TERBAIK</string>
+    <string name="action_restore_purchases">Pulihkan Pembelian</string>
+    <string name="action_close">Tutup</string>
+    <string name="debug_pro_preview_title">Mode Uji: Pratinjau Pro</string>
+    <string name="debug_pro_preview_subtitle">Tombol khusus debug untuk mempratinjau alur kerja Pro secara offline tanpa pembayaran Play.</string>
+
+    <string name="studio_events_title">Proyek Pernikahan &amp; Acara</string>
+    <string name="action_new_event">Acara Baru</string>
+    <string name="action_new_event_pro">Acara Baru (Pro)</string>
+    <string name="studio_pdf_title">PDF Studio Bermerek</string>
+    <string name="studio_pdf_subtitle_pro">Hasilkan proposal bunga siap klien dan lembar tarik pendingin studio secara offline.</string>
+    <string name="studio_pdf_subtitle_free">Tingkatkan ke Pro untuk mengekspor PDF Proposal Klien dan Tarik Pendingin bermerek.</string>
+    <string name="action_proposal_pdf">PDF Proposal</string>
+    <string name="action_cooler_pdf">PDF Pendingin</string>
+    <string name="studio_ai_title">Parser Bunga Gemini</string>
+    <string name="studio_ai_subtitle">Ekstrak harga batang faktur grosir atau hasilkan substitusi musiman dari foto inspirasi.</string>
+    <string name="action_ai_invoice">Faktur PDF/Img</string>
+    <string name="action_ai_moodboard">Foto Moodboard</string>
+    <string name="action_ai_sample_preview">Pratinjau Sampel Studio</string>
+    <string name="action_import_ai_stems">Tambah Batang ke Katalog</string>
+    <string name="studio_sync_title">Cadangan Google Cloud</string>
+    <string name="studio_sync_offline_note">Google Sign-In opsional menyinkronkan acara, resep, dan harga batang di perangkat studio.</string>
+    <string name="action_google_sign_in">Google Sign-In</string>
+    <string name="action_sign_out">Keluar</string>
+    <string name="action_sync_now">Sinkronkan Sekarang</string>
+    <string name="studio_settings_title">Cadangan &amp; Pengaturan Studio</string>
+    <string name="action_export_json">Cadangan JSON</string>
+    <string name="action_restore_json">Pulihkan JSON</string>
+    <string name="setting_dynamic_color">Gunakan Warna Dinamis Material You</string>
+    <string name="pro_status_active">Studio Pro Aktif — Kelola Paket</string>
+    <string name="action_upgrade_pro">Tingkatkan ke Studio Pro</string>
+    <string name="dialog_new_event_title">Proyek Acara Baru</string>
+    <string name="field_event_name">Nama Acara</string>
+    <string name="field_client_name">Pasangan Klien / Tuan Rumah</string>
+    <string name="field_event_date">Tanggal Acara</string>
+</resources>

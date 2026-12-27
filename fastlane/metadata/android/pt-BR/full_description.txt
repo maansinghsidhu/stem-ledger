@@ -1,0 +1,19 @@
+O StemLedger é a calculadora de hastes para floristas, livro de receitas de casamentos e lista de separação de câmara fria projetada para estúdios florais independentes.
+
+Pare de pagar por softwares caros que falham nas câmaras frias. O StemLedger funciona 100% offline, sem anúncios e sem cadastros obrigatórios.
+
+PRINCIPAIS RECURSOS
+• Bancada de Receitas em Acordeón: Crie bouquets de noiva, centros de mesa e instalações sobre uma barra flutuante de resumo de maços e câmara.
+• Arredondamento de Maços e Perdas: Agrupe as hastes necessárias, adicione sua margem de desperdício (ex. 10%) e arredonde para tamanhos reais de atacado (10, 12, 25 ou 50 hastes) para ver as sobras exatas.
+• Motor de Margens Floral e Materiais: Separe a margem floral (3.5x), margem de materiais (2x), mão de obra e taxas de entrega para orçamentos precisos.
+• Anel Interativo de Excedentes: Inspecione visualmente as hastes líquidas, a margem de perda e as sobras de maços por variedade.
+• Lista de Câmara e Widget: Organize as hastes por paleta de cores e marque os maços separados no armazenamento frio, sincronizado com um widget Glance.
+• Compartilhamento e Exportação CSV: Compartilhe pedidos formatados ou exporte planilhas de custos em CSV.
+
+RECURSOS STUDIO PRO (OPCIONAL)
+• Analisador Gemini 2.5 Flash: Extraia preços de faturas de atacadistas ou gere substituições sazonais a partir de fotos de inspiração via seletor de fotos do Android.
+• PDFs de Estúdio Profissionais: Exporte propostas florais para clientes e folhas de separação de câmara independentes.
+• Arquivos Ilimitados e Sincronização Opcional com Google Cloud.
+
+PROMESSA DE PRIVACIDADE
+Sem anúncios, sem login obrigatório, sem SDKs de rastreamento e sem permissões invasivas. Suas receitas ficam no seu dispositivo a menos que escolha o backup na nuvem.

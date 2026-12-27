@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="badge_pro">प्रो</string>
+    <string name="badge_free_upgrade">प्रो अपग्रेड करें</string>
+    <string name="tab_recipes">रेसिपी</string>
+    <string name="tab_wholesale">थोक</string>
+    <string name="tab_cooler">कूलर</string>
+    <string name="tab_studio">स्टूडियो</string>
+
+    <string name="widget_cooler_header">कूलर पुल सूची</string>
+    <string name="widget_bunches_progress">%1$d / %2$d गुच्छे पैक किए गए</string>
+    <string name="widget_remaining_varieties">%1$d शेष</string>
+    <string name="widget_description">स्टूडियो के कूलर में पैक किए गए थोक फूलों के गुच्छों को ट्रैक करें।</string>
+
+    <string name="shortcut_new_recipe_short">नई रेसिपी</string>
+    <string name="shortcut_new_recipe_long">फूलों की सजावट की रेसिपी जोड़ें</string>
+    <string name="shortcut_cooler_short">कूलर पुल</string>
+    <string name="shortcut_cooler_long">कूलर पुल चेकलिस्ट खोलें</string>
+
+    <string name="a11y_bunch_surplus_canvas">बंच सरप्लस चार्ट: %1$d नेट स्टेम, %2$d वेस्ट बफर स्टेम, %3$d सरप्लस स्टेम %4$d पूर्ण गुच्छों में</string>
+    <string name="canvas_bunches_badge">%1$d गुच्छे</string>
+    <string name="canvas_title">स्टेम और सरप्लस रिंग</string>
+    <string name="legend_net_stems">नेट रेसिपी स्टेम</string>
+    <string name="legend_waste_buffer">नुकसान बफर</string>
+    <string name="legend_bunch_surplus">पूर्ण-बंच सरप्लस</string>
+    <string name="canvas_allocation_bar_label">पूर्ण-बंच सरप्लस देखने के लिए स्टेम स्लाइस पर टैप करें</string>
+    <string name="canvas_inspection_detail">%1$d गुच्छे × %2$d स्टेम = %3$d ऑर्डर किए गए (%4$d नेट + %5$d बफर + %6$d सरप्लस)</string>
+
+    <string name="floating_bar_empty">थोक गुच्छों की गणना के लिए एक सजावट रेसिपी जोड़ें</string>
+    <string name="floating_bar_bunches_surplus">%1$d गुच्छे • +%2$d सरप्लस</string>
+    <string name="floating_bar_quote_total">खुदरा मूल्य $%1$s</string>
+    <string name="floating_bar_cooler_progress">कूलर %1$d/%2$d</string>
+
+    <string name="action_new_recipe">नई रेसिपी</string>
+    <string name="action_add_variety">स्टेम जोड़ें</string>
+    <string name="empty_recipes_title">आपका रेसिपी वर्कबेंच खाली है</string>
+    <string name="empty_recipes_body">थोक गुच्छों की स्वचालित गणना के लिए ब्राइडल गुलदस्ता, सेंटरपीस या समारोह सजावट बनाएं।</string>
+    <string name="recipe_card_meta">%1$d× मात्रा • %2$d स्टेम • $%3$s हार्डगुड्स</string>
+    <string name="a11y_expand_recipe">रेसिपी स्टेम विस्तृत या संक्षिप्त करें</string>
+    <string name="recipe_arrangement_qty_label">सजावट मात्रा</string>
+    <string name="a11y_decrease_qty">सजावट मात्रा घटाएं</string>
+    <string name="a11y_increase_qty">सजावट मात्रा बढ़ाएं</string>
+    <string name="recipe_line_total_stems">%1$d / इकाई • %2$d कुल स्टेम</string>
+    <string name="a11y_decrease_stems">प्रति सजावट स्टेम घटाएं</string>
+    <string name="a11y_increase_stems">प्रति सजावट स्टेम बढ़ाएं</string>
+    <string name="action_add_stem_line">स्टेम लाइन जोड़ें</string>
+    <string name="a11y_delete_recipe">सजावट रेसिपी हटाएं</string>
+
+    <string name="dialog_new_recipe_title">नई सजावट रेसिपी</string>
+    <string name="field_recipe_title">सजावट का नाम</string>
+    <string name="field_recipe_category">श्रेणी</string>
+    <string name="field_arrangement_qty">मात्रा</string>
+    <string name="field_hardgoods_cost">हार्डगुड्स लागत ($)</string>
+    <string name="field_starter_stem_label">प्रारंभिक स्टेम विविधता</string>
+    <string name="field_stems_per_unit">प्रति इकाई स्टेम</string>
+    <string name="action_save_recipe">रेसिपी सहेजें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="dialog_add_stem_prompt">एक स्टेम विविधता और प्रति सजावट स्टेम चुनें:</string>
+    <string name="action_add">जोड़ें</string>
+    <string name="dialog_new_variety_title">थोक स्टेम जोड़ें</string>
+    <string name="field_variety_name">स्टेम विविधता का नाम</string>
+    <string name="field_bunch_size">गुच्छे का आकार</string>
+    <string name="field_bunch_cost">गुच्छे की लागत ($)</string>
+    <string name="action_save">सहेजें</string>
+
+    <string name="wholesale_empty_state">कोई सक्रिय इवेंट चयनित नहीं है। पहले एक इवेंट या रेसिपी बनाएं।</string>
+    <string name="wholesale_engine_title">मार्जिन और श्रिंकनेज इंजन</string>
+    <string name="slider_waste_pct">क्षति और अपशिष्ट बफर: %1$d%%</string>
+    <string name="slider_floral_markup">फूलों का मार्कअप: %1$sx</string>
+    <string name="slider_hardgoods_markup">हार्डgoods मार्कअप: %1$sx</string>
+    <string name="slider_labor_pct">डिज़ाइन और तैयारी श्रम: %1$d%%</string>
+    <string name="quote_floral_retail">फूलों का खुदरा उप-योग</string>
+    <string name="quote_hardgoods_retail">हार्डगुड्स खुदरा उप-योग</string>
+    <string name="quote_labor_fee">स्टूडियो श्रम शुल्क</string>
+    <string name="quote_strike_fee">डिलीवरी और स्ट्राइक शुल्क</string>
+    <string name="quote_grand_total">क्लाइंट खुदरा报价</string>
+    <string name="quote_margin_note">थोक खर्च $%1$s • सकल मार्जिन %2$s%%</string>
+    <string name="action_share_order">ऑर्डर साझा करें</string>
+    <string name="action_export_csv">CSV निर्यात करें</string>
+    <string name="wholesale_ledger_heading">थोक बंच लेजर</string>
+    <string name="wholesale_row_detail">%1$d नेट + %2$d बफर • %3$d/गुच्छा • +%4$d सरप्लस</string>
+    <string name="wholesale_row_bunches">%1$d गुच्छे</string>
+
+    <string name="cooler_header_title">वॉक-इन कूलर पुल सूची</string>
+    <string name="cooler_progress_detail">%1$d/%2$d गुच्छे पैक • %3$d/%4$d स्टेम</string>
+    <string name="action_reset">रीसेट</string>
+    <string name="cooler_filter_all">सभी स्टेम</string>
+    <string name="cooler_filter_remaining">केवल अनपैक किए गए</string>
+    <string name="cooler_all_packed_or_empty">सभी गुच्छे पैक किए गए या अभी तक कोई स्टेम निर्धारित नहीं है।</string>
+    <string name="cooler_tone_group_header">%1$s (%2$d/%3$d गुच्छे)</string>
+    <string name="a11y_toggle_cooler_packed">कूलर बंच पैक स्थिति टॉगल करें</string>
+    <string name="cooler_item_detail">%1$d× गुच्छे (%2$d/गुच्छा = %3$d स्टेम) • +%4$d सरप्लस</string>
+
+    <string name="paywall_title">स्टेमलेजर स्टूडियो प्रो</string>
+    <string name="paywall_subtitle">जेमिनी 2.5 फ्लैश चालान और मूडबोर्ड पार्सिंग, ब्रांडेड क्लाइंट और कूलर पीडीएफ, मल्टी-इवेंट आर्काइव, और Google क्लाउड सिंक अनलॉक करें।</string>
+    <string name="paywall_pending_notice">आपकी Google Play खरीद पुष्टिकरण की प्रतीक्षा कर रही है और पूरा होने पर स्वतः अनलॉक हो जाएगी।</string>
+    <string name="paywall_best_value">सर्वोत्तम मूल्य</string>
+    <string name="action_restore_purchases">खरीद पुनर्स्थापित करें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="debug_pro_preview_title">टेस्ट मोड: प्रो पूर्वावलोकन</string>
+    <string name="debug_pro_preview_subtitle">प्ले चेकआउट के बिना ऑफ़लाइन प्रो वर्कफ़्लो का पूर्वावलोकन करने के लिए डिबग-ओनली स्विच।</string>
+
+    <string name="studio_events_title">शादी और इवेंट प्रोजेक्ट</string>
+    <string name="action_new_event">नया इवेंट</string>
+    <string name="action_new_event_pro">नया इवेंट (प्रो)</string>
+    <string name="studio_pdf_title">ब्रांडेड स्टूडियो पीडीएफ</string>
+    <string name="studio_pdf_subtitle_pro">क्लाइंट-तैयार पुष्प प्रस्ताव और स्टूडियो कूलर पुल शीट ऑफ़लाइन जेनरेट करें।</string>
+    <string name="studio_pdf_subtitle_free">ब्रांडेड क्लाइंट प्रस्ताव और कूलर पुल पीडीएफ निर्यात करने के लिए प्रो में अपग्रेड करें।</string>
+    <string name="action_proposal_pdf">प्रस्ताव पीडीएफ</string>
+    <string name="action_cooler_pdf">कूलर पीडीएफ</string>
+    <string name="studio_ai_title">जेमिनी फ्लोरल पार्सर</string>
+    <string name="studio_ai_subtitle">थोक विक्रेता चालान स्टेम मूल्य निर्धारण निकालें या प्रेरणा फोटो से मौसमी विकल्प उत्पन्न करें।</string>
+    <string name="action_ai_invoice">चालान पीडीएफ/छवि</string>
+    <string name="action_ai_moodboard">मूडबोर्ड फोटो</string>
+    <string name="action_ai_sample_preview">स्टूडियो नमूना पूर्वावलोकन</string>
+    <string name="action_import_ai_stems">कैटलॉग में स्टेम जोड़ें</string>
+    <string name="studio_sync_title">Google क्लाउड बैकअप</string>
+    <string name="studio_sync_offline_note">वैकल्पिक Google साइन-इन स्टूडियो उपकरणों में इवेंट, रेसिपी और स्टेम कीमतों को सिंक करता है।</string>
+    <string name="action_google_sign_in">Google साइन-इन</string>
+    <string name="action_sign_out">साइन आउट</string>
+    <string name="action_sync_now">अभी सिंक करें</string>
+    <string name="studio_settings_title">बैकअप और स्टूडियो सेटिंग्स</string>
+    <string name="action_export_json">बैकअप JSON</string>
+    <string name="action_restore_json">JSON पुनर्स्थापित करें</string>
+    <string name="setting_dynamic_color">मटेरियल यू डायनेमिक कलर का उपयोग करें</string>
+    <string name="pro_status_active">स्टूडियो प्रो सक्रिय — योजना प्रबंधित करें</string>
+    <string name="action_upgrade_pro">स्टूडियो प्रो में अपग्रेड करें</string>
+    <string name="dialog_new_event_title">नया इवेंट प्रोजेक्ट</string>
+    <string name="field_event_name">इवेंट का नाम</string>
+    <string name="field_client_name">क्लाइंट युगल / मेजबान</string>
+    <string name="field_event_date">इवेंट की तारीख</string>
+</resources>

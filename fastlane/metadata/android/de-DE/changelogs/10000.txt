@@ -1,0 +1,1 @@
+Erstes Release v1.0.0: Rezept-Karten-Akkordeon, Großhandels-Bund-Engine, interaktiver Überschuss-Canvas, Kühlraum-Kommissionierliste &amp; Glance-Widget, Play Billing v8 Pro, Gemini 2.5 Flash Rechnungs-/Moodboard-Parser, gebrandete PDFs und mehrsprachige Unterstützung.

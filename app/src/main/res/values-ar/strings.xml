@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="badge_pro">احترافي</string>
+    <string name="badge_free_upgrade">ترقية الاحترافية</string>
+    <string name="tab_recipes">الوصفات</string>
+    <string name="tab_wholesale">الجملة</string>
+    <string name="tab_cooler">المبرد</string>
+    <string name="tab_studio">الاستوديو</string>
+
+    <string name="widget_cooler_header">قائمة سحب المبرد</string>
+    <string name="widget_bunches_progress">تم تعبئة %1$d / %2$d باقة</string>
+    <string name="widget_remaining_varieties">المتبقي %1$d</string>
+    <string name="widget_description">تتبع باقات الزهور بالجملة المعبأة في مبرد الاستوديو.</string>
+
+    <string name="shortcut_new_recipe_short">وصفة جديدة</string>
+    <string name="shortcut_new_recipe_long">إضافة وصفة تنسيق</string>
+    <string name="shortcut_cooler_short">سحب المبرد</string>
+    <string name="shortcut_cooler_long">فتح قائمة سحب المبرد</string>
+
+    <string name="a11y_bunch_surplus_canvas">مخطط فائض الباقات: %1$d سيقان صافية، %2$d سيقان احتياطي هدر، %3$d سيقان فائضة عبر %4$d باقة كاملة</string>
+    <string name="canvas_bunches_badge">%1$d باقة</string>
+    <string name="canvas_title">حلقة السيقان والفائض</string>
+    <string name="legend_net_stems">سيقان الوصفة الصافية</string>
+    <string name="legend_waste_buffer">احتياطي الانكماش</string>
+    <string name="legend_bunch_surplus">فائض الباقات الكاملة</string>
+    <string name="canvas_allocation_bar_label">اضغط على شريحة السيقان لفحص فائض الباقات الكاملة</string>
+    <string name="canvas_inspection_detail">%1$d باقة × %2$d سيقان = %3$d مطلوبة (%4$d صافي + %5$d احتياطي + %6$d فائض)</string>
+
+    <string name="floating_bar_empty">أضف وصفة تنسيق لحساب باقات الجملة</string>
+    <string name="floating_bar_bunches_surplus">%1$d باقة • +%2$d فائض</string>
+    <string name="floating_bar_quote_total">عرض التجزئة $%1$s</string>
+    <string name="floating_bar_cooler_progress">المبرد %1$d/%2$d</string>
+
+    <string name="action_new_recipe">وصفة جديدة</string>
+    <string name="action_add_variety">إضافة ساق</string>
+    <string name="empty_recipes_title">طاولة العمل الخاصة بوصفاتك فارغة</string>
+    <string name="empty_recipes_body">أنشئ باقة عروس، قطعة مركزية، أو تنسيق حفل لحساب باقات الجملة تلقائياً.</string>
+    <string name="recipe_card_meta">%1$d× كمية • %2$d سيقان • $%3$s مستلزمات صلبة</string>
+    <string name="a11y_expand_recipe">توسيع أو طي سيقان الوصفة</string>
+    <string name="recipe_arrangement_qty_label">كمية التنسيق</string>
+    <string name="a11y_decrease_qty">تقليل كمية التنسيق</string>
+    <string name="a11y_increase_qty">زيادة كمية التنسيق</string>
+    <string name="recipe_line_total_stems">%1$d / وحدة • %2$d إجمالي السيقان</string>
+    <string name="a11y_decrease_stems">تقليل السيقان لكل تنسيق</string>
+    <string name="a11y_increase_stems">زيادة السيقان لكل تنسيق</string>
+    <string name="action_add_stem_line">إضافة خط ساق</string>
+    <string name="a11y_delete_recipe">حذف وصفة التنسيق</string>
+
+    <string name="dialog_new_recipe_title">وصفة تنسيق جديدة</string>
+    <string name="field_recipe_title">اسم التنسيق</string>
+    <string name="field_recipe_category">الفئة</string>
+    <string name="field_arrangement_qty">الكمية</string>
+    <string name="field_hardgoods_cost">تكلفة المستلزمات الصلبة ($)</string>
+    <string name="field_starter_stem_label">نوع الساق الابتدائي</string>
+    <string name="field_stems_per_unit">السيقان لكل وحدة</string>
+    <string name="action_save_recipe">حفظ الوصفة</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="dialog_add_stem_prompt">اختر نوع الساق والسيقان لكل تنسيق:</string>
+    <string name="action_add">إضافة</string>
+    <string name="dialog_new_variety_title">إضافة ساق بالجملة</string>
+    <string name="field_variety_name">اسم نوع الساق</string>
+    <string name="field_bunch_size">حجم الباقة</string>
+    <string name="field_bunch_cost">تكلفة الباقة ($)</string>
+    <string name="action_save">حفظ</string>
+
+    <string name="wholesale_empty_state">لم يتم تحديد حدث نشط. أنشئ حدثاً أو وصفة أولاً.</string>
+    <string name="wholesale_engine_title">محرك هوامش الربح والانكماش</string>
+    <string name="slider_waste_pct">احتياطي الهدر والانكماش: %1$d%%</string>
+    <string name="slider_floral_markup">هامش ربح الزهور: %1$sx</string>
+    <string name="slider_hardgoods_markup">هامش ربح المستلزمات الصلبة: %1$sx</string>
+    <string name="slider_labor_pct">عمالة التصميم والتحضير: %1$d%%</string>
+    <string name="quote_floral_retail">إجمالي تجزئة الزهور الفرعي</string>
+    <string name="quote_hardgoods_retail">إجمالي تجزئة المستلزمات الصلبة الفرعي</string>
+    <string name="quote_labor_fee">رسوم عمالة الاستوديو</string>
+    <string name="quote_strike_fee">رسوم التوصيل والفك</string>
+    <string name="quote_grand_total">عرض تجزئة العميل</string>
+    <string name="quote_margin_note">تكلفة الجملة $%1$s • الهامش الإجمالي %2$s%%</string>
+    <string name="action_share_order">مشاركة الطلب</string>
+    <string name="action_export_csv">تصدير CSV</string>
+    <string name="wholesale_ledger_heading">دفتر باقات الجملة</string>
+    <string name="wholesale_row_detail">%1$d صافي + %2$d احتياطي • %3$d/باقة • +%4$d فائض</string>
+    <string name="wholesale_row_bunches">%1$d باقة</string>
+
+    <string name="cooler_header_title">قائمة سحب المبرد الداخلي</string>
+    <string name="cooler_progress_detail">%1$d/%2$d باقات معبأة • %3$d/%4$d سيقان</string>
+    <string name="action_reset">إعادة تعيين</string>
+    <string name="cooler_filter_all">جميع السيقان</string>
+    <string name="cooler_filter_remaining">غير المعبأة فقط</string>
+    <string name="cooler_all_packed_or_empty">تم تعبئة جميع الباقات أو لم يتم جدولة أي سيقان بعد.</string>
+    <string name="cooler_tone_group_header">%1$s (%2$d/%3$d باقة)</string>
+    <string name="a11y_toggle_cooler_packed">تبديل حالة تعبئة باقة المبرد</string>
+    <string name="cooler_item_detail">%1$d× باقات (%2$d/باقة = %3$d سيقان) • +%4$d فائض</string>
+
+    <string name="paywall_title">ستيم ليدجر ستوديو الاحترافي</string>
+    <string name="paywall_subtitle">افتح تحليل الفواتير و لوحات الإلهام بـ Gemini 2.5 Flash، وملفات PDF المخصصة للعملاء والمبرد، وأرشيفات الحدث المتعددة، ومزامنة Google Cloud.</string>
+    <string name="paywall_pending_notice">عملية الشراء في Google Play قيد انتظار التأكيد وستفتح تلقائياً بمجرد إتمامها.</string>
+    <string name="paywall_best_value">أفضل قيمة</string>
+    <string name="action_restore_purchases">استعادة المشتريات</string>
+    <string name="action_close">إغلاق</string>
+    <string name="debug_pro_preview_title">وضع الاختبار: معاينة الاحترافية</string>
+    <string name="debug_pro_preview_subtitle">مفتاح مخصص لتصحيح الأخطاء لمعاينة تدفقات العمل الاحترافية دون اتصال دون الدفع عبر متجر Play.</string>
+
+    <string name="studio_events_title">مشاريع الأعراس والفعاليات</string>
+    <string name="action_new_event">حدث جديد</string>
+    <string name="action_new_event_pro">حدث جديد (احترافي)</string>
+    <string name="studio_pdf_title">ملفات PDF مخصصة للاستوديو</string>
+    <string name="studio_pdf_subtitle_pro">أنشئ عروض أسعار الزهور الجاهزة للعملاء وأوراق سحب المبرد دون اتصال.</string>
+    <string name="studio_pdf_subtitle_free">قم بالترقية إلى الاحترافية لتصدير عروض أسعار العملاء وملفات PDF لسحب المبرد.</string>
+    <string name="action_proposal_pdf">PDF العرض</string>
+    <string name="action_cooler_pdf">PDF المبرد</string>
+    <string name="studio_ai_title">محلل الزهور Gemini</string>
+    <string name="studio_ai_subtitle">استخرج أسعار سيقان فواتير تجار الجملة أو أنشئ بدائل موسمية من صور الإلهام.</string>
+    <string name="action_ai_invoice">فاتورة PDF/صورة</string>
+    <string name="action_ai_moodboard">صورة لوحة الإلهام</string>
+    <string name="action_ai_sample_preview">معاينة عينة الاستوديو</string>
+    <string name="action_import_ai_stems">إضافة السيقان إلى الكتالوج</string>
+    <string name="studio_sync_title">نسخ احتياطي عبر Google Cloud</string>
+    <string name="studio_sync_offline_note">تسجيل الدخول الاختياري بـ Google يزامن الأحداث، الوصفات، وأسعار السيقان عبر أجهزة الاستوديو.</string>
+    <string name="action_google_sign_in">تسجيل الدخول بـ Google</string>
+    <string name="action_sign_out">تسجيل الخروج</string>
+    <string name="action_sync_now">مزامنة الآن</string>
+    <string name="studio_settings_title">النسخ الاحتياطي وإعدادات الاستوديو</string>
+    <string name="action_export_json">نسخة احتياطية JSON</string>
+    <string name="action_restore_json">استعادة JSON</string>
+    <string name="setting_dynamic_color">استخدام ألوان Material You الديناميكية</string>
+    <string name="pro_status_active">النسخة الاحترافية نشطة — إبدارة الخطة</string>
+    <string name="action_upgrade_pro">الترقية إلى النسخة الاحترافية</string>
+    <string name="dialog_new_event_title">مشروع حدث جديد</string>
+    <string name="field_event_name">اسم الحدث</string>
+    <string name="field_client_name">الزوجان العميلان / المضيف</string>
+    <string name="field_event_date">تاريخ الحدث</string>
+</resources>

@@ -1,0 +1,19 @@
+StemLedger adalah kalkulator jumlah batang florist offline, buku besar penetapan harga resep bunga pernikahan, dan daftar periksa tarik pendingin yang dibuat untuk studio bunga independen.
+
+Berhenti membayar CRM bunga desktop yang membengkak dan gagal di dalam pendingin walk-in. StemLedger bekerja 100% offline tanpa iklan dan tanpa pendaftaran wajib.
+
+FITUR UTAMA WORKBENCH
+• Workbench Akordion Kartu Resep: Bangun karangan bunga pengantin, hiasan meja, dan instalasi lengkungan upacara di atas bilah ringkasan ikat grosir dan tarik pendingin mengambang langsung.
+• Pembulatan Ikat Grosir & Matematika Surplus: Agregasikan jumlah batang secara otomatis di semua rangkaian, tambahkan cadangan susut/limbah (mis. 10%), dan bulatkan ke ukuran ikat grosir nyata (10, 12, 25, atau 50 batang) untuk melihat sisa batang yang tepat.
+• Mesin Mark-up Bunga vs Dekorasi Keras: Pisahkan mark-up bunga mudah rusak (3,5x), mark-up dekorasi keras/vas (2x), persentase tenaga desain studio, dan biaya pengiriman/bongkar untuk kutipan eceran klien yang akurat dan pelacakan margin kotor.
+• Cincin Batang & Surplus Interaktif: Periksa batang bersih, tunjangan susut, dan surplus grosir secara visual berdasarkan varietas.
+• Daftar Periksa Tarik Pendingin & Widget Layar Beranda: Kelompokkan batang berdasarkan palet warna dan centang ikat yang dikemas dalam penyimpanan dingin, disinkronkan langsung ke widget layar beranda Jetpack Glance.
+• Bagikan Grosir Satu Ketukan & Ekspor CSV: Bagikan pesanan bunga grosir yang diformat atau spreadsheet CSV rincian biaya terperinci.
+
+FITUR STUDIO PRO (PENINGKATAN OPSIONAL)
+• Parser Faktur & Moodboard Gemini 2.5 Flash: Ekstrak harga batang dan ukuran ikat dari faktur grosir atau hasilkan substitusi batang musiman dari foto inspirasi klien melalui Android Photo Picker.
+• PDF Studio Bermerek: Ekspor Proposal Bunga siap klien dan Lembar Tarik & Resep Pendingin Studio terpisah.
+• Arsip Acara Tanpa Batas & Sinkronisasi Google Cloud Opsional di seluruh perangkat.
+
+JANJI PRIVASI
+Tanpa iklan, tanpa login paksa, tanpa SDK pelacakan, dan tanpa izin penyimpanan sensitif. Resep Anda tetap ada di perangkat Anda kecuali Anda memilih cadangan cloud opsional.

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">StemLedger</string>
+    <string name="badge_pro">专业版</string>
+    <string name="badge_free_upgrade">升级专业版</string>
+    <string name="tab_recipes">配方</string>
+    <string name="tab_wholesale">批发</string>
+    <string name="tab_cooler">冷库</string>
+    <string name="tab_studio">工作室</string>
+
+    <string name="widget_cooler_header">冷库领料</string>
+    <string name="widget_bunches_progress">已打包 %1$d / %2$d 把</string>
+    <string name="widget_remaining_varieties">剩 %1$d 种</string>
+    <string name="widget_description">追踪工作室冷库中打包的批发鲜花扎数。</string>
+
+    <string name="shortcut_new_recipe_short">新配方</string>
+    <string name="shortcut_new_recipe_long">添加花艺造型配方</string>
+    <string name="shortcut_cooler_short">冷库领料</string>
+    <string name="shortcut_cooler_long">打开冷库领料清单</string>
+
+    <string name="a11y_bunch_surplus_canvas">扎数盈余图表: 净花枝 %1$d 枝, 损耗缓冲 %2$d 枝, 盈余花枝 %3$d 枝 (共 %4$d 把)</string>
+    <string name="canvas_bunches_badge">%1$d 把</string>
+    <string name="canvas_title">花枝与盈余圆环</string>
+    <string name="legend_net_stems">净配方花枝</string>
+    <string name="legend_waste_buffer">损耗缓冲</string>
+    <string name="legend_bunch_surplus">整扎盈余</string>
+    <string name="canvas_allocation_bar_label">点击花枝扇区查看整扎盈余详情</string>
+    <string name="canvas_inspection_detail">%1$d 把 × %2$d 枝 = %3$d 预定 (%4$d 净 + %5$d 缓冲 + %6$d 盈余)</string>
+
+    <string name="floating_bar_empty">添加花艺造型配方以计算批发扎数</string>
+    <string name="floating_bar_bunches_surplus">%1$d 把 • +%2$d 盈余</string>
+    <string name="floating_bar_quote_total">零售报价 $%1$s</string>
+    <string name="floating_bar_cooler_progress">冷库 %1$d/%2$d</string>
+
+    <string name="action_new_recipe">新配方</string>
+    <string name="action_add_variety">添加花材</string>
+    <string name="empty_recipes_title">您的配方工作台为空</string>
+    <string name="empty_recipes_body">创建新娘手捧花、桌花或仪式装置，自动计算批发扎数。</string>
+    <string name="recipe_card_meta">%1$d× 数量 • %2$d 枝 • $%3$s 资材</string>
+    <string name="a11y_expand_recipe">展开或折叠配方花枝</string>
+    <string name="recipe_arrangement_qty_label">造型数量</string>
+    <string name="a11y_decrease_qty">减少造型数量</string>
+    <string name="a11y_increase_qty">增加造型数量</string>
+    <string name="recipe_line_total_stems">%1$d / 个 • 共 %2$d 枝</string>
+    <string name="a11y_decrease_stems">减少每个造型的花枝数</string>
+    <string name="a11y_increase_stems">增加每个造型的花枝数</string>
+    <string name="action_add_stem_line">添加花枝行</string>
+    <string name="a11y_delete_recipe">删除造型配方</string>
+
+    <string name="dialog_new_recipe_title">新建造型配方</string>
+    <string name="field_recipe_title">造型名称</string>
+    <string name="field_recipe_category">分类</string>
+    <string name="field_arrangement_qty">数量</string>
+    <string name="field_hardgoods_cost">资材成本 ($)</string>
+    <string name="field_starter_stem_label">初始花材品种</string>
+    <string name="field_stems_per_unit">每个单品花枝数</string>
+    <string name="action_save_recipe">保存配方</string>
+    <string name="action_cancel">取消</string>
+    <string name="dialog_add_stem_prompt">选择花材品种及每个造型的花枝数:</string>
+    <string name="action_add">添加</string>
+    <string name="dialog_new_variety_title">添加批发花材</string>
+    <string name="field_variety_name">花材品种名称</string>
+    <string name="field_bunch_size">每扎数量</string>
+    <string name="field_bunch_cost">每扎成本 ($)</string>
+    <string name="action_save">保存</string>
+
+    <string name="wholesale_empty_state">未选择活动项目。请先创建项目或配方。</string>
+    <string name="wholesale_engine_title">加价与损耗引擎</string>
+    <string name="slider_waste_pct">损耗与废料缓冲: %1$d%%</string>
+    <string name="slider_floral_markup">鲜花加价倍数: %1$sx</string>
+    <string name="slider_hardgoods_markup">资材加价倍数: %1$sx</string>
+    <string name="slider_labor_pct">设计与备货人工: %1$d%%</string>
+    <string name="quote_floral_retail">鲜花零售小计</string>
+    <string name="quote_hardgoods_retail">资材零售小计</string>
+    <string name="quote_labor_fee">工作室人工费</string>
+    <string name="quote_strike_fee">配送与撤场费</string>
+    <string name="quote_grand_total">客户零售报价</string>
+    <string name="quote_margin_note">批发支出 $%1$s • 毛利率 %2$s%%</string>
+    <string name="action_share_order">分享订单</string>
+    <string name="action_export_csv">导出 CSV</string>
+    <string name="wholesale_ledger_heading">批发扎数台账</string>
+    <string name="wholesale_row_detail">%1$d 净 + %2$d 缓冲 • %3$d/把 • +%4$d 盈余</string>
+    <string name="wholesale_row_bunches">%1$d 把</string>
+
+    <string name="cooler_header_title">步入式冷库领料清单</string>
+    <string name="cooler_progress_detail">已打包 %1$d/%2$d 把 • %3$d/%4$d 枝</string>
+    <string name="action_reset">重置</string>
+    <string name="cooler_filter_all">全部花材</string>
+    <string name="cooler_filter_remaining">仅未打包</string>
+    <string name="cooler_all_packed_or_empty">所有扎数已打包或暂无排期花材。</string>
+    <string name="cooler_tone_group_header">%1$s (%2$d/%3$d 把)</string>
+    <string name="a11y_toggle_cooler_packed">切换冷库扎数打包状态</string>
+    <string name="cooler_item_detail">%1$d× 把 (%2$d/把 = %3$d 枝) • +%4$d 盈余</string>
+
+    <string name="paywall_title">StemLedger Studio Pro</string>
+    <string name="paywall_subtitle">解锁 Gemini 2.5 Flash 发票与灵感板解析、品牌客户与冷库 PDF、多项目归档及 Google 云同步。</string>
+    <string name="paywall_pending_notice">您的 Google Play 购买正在确认中，结算后将自动解锁。</string>
+    <string name="paywall_best_value">超值首选</string>
+    <string name="action_restore_purchases">恢复购买</string>
+    <string name="action_close">关闭</string>
+    <string name="debug_pro_preview_title">测试模式: 专业版预览</string>
+    <string name="debug_pro_preview_subtitle">仅用于调试的开关，可在离线状态下预览专业版工作流，无需通过 Play 结算。</string>
+
+    <string name="studio_events_title">婚礼与活动项目</string>
+    <string name="action_new_event">新建项目</string>
+    <string name="action_new_event_pro">新建项目 (专业版)</string>
+    <string name="studio_pdf_title">品牌工作室 PDF</string>
+    <string name="studio_pdf_subtitle_pro">离线生成客户专属花艺提案书与工作室冷库领料单。</string>
+    <string name="studio_pdf_subtitle_free">升级至专业版以导出品牌客户提案书及冷库领料 PDF。</string>
+    <string name="action_proposal_pdf">提案书 PDF</string>
+    <string name="action_cooler_pdf">冷库 PDF</string>
+    <string name="studio_ai_title">Gemini 花艺解析器</string>
+    <string name="studio_ai_subtitle">从批发商发票中提取花材价格，或根据灵感照片生成季节性替换建议。</string>
+    <string name="action_ai_invoice">发票 PDF/图片</string>
+    <string name="action_ai_moodboard">灵感板照片</string>
+    <string name="action_ai_sample_preview">工作室示例预览</string>
+    <string name="action_import_ai_stems">添加花材至目录</string>
+    <string name="studio_sync_title">Google 云端备份</string>
+    <string name="studio_sync_offline_note">可选的 Google 登录可在各工作室设备间同步项目、配方与花材价格。</string>
+    <string name="action_google_sign_in">Google 登录</string>
+    <string name="action_sign_out">退出登录</string>
+    <string name="action_sync_now">立即同步</string>
+    <string name="studio_settings_title">备份与工作室设置</string>
+    <string name="action_export_json">备份 JSON</string>
+    <string name="action_restore_json">恢复 JSON</string>
+    <string name="setting_dynamic_color">使用 Material You 动态取色</string>
+    <string name="pro_status_active">工作室专业版已激活 — 管理订阅</string>
+    <string name="action_upgrade_pro">升级至 Studio Pro</string>
+    <string name="dialog_new_event_title">新建活动项目</string>
+    <string name="field_event_name">项目名称</string>
+    <string name="field_client_name">新人 / 主办方</string>
+    <string name="field_event_date">活动日期</string>
+</resources>

@@ -1,0 +1,19 @@
+StemLedger est le calculateur de tiges pour fleuristes, carnet de recettes de mariage et liste de préparation pour chambre froide conçu pour les ateliers floraux indépendants.
+
+Arrêtez de payer pour des logiciels de bureau obsolètes qui lâchent dans les chambres froides. StemLedger fonctionne 100 % hors ligne, sans publicité ni inscription obligatoire.
+
+FONCTIONNALITÉS PRINCIPALES
+• Établi de Recettes en Accordéon : Créez des bouquets de mariée, centres de table et arches au-dessus d'une barre de résumé flottante.
+• Arrondi en Gros et Marge de Perte : Regroupez les tiges, ajoutez votre marge de gaspillage (ex. 10 %) et arrondissez aux tailles de grossiste réelles (10, 12, 25 ou 50 tiges) pour voir les excédents exacts.
+• Moteur de Marges Floral et Matériel : Séparez la marge florale (3,5x), la marge matériel (2x), la main-d'œuvre et les frais de livraison pour des devis clients précis.
+• Anneau Interactif d'Excédents : Inspectez visuellement les tiges nettes, la marge de perte et les surplus de bottes par variété.
+• Liste de Chambre Froide et Widget : Organisez les tiges par palette de couleurs et cochez les bottes préparées, synchronisé avec un widget Glance.
+• Partage de Commandes et Export CSV : Partagez des commandes formatées ou exportez des feuilles de calcul CSV.
+
+FONCTIONNALITÉS STUDIO PRO (OPTIONNEL)
+• Analyseur Gemini 2.5 Flash : Extrayez les prix de factures de grossistes ou générez des substitutions saisonnières à partir de photos d'inspiration via le sélecteur Android.
+• PDF de Studio Professionnels : Exporte des propositions florales et des feuilles de préparation de chambre froide indépendantes.
+• Archives Illimitées et Synchro Google Cloud Optionnelle.
+
+ENGAGEMENT DE CONFIDENTIALITÉ
+Zéro publicité, zéro connexion obligatoire, zéro SDK de suivi et zéro autorisation de stockage intrusive. Vos recettes restent sur votre appareil sauf choix de sauvegarde cloud.
