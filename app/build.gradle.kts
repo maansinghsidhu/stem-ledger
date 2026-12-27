@@ -152,9 +152,15 @@ spotless {
         targetExclude("build/**/*.kt")
         ktlint("1.5.0").editorConfigOverride(
             mapOf(
+                "ktlint_code_style" to "android_studio",
                 "ktlint_function_naming_ignore_when_annotated_with" to "Composable",
                 "ktlint_standard_backing-property-naming" to "disabled",
                 "ktlint_standard_filename" to "disabled",
+                "ktlint_standard_multiline-expression-wrapping" to "disabled",
+                "ktlint_standard_function-signature" to "disabled",
+                "ktlint_standard_chain-method-continuation" to "disabled",
+                "ktlint_standard_trailing-comma-on-call-site" to "disabled",
+                "ktlint_standard_trailing-comma-on-declaration-site" to "disabled",
                 "max_line_length" to "120",
             ),
         )
