@@ -108,70 +108,21 @@ fun BunchSurplusCanvas(
 
 @Composable
 private fun RingAndLegendRow(summary: EventQuoteSummary) {
-    val totalPurchased = max(1, summary.totalPurchasedStems).toFloat()
-    val netRatio by animateFloatAsState(
-        targetValue = (summary.totalNetStems / totalPurchased).coerceIn(0f, 1f),
-        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
-        label = "net_ratio",
-    )
-    val wasteRatio by animateFloatAsState(
-        targetValue = (summary.totalWasteBufferStems / totalPurchased).coerceIn(0f, 1f),
-        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
-        label = "waste_ratio",
-    )
-    val surplusRatio by animateFloatAsState(
-        targetValue = (summary.totalSurplusStems / totalPurchased).coerceIn(0f, 1f),
-        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
-        label = "surplus_ratio",
-    )
-
     val netColor = MaterialTheme.colorScheme.primary
     val wasteColor = MaterialTheme.colorScheme.tertiary
     val surplusColor = MaterialTheme.colorScheme.secondary
-    val trackColor = MaterialTheme.colorScheme.surfaceContainerHigh
-    val canvasA11y = stringResource(
-        R.string.a11y_bunch_surplus_canvas,
-        summary.totalNetStems,
-        summary.totalWasteBufferStems,
-        summary.totalSurplusStems,
-        summary.totalBunches,
-    )
 
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Box(
-            modifier = Modifier
-                .size(136.dp)
-                .testTag("canvas_bunch_surplus_ring")
-                .semantics { contentDescription = canvasA11y },
-            contentAlignment = Alignment.Center,
-        ) {
-            RingGaugeCanvas(
-                netRatio = netRatio,
-                wasteRatio = wasteRatio,
-                surplusRatio = surplusRatio,
-                netColor = netColor,
-                wasteColor = wasteColor,
-                surplusColor = surplusColor,
-                trackColor = trackColor,
-            )
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    text = summary.totalPurchasedStems.toString(),
-                    style = MaterialTheme.typography.headlineMedium.tabular(),
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-                Text(
-                    text = stringResource(R.string.canvas_bunches_badge, summary.totalBunches),
-                    style = MaterialTheme.typography.labelSmall.tabular(),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-
+        RingGaugeBox(
+            summary = summary,
+            netColor = netColor,
+            wasteColor = wasteColor,
+            surplusColor = surplusColor,
+        )
         Column(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -191,6 +142,68 @@ private fun RingAndLegendRow(summary: EventQuoteSummary) {
                 surplusColor,
                 stringResource(R.string.legend_bunch_surplus),
                 summary.totalSurplusStems.toString(),
+            )
+        }
+    }
+}
+
+@Composable
+private fun RingGaugeBox(
+    summary: EventQuoteSummary,
+    netColor: Color,
+    wasteColor: Color,
+    surplusColor: Color,
+) {
+    val totalPurchased = max(1, summary.totalPurchasedStems).toFloat()
+    val netRatio by animateFloatAsState(
+        targetValue = (summary.totalNetStems / totalPurchased).coerceIn(0f, 1f),
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+        label = "net_ratio",
+    )
+    val wasteRatio by animateFloatAsState(
+        targetValue = (summary.totalWasteBufferStems / totalPurchased).coerceIn(0f, 1f),
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+        label = "waste_ratio",
+    )
+    val surplusRatio by animateFloatAsState(
+        targetValue = (summary.totalSurplusStems / totalPurchased).coerceIn(0f, 1f),
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+        label = "surplus_ratio",
+    )
+    val canvasA11y = stringResource(
+        R.string.a11y_bunch_surplus_canvas,
+        summary.totalNetStems,
+        summary.totalWasteBufferStems,
+        summary.totalSurplusStems,
+        summary.totalBunches,
+    )
+
+    Box(
+        modifier = Modifier
+            .size(136.dp)
+            .testTag("canvas_bunch_surplus_ring")
+            .semantics { contentDescription = canvasA11y },
+        contentAlignment = Alignment.Center,
+    ) {
+        RingGaugeCanvas(
+            netRatio = netRatio,
+            wasteRatio = wasteRatio,
+            surplusRatio = surplusRatio,
+            netColor = netColor,
+            wasteColor = wasteColor,
+            surplusColor = surplusColor,
+            trackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        )
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = summary.totalPurchasedStems.toString(),
+                style = MaterialTheme.typography.headlineMedium.tabular(),
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                text = stringResource(R.string.canvas_bunches_badge, summary.totalBunches),
+                style = MaterialTheme.typography.labelSmall.tabular(),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }

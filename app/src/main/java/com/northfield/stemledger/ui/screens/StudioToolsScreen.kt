@@ -88,6 +88,65 @@ fun StudioToolsScreen(
         if (uri != null) onImportBackup(uri)
     }
 
+    StudioToolsList(
+        state = state,
+        modifier = modifier,
+        onSelectEvent = onSelectEvent,
+        onOpenNewEvent = { showNewEventDialog = true },
+        onOpenPaywall = onOpenPaywall,
+        onExportClientPdf = onExportClientPdf,
+        onExportCoolerPdf = onExportCoolerPdf,
+        onPickMoodboard = {
+            pendingAiMode = AiParseMode.INSPIRATION_MOODBOARD
+            photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        },
+        onPickInvoice = {
+            pendingAiMode = AiParseMode.WHOLESALER_INVOICE
+            pdfPicker.launch(arrayOf("application/pdf", "image/*"))
+        },
+        onRunAiPreview = onRunAiPreview,
+        onImportAiStems = onImportAiStems,
+        onSignIn = { (context as? Activity)?.let(onSignInGoogle) },
+        onSignOut = onSignOutGoogle,
+        onSyncCloud = onSyncCloud,
+        onExportBackup = onExportBackup,
+        onRestoreBackup = { backupRestorePicker.launch(arrayOf("application/json", "*/*")) },
+        onToggleDynamicColor = onToggleDynamicColor,
+        onToggleDebugProPreview = onToggleDebugProPreview,
+    )
+
+    if (showNewEventDialog) {
+        NewEventDialog(
+            onDismiss = { showNewEventDialog = false },
+            onCreate = { name, client, date ->
+                onCreateEvent(name, client, date)
+                showNewEventDialog = false
+            },
+        )
+    }
+}
+
+@Composable
+private fun StudioToolsList(
+    state: StemLedgerUiState,
+    modifier: Modifier,
+    onSelectEvent: (Long) -> Unit,
+    onOpenNewEvent: () -> Unit,
+    onOpenPaywall: () -> Unit,
+    onExportClientPdf: () -> Unit,
+    onExportCoolerPdf: () -> Unit,
+    onPickMoodboard: () -> Unit,
+    onPickInvoice: () -> Unit,
+    onRunAiPreview: (AiParseMode) -> Unit,
+    onImportAiStems: () -> Unit,
+    onSignIn: () -> Unit,
+    onSignOut: () -> Unit,
+    onSyncCloud: () -> Unit,
+    onExportBackup: () -> Unit,
+    onRestoreBackup: () -> Unit,
+    onToggleDynamicColor: (Boolean) -> Unit,
+    onToggleDebugProPreview: (Boolean) -> Unit,
+) {
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
@@ -100,11 +159,7 @@ fun StudioToolsScreen(
                 state = state,
                 onSelectEvent = onSelectEvent,
                 onRequestCreateEvent = {
-                    if (state.billingState.isPro || state.events.isEmpty()) {
-                        showNewEventDialog = true
-                    } else {
-                        onOpenPaywall()
-                    }
+                    if (state.billingState.isPro || state.events.isEmpty()) onOpenNewEvent() else onOpenPaywall()
                 },
             )
         }
@@ -114,54 +169,25 @@ fun StudioToolsScreen(
         item(key = "ai_card") {
             AiParserCard(
                 state = state,
-                onPickMoodboard = {
-                    if (state.billingState.isPro) {
-                        pendingAiMode = AiParseMode.INSPIRATION_MOODBOARD
-                        photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                    } else {
-                        onOpenPaywall()
-                    }
-                },
-                onPickInvoice = {
-                    if (state.billingState.isPro) {
-                        pendingAiMode = AiParseMode.WHOLESALER_INVOICE
-                        pdfPicker.launch(arrayOf("application/pdf", "image/*"))
-                    } else {
-                        onOpenPaywall()
-                    }
-                },
+                onPickMoodboard = { if (state.billingState.isPro) onPickMoodboard() else onOpenPaywall() },
+                onPickInvoice = { if (state.billingState.isPro) onPickInvoice() else onOpenPaywall() },
                 onRunPreviewSample = { onRunAiPreview(AiParseMode.INSPIRATION_MOODBOARD) },
                 onImportAiStems = onImportAiStems,
             )
         }
         item(key = "cloud_card") {
-            CloudSyncCard(
-                state = state,
-                onSignIn = { (context as? Activity)?.let(onSignInGoogle) },
-                onSignOut = onSignOutGoogle,
-                onSyncNow = onSyncCloud,
-            )
+            CloudSyncCard(state = state, onSignIn = onSignIn, onSignOut = onSignOut, onSyncNow = onSyncCloud)
         }
         item(key = "backup_settings_card") {
             BackupAndSettingsCard(
                 state = state,
                 onExportBackup = onExportBackup,
-                onRestoreBackup = { backupRestorePicker.launch(arrayOf("application/json", "*/*")) },
+                onRestoreBackup = onRestoreBackup,
                 onToggleDynamicColor = onToggleDynamicColor,
                 onToggleDebugPro = onToggleDebugProPreview,
                 onOpenPaywall = onOpenPaywall,
             )
         }
-    }
-
-    if (showNewEventDialog) {
-        NewEventDialog(
-            onDismiss = { showNewEventDialog = false },
-            onCreate = { name, client, date ->
-                onCreateEvent(name, client, date)
-                showNewEventDialog = false
-            },
-        )
     }
 }
 

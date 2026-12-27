@@ -177,13 +177,13 @@ private fun MarkupEngineCard(
                 },
             )
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            QuoteBreakdownSection(event = event, summary = summary)
+            QuoteBreakdownSection(summary = summary)
         }
     }
 }
 
 @Composable
-private fun QuoteBreakdownSection(event: WeddingEvent, summary: EventQuoteSummary) {
+private fun QuoteBreakdownSection(summary: EventQuoteSummary) {
     QuoteLineRow(stringResource(R.string.quote_floral_retail), "$${fmtMoney(summary.floralRetailSubtotal)}")
     QuoteLineRow(stringResource(R.string.quote_hardgoods_retail), "$${fmtMoney(summary.hardgoodsRetailSubtotal)}")
     QuoteLineRow(stringResource(R.string.quote_labor_fee), "$${fmtMoney(summary.laborFee)}")

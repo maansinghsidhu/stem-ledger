@@ -106,7 +106,8 @@ object WholesaleBunchEngine {
     ): StemAllocationSummary {
         val safeBunchSize = max(1, variety.bunchSize)
         val safeBunchCost = max(0.0, variety.wholesaleBunchCost)
-        val requiredWithWaste = ceil(netStems * (1.0 + wastePct / 100.0)).toInt()
+        val exactRequired = (netStems * (100.0 + wastePct)) / 100.0
+        val requiredWithWaste = if (netStems <= 0) 0 else ceil(exactRequired - 1e-9).toInt()
         val wasteBuffer = max(0, requiredWithWaste - netStems)
         val bunchesNeeded = if (requiredWithWaste == 0) {
             0

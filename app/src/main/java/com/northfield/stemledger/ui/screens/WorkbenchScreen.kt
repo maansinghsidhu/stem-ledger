@@ -823,35 +823,14 @@ private fun NewVarietyDialog(
                     .semantics { testTagsAsResourceId = true },
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text(text = stringResource(R.string.field_variety_name)) },
-                    singleLine = true,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("input_variety_name"),
+                VarietyCostFieldsRow(
+                    name = name,
+                    onNameChange = { name = it },
+                    bunchSize = bunchSize,
+                    onBunchSizeChange = { bunchSize = it.filter(Char::isDigit) },
+                    cost = cost,
+                    onCostChange = { cost = it },
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
-                        value = bunchSize,
-                        onValueChange = { bunchSize = it.filter(Char::isDigit) },
-                        label = { Text(text = stringResource(R.string.field_bunch_size)) },
-                        singleLine = true,
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("input_variety_bunch_size"),
-                    )
-                    OutlinedTextField(
-                        value = cost,
-                        onValueChange = { cost = it },
-                        label = { Text(text = stringResource(R.string.field_bunch_cost)) },
-                        singleLine = true,
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("input_variety_cost"),
-                    )
-                }
                 ColorToneSwatchRow(selectedTone = tone, onSelect = { tone = it })
             }
         },
@@ -883,6 +862,46 @@ private fun NewVarietyDialog(
             }
         },
     )
+}
+
+@Composable
+private fun VarietyCostFieldsRow(
+    name: String,
+    onNameChange: (String) -> Unit,
+    bunchSize: String,
+    onBunchSizeChange: (String) -> Unit,
+    cost: String,
+    onCostChange: (String) -> Unit,
+) {
+    OutlinedTextField(
+        value = name,
+        onValueChange = onNameChange,
+        label = { Text(text = stringResource(R.string.field_variety_name)) },
+        singleLine = true,
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("input_variety_name"),
+    )
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
+            value = bunchSize,
+            onValueChange = onBunchSizeChange,
+            label = { Text(text = stringResource(R.string.field_bunch_size)) },
+            singleLine = true,
+            modifier = Modifier
+                .weight(1f)
+                .testTag("input_variety_bunch_size"),
+        )
+        OutlinedTextField(
+            value = cost,
+            onValueChange = onCostChange,
+            label = { Text(text = stringResource(R.string.field_bunch_cost)) },
+            singleLine = true,
+            modifier = Modifier
+                .weight(1f)
+                .testTag("input_variety_cost"),
+        )
+    }
 }
 
 @Composable
