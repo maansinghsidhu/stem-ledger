@@ -160,6 +160,7 @@ class CloudSyncRepository(
         val events = dao.getAllEvents().map { it.toDomain() }
         val recipes = dao.getAllRecipes().map { it.toDomain() }
         val varieties = dao.getAllVarieties().map { it.toDomain() }
+        val lines = dao.getAllLines().map { it.toDomain() }
 
         val batch: WriteBatch = db.batch()
         events.forEach { event ->
@@ -210,8 +211,21 @@ class CloudSyncRepository(
                 ),
             )
         }
+        lines.forEach { line ->
+            val ref = userRoot.collection("records").document("recipe_stem_lines")
+                .collection("items").document(line.id.toString())
+            batch.set(
+                ref,
+                mapOf(
+                    "id" to line.id,
+                    "recipeId" to line.recipeId,
+                    "varietyId" to line.varietyId,
+                    "stemsPerUnit" to line.stemsPerUnit,
+                ),
+            )
+        }
         batch.commit().await()
-        return "Synced ${events.size} events, ${recipes.size} recipes, ${varieties.size} stems."
+        return "Synced ${events.size} events, ${recipes.size} recipes, ${lines.size} lines, ${varieties.size} stems."
     }
 
     private fun getTenantAuth(): FirebaseAuth {

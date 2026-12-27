@@ -22,9 +22,11 @@ import com.northfield.stemledger.domain.BillingProductIds
 import com.northfield.stemledger.domain.BillingProductOffer
 import com.northfield.stemledger.domain.BillingState
 import com.northfield.stemledger.domain.EntitlementSource
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -44,7 +46,7 @@ class PlayBillingManager(
     )
     val billingState: StateFlow<BillingState> = _billingState.asStateFlow()
 
-    private val productDetailsCache = mutableMapOf<String, ProductDetails>()
+    private val productDetailsCache = ConcurrentHashMap<String, ProductDetails>()
     private var hasPlayEntitlement = false
     private var activePlayProductId: String? = null
     private var debugPreviewEnabled = false
@@ -303,6 +305,11 @@ class PlayBillingManager(
             )
         }
         _billingState.update { it.copy(offers = merged) }
+    }
+
+    fun close() {
+        scope.cancel()
+        runCatching { billingClient.endConnection() }
     }
 
     private fun recomputeEntitlement() {

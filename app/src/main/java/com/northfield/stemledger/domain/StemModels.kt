@@ -2,6 +2,7 @@ package com.northfield.stemledger.domain
 
 import kotlinx.serialization.Serializable
 
+@Serializable
 enum class StemColorTone(
     val labelKey: String,
     val swatchArgb: Long,

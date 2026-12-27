@@ -1,0 +1,47 @@
+appId: com.northfield.stemledger
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "screen_recipes_workbench"
+    timeout: 15000
+- tapOn:
+    id: "btn_floating_cooler_pull"
+- extendedWaitUntil:
+    visible:
+      id: "card_cooler_progress"
+    timeout: 8000
+- tapOn: "Silver Dollar Eucalyptus"
+- tapOn:
+    id: "chip_cooler_remaining"
+- takeScreenshot: "03-cooler-pull-list"
+- tapOn:
+    id: "btn_open_paywall"
+- extendedWaitUntil:
+    visible:
+      id: "sheet_pro_paywall"
+    timeout: 8000
+- scrollUntilVisible:
+    element:
+      id: "switch_debug_pro_preview"
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: "switch_debug_pro_preview"
+- tapOn:
+    id: "btn_close_paywall"
+- tapOn:
+    id: "tab_studio"
+- scrollUntilVisible:
+    element:
+      id: "btn_ai_sample_preview"
+    direction: DOWN
+    timeout: 8000
+- tapOn:
+    id: "btn_ai_sample_preview"
+- extendedWaitUntil:
+    visible:
+      id: "card_ai_result_preview"
+    timeout: 8000
+- takeScreenshot: "03b-pro-ai-preview"

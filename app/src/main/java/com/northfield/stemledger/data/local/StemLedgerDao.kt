@@ -44,6 +44,9 @@ interface StemLedgerDao {
     @Query("SELECT * FROM arrangement_recipes ORDER BY sortOrder ASC, id ASC LIMIT 500")
     fun observeRecipes(): Flow<List<ArrangementRecipeEntity>>
 
+    @Query("SELECT * FROM arrangement_recipes WHERE id = :recipeId LIMIT 1")
+    suspend fun getRecipeById(recipeId: Long): ArrangementRecipeEntity?
+
     @Query("SELECT * FROM arrangement_recipes ORDER BY id ASC LIMIT 500")
     suspend fun getAllRecipes(): List<ArrangementRecipeEntity>
 
@@ -58,6 +61,12 @@ interface StemLedgerDao {
 
     @Query("SELECT * FROM recipe_stem_lines ORDER BY id ASC LIMIT 2000")
     fun observeLines(): Flow<List<RecipeStemLineEntity>>
+
+    @Query("SELECT * FROM recipe_stem_lines WHERE id = :lineId LIMIT 1")
+    suspend fun getLineById(lineId: Long): RecipeStemLineEntity?
+
+    @Query("SELECT * FROM recipe_stem_lines WHERE recipeId = :recipeId AND varietyId = :varietyId LIMIT 1")
+    suspend fun findLine(recipeId: Long, varietyId: Long): RecipeStemLineEntity?
 
     @Query("SELECT * FROM recipe_stem_lines ORDER BY id ASC LIMIT 2000")
     suspend fun getAllLines(): List<RecipeStemLineEntity>

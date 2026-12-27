@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -180,7 +181,7 @@ private fun RingGaugeBox(
 
     Box(
         modifier = Modifier
-            .size(136.dp)
+            .size(156.dp)
             .testTag("canvas_bunch_surplus_ring")
             .semantics { contentDescription = canvasA11y },
         contentAlignment = Alignment.Center,
@@ -219,8 +220,8 @@ private fun RingGaugeCanvas(
     surplusColor: Color,
     trackColor: Color,
 ) {
-    Canvas(modifier = Modifier.size(128.dp)) {
-        val strokeWidth = 18.dp.toPx()
+    Canvas(modifier = Modifier.size(148.dp)) {
+        val strokeWidth = 16.dp.toPx()
         val arcSize = Size(size.width - strokeWidth, size.height - strokeWidth)
         val topLeft = Offset(strokeWidth / 2f, strokeWidth / 2f)
 
@@ -268,7 +269,7 @@ private fun StemAllocationBarCanvas(
     Canvas(
         modifier = Modifier
             .fillMaxWidth()
-            .height(26.dp)
+            .height(48.dp)
             .testTag("canvas_stem_allocation_bar")
             .pointerInput(allocations, totalStemsFloat) {
                 detectTapGestures { offset ->
@@ -284,10 +285,12 @@ private fun StemAllocationBarCanvas(
                 }
             },
     ) {
+        val barTop = (size.height - 26.dp.toPx()) / 2f
+        val barHeight = 26.dp.toPx()
         drawRoundRect(
             color = trackColor,
-            topLeft = Offset.Zero,
-            size = size,
+            topLeft = Offset(0f, barTop),
+            size = Size(size.width, barHeight),
             cornerRadius = CornerRadius(10.dp.toPx(), 10.dp.toPx()),
         )
         var cursorX = 0f
@@ -298,15 +301,15 @@ private fun StemAllocationBarCanvas(
             val toneColor = Color(item.variety.colorTone.swatchArgb)
             drawRoundRect(
                 color = toneColor,
-                topLeft = Offset(cursorX, 2.dp.toPx()),
-                size = Size(drawWidth, size.height - 4.dp.toPx()),
+                topLeft = Offset(cursorX, barTop + 2.dp.toPx()),
+                size = Size(drawWidth, barHeight - 4.dp.toPx()),
                 cornerRadius = CornerRadius(6.dp.toPx(), 6.dp.toPx()),
             )
             if (selectedVarietyId == item.variety.id) {
                 drawRoundRect(
                     color = outlineColor,
-                    topLeft = Offset(cursorX, 1.dp.toPx()),
-                    size = Size(drawWidth, size.height - 2.dp.toPx()),
+                    topLeft = Offset(cursorX, barTop + 1.dp.toPx()),
+                    size = Size(drawWidth, barHeight - 2.dp.toPx()),
                     cornerRadius = CornerRadius(6.dp.toPx(), 6.dp.toPx()),
                     style = Stroke(width = 2.dp.toPx()),
                 )
@@ -350,7 +353,8 @@ private fun VarietyFilterChipsRow(
                         shape = chipShape,
                     )
                     .clickable { onSelectVariety(item.variety.id) }
-                    .padding(horizontal = 10.dp, vertical = 6.dp)
+                    .heightIn(min = 48.dp)
+                    .padding(horizontal = 12.dp, vertical = 10.dp)
                     .testTag("chip_variety_${item.variety.id}"),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

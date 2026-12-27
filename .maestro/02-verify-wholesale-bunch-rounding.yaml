@@ -1,0 +1,26 @@
+appId: com.northfield.stemledger
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "screen_recipes_workbench"
+    timeout: 15000
+- tapOn:
+    id: "tab_wholesale"
+- extendedWaitUntil:
+    visible:
+      id: "canvas_bunch_surplus_ring"
+    timeout: 8000
+- assertVisible:
+    id: "canvas_stem_allocation_bar"
+- assertVisible:
+    id: "card_selected_stem_inspection"
+- scrollUntilVisible:
+    element:
+      id: "text_grand_retail_total"
+    direction: DOWN
+    timeout: 8000
+- assertVisible:
+    id: "text_grand_retail_total"
+- takeScreenshot: "02-wholesale-bunch-rounding"

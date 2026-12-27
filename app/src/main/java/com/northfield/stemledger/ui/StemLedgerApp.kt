@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -78,7 +79,7 @@ fun StemLedgerApp(
             viewModel = viewModel,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = innerPadding.calculateTopPadding()),
+                .padding(innerPadding),
         )
     }
 
@@ -221,7 +222,9 @@ private fun StudioProBadge(isPro: Boolean, onClick: () -> Unit) {
         } else {
             MaterialTheme.colorScheme.primaryContainer
         },
-        modifier = Modifier.testTag("btn_open_paywall"),
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .testTag("btn_open_paywall"),
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
@@ -289,7 +292,9 @@ private fun WorkbenchPillTab(
         onClick = onClick,
         shape = RoundedCornerShape(14.dp),
         color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainer,
-        modifier = modifier.testTag(testTag),
+        modifier = modifier
+            .heightIn(min = 48.dp)
+            .testTag(testTag),
     ) {
         Box(
             modifier = Modifier.padding(horizontal = 6.dp, vertical = 10.dp),
@@ -303,7 +308,7 @@ private fun WorkbenchPillTab(
                 } else {
                     MaterialTheme.colorScheme.onSurfaceVariant
                 },
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }

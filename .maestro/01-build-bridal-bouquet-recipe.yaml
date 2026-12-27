@@ -1,0 +1,28 @@
+appId: com.northfield.stemledger
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "screen_recipes_workbench"
+    timeout: 15000
+- assertVisible:
+    id: "text_active_event_title"
+- assertVisible:
+    id: "bar_floating_workbench_summary"
+- tapOn:
+    id: "btn_new_recipe"
+- extendedWaitUntil:
+    visible:
+      id: "input_recipe_title"
+    timeout: 8000
+- tapOn:
+    id: "input_recipe_title"
+- inputText: "Cascade Orchid Bouquet"
+- hideKeyboard
+- tapOn:
+    id: "btn_confirm_new_recipe"
+- extendedWaitUntil:
+    visible: "Cascade Orchid Bouquet"
+    timeout: 8000
+- takeScreenshot: "01-bridal-bouquet-recipe"

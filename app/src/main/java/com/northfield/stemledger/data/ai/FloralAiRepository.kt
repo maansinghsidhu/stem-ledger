@@ -10,6 +10,8 @@ import com.google.firebase.ai.type.content
 import com.northfield.stemledger.domain.AiParseMode
 import com.northfield.stemledger.domain.MoodboardSubstitutionResult
 import com.northfield.stemledger.domain.ParsedInvoiceStem
+import java.io.ByteArrayOutputStream
+import java.io.InputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -28,18 +30,17 @@ class FloralAiRepository(
     ): MoodboardSubstitutionResult = withContext(Dispatchers.IO) {
         val mimeType = context.contentResolver.getType(uri) ?: "image/jpeg"
         val bytes = context.contentResolver.openInputStream(uri)?.use { stream ->
-            val raw = stream.readBytes()
-            if (raw.size > MAX_FILE_BYTES) {
-                return@withContext fallbackResult(
-                    mode = mode,
-                    reason = "Selected file exceeded 8 MB limit; loaded studio preview stems instead.",
-                )
-            }
-            raw
+            readBoundedBytes(stream)
         } ?: return@withContext fallbackResult(
             mode = mode,
             reason = "Could not open selected document; loaded studio preview stems instead.",
         )
+        if (bytes.isEmpty()) {
+            return@withContext fallbackResult(
+                mode = mode,
+                reason = "Selected file exceeded 8 MB limit; loaded studio preview stems instead.",
+            )
+        }
 
         if (FirebaseApp.getApps(context).isEmpty()) {
             return@withContext fallbackResult(
@@ -159,6 +160,20 @@ class FloralAiRepository(
             stems = stems,
             isOfflinePreview = true,
         )
+    }
+
+    private fun readBoundedBytes(stream: InputStream): ByteArray {
+        val buffer = ByteArray(8192)
+        val out = ByteArrayOutputStream()
+        var total = 0
+        while (true) {
+            val read = stream.read(buffer)
+            if (read <= 0) break
+            total += read
+            if (total > MAX_FILE_BYTES) return ByteArray(0)
+            out.write(buffer, 0, read)
+        }
+        return out.toByteArray()
     }
 
     companion object {
