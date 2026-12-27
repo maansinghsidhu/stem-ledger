@@ -14,7 +14,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.TableChart
 import androidx.compose.material3.Button
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -74,9 +73,12 @@ fun WholesaleSurplusScreen(
         item(key = "markup_controls") {
             MarkupEngineCard(
                 event = event,
-                summary = summary,
                 onUpdatePricing = onUpdatePricing,
             )
+        }
+
+        item(key = "quote_summary") {
+            QuoteBreakdownCard(summary = summary)
         }
 
         item(key = "share_actions") {
@@ -115,7 +117,6 @@ private fun WholesaleEmptyCard() {
 @Composable
 private fun MarkupEngineCard(
     event: WeddingEvent,
-    summary: EventQuoteSummary,
     onUpdatePricing: (Double?, Double?, Double?, Double?, Double?) -> Unit,
 ) {
     Surface(
@@ -176,47 +177,62 @@ private fun MarkupEngineCard(
                     onUpdatePricing(null, null, null, next.roundToInt().toDouble(), null)
                 },
             )
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            QuoteBreakdownSection(summary = summary)
         }
     }
 }
 
 @Composable
-private fun QuoteBreakdownSection(summary: EventQuoteSummary) {
-    QuoteLineRow(stringResource(R.string.quote_floral_retail), "$${fmtMoney(summary.floralRetailSubtotal)}")
-    QuoteLineRow(stringResource(R.string.quote_hardgoods_retail), "$${fmtMoney(summary.hardgoodsRetailSubtotal)}")
-    QuoteLineRow(stringResource(R.string.quote_labor_fee), "$${fmtMoney(summary.laborFee)}")
-    QuoteLineRow(stringResource(R.string.quote_strike_fee), "$${fmtMoney(summary.strikeFee)}")
-    Row(
+private fun QuoteBreakdownCard(summary: EventQuoteSummary) {
+    Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 4.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
+            .testTag("card_quote_summary"),
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer,
     ) {
-        Text(
-            text = stringResource(R.string.quote_grand_total),
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.primary,
-        )
-        Text(
-            text = "$${fmtMoney(summary.grandRetailTotal)}",
-            style = MaterialTheme.typography.headlineSmall.tabular(),
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.testTag("text_grand_retail_total"),
-        )
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            QuoteLineRow(stringResource(R.string.quote_floral_retail), "$${fmtMoney(summary.floralRetailSubtotal)}")
+            QuoteLineRow(
+                stringResource(R.string.quote_hardgoods_retail),
+                "$${fmtMoney(summary.hardgoodsRetailSubtotal)}",
+            )
+            QuoteLineRow(stringResource(R.string.quote_labor_fee), "$${fmtMoney(summary.laborFee)}")
+            QuoteLineRow(stringResource(R.string.quote_strike_fee), "$${fmtMoney(summary.strikeFee)}")
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 4.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.quote_grand_total),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    text = "$${fmtMoney(summary.grandRetailTotal)}",
+                    style = MaterialTheme.typography.headlineSmall.tabular(),
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.testTag("text_grand_retail_total"),
+                )
+            }
+            Text(
+                text = stringResource(
+                    R.string.quote_margin_note,
+                    fmtMoney(summary.stemWholesaleCost + summary.hardgoodsWholesaleCost),
+                    String.format(Locale.US, "%.1f", summary.grossMarginPct),
+                ),
+                style = MaterialTheme.typography.bodySmall.tabular(),
+                color = MaterialTheme.colorScheme.secondary,
+            )
+        }
     }
-    Text(
-        text = stringResource(
-            R.string.quote_margin_note,
-            fmtMoney(summary.stemWholesaleCost + summary.hardgoodsWholesaleCost),
-            String.format(Locale.US, "%.1f", summary.grossMarginPct),
-        ),
-        style = MaterialTheme.typography.bodySmall.tabular(),
-        color = MaterialTheme.colorScheme.secondary,
-    )
 }
 
 @Composable

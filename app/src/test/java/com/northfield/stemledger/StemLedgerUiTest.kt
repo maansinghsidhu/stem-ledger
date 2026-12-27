@@ -39,7 +39,7 @@ class StemLedgerUiTest {
         composeRule.onNodeWithTag("canvas_bunch_surplus_ring").assertIsDisplayed()
         composeRule.onNodeWithTag("canvas_stem_allocation_bar").assertIsDisplayed()
         composeRule.onNodeWithTag("screen_wholesale_surplus")
-            .performScrollToNode(hasTestTag("text_grand_retail_total"))
+            .performScrollToNode(hasTestTag("card_quote_summary"))
         composeRule.onNodeWithTag("text_grand_retail_total").assertIsDisplayed()
 
         composeRule.onNodeWithTag("tab_cooler").performClick()
