@@ -23,6 +23,12 @@ appId: com.northfield.stemledger
 - tapOn:
     id: "btn_confirm_new_recipe"
 - extendedWaitUntil:
-    visible: "Cascade Orchid Bouquet"
+    visible:
+      id: "btn_new_recipe"
     timeout: 8000
+- scrollUntilVisible:
+    element: "Cascade Orchid Bouquet"
+    direction: DOWN
+    timeout: 12000
+- assertVisible: "Cascade Orchid Bouquet"
 - takeScreenshot: "01-bridal-bouquet-recipe"
