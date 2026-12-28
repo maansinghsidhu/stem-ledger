@@ -26,7 +26,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        viewModel.handleIntentRoute(intent?.getStringExtra(EXTRA_INITIAL_TAB))
+        if (savedInstanceState == null) {
+            viewModel.handleIntentRoute(intent?.getStringExtra(EXTRA_INITIAL_TAB))
+        }
 
         setContent {
             val state by viewModel.uiState.collectAsStateWithLifecycle()

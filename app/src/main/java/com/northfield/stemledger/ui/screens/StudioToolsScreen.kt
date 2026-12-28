@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CloudSync
@@ -151,7 +153,7 @@ private fun StudioToolsList(
         modifier = modifier
             .fillMaxSize()
             .testTag("screen_studio_tools"),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 104.dp),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item(key = "events_card") {
@@ -208,12 +210,13 @@ private fun EventsSwitcherCard(
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     text = stringResource(R.string.studio_events_title),
                     style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.weight(1f),
                 )
                 FilledTonalButton(
                     onClick = onRequestCreateEvent,
@@ -241,11 +244,23 @@ private fun EventsSwitcherCard(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
-                        Text(text = event.name, style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            text = event.name,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = if (selected) {
+                                MaterialTheme.colorScheme.onPrimaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.onSurface
+                            },
+                        )
                         Text(
                             text = "${event.clientName} • ${event.eventDateLabel}",
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = if (selected) {
+                                MaterialTheme.colorScheme.onPrimaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
                         )
                     }
                 }
@@ -527,10 +542,14 @@ private fun BackupAndSettingsCard(
             BackupActionsRow(onExportBackup = onExportBackup, onRestoreBackup = onRestoreBackup)
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(text = stringResource(R.string.setting_dynamic_color), style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    text = stringResource(R.string.setting_dynamic_color),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.weight(1f),
+                )
                 Switch(
                     checked = state.preferences.dynamicColorEnabled,
                     onCheckedChange = onToggleDynamicColor,
@@ -638,6 +657,7 @@ private fun NewEventDialog(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
                     .semantics { testTagsAsResourceId = true },
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -646,28 +666,36 @@ private fun NewEventDialog(
                     onValueChange = { name = it },
                     label = { Text(text = stringResource(R.string.field_event_name)) },
                     singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("input_event_name"),
                 )
                 OutlinedTextField(
                     value = client,
                     onValueChange = { client = it },
                     label = { Text(text = stringResource(R.string.field_client_name)) },
                     singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("input_client_name"),
                 )
                 OutlinedTextField(
                     value = dateLabel,
                     onValueChange = { dateLabel = it },
                     label = { Text(text = stringResource(R.string.field_event_date)) },
                     singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("input_event_date"),
                 )
             }
         },
         confirmButton = {
             Button(
                 onClick = { onCreate(name, client, dateLabel) },
-                modifier = Modifier.semantics { testTagsAsResourceId = true },
+                modifier = Modifier
+                    .semantics { testTagsAsResourceId = true }
+                    .testTag("btn_confirm_new_event"),
             ) {
                 Text(text = stringResource(R.string.action_save))
             }
@@ -675,7 +703,9 @@ private fun NewEventDialog(
         dismissButton = {
             TextButton(
                 onClick = onDismiss,
-                modifier = Modifier.semantics { testTagsAsResourceId = true },
+                modifier = Modifier
+                    .semantics { testTagsAsResourceId = true }
+                    .testTag("btn_cancel_new_event"),
             ) {
                 Text(text = stringResource(R.string.action_cancel))
             }

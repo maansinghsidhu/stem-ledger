@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -25,7 +26,6 @@ data class StudioPreferences(
     val defaultFloralMarkup: Double = 3.5,
     val defaultHardgoodsMarkup: Double = 2.0,
     val defaultWastePct: Double = 10.0,
-    val widgetSnapshotJson: String = "",
 )
 
 class StudioPreferencesRepository(context: Context) {
@@ -51,13 +51,17 @@ class StudioPreferencesRepository(context: Context) {
                 defaultFloralMarkup = prefs[Keys.DEFAULT_FLORAL_MARKUP] ?: 3.5,
                 defaultHardgoodsMarkup = prefs[Keys.DEFAULT_HARDGOODS_MARKUP] ?: 2.0,
                 defaultWastePct = prefs[Keys.DEFAULT_WASTE_PCT] ?: 10.0,
-                widgetSnapshotJson = prefs[Keys.WIDGET_SNAPSHOT_JSON] ?: "",
             )
         }
+        .distinctUntilChanged()
         .flowOn(Dispatchers.IO)
 
     suspend fun getSnapshot(): StudioPreferences = withContext(Dispatchers.IO) {
         preferencesFlow.first()
+    }
+
+    suspend fun getWidgetSnapshotJson(): String = withContext(Dispatchers.IO) {
+        dataStore.data.first()[Keys.WIDGET_SNAPSHOT_JSON] ?: ""
     }
 
     suspend fun setDynamicColor(enabled: Boolean) {
@@ -75,20 +79,6 @@ class StudioPreferencesRepository(context: Context) {
     suspend fun setDebugProPreview(enabled: Boolean) {
         withContext(Dispatchers.IO) {
             dataStore.edit { it[Keys.DEBUG_PRO_PREVIEW] = enabled }
-        }
-    }
-
-    suspend fun setDefaultTemplates(
-        floralMarkup: Double,
-        hardgoodsMarkup: Double,
-        wastePct: Double,
-    ) {
-        withContext(Dispatchers.IO) {
-            dataStore.edit { prefs ->
-                prefs[Keys.DEFAULT_FLORAL_MARKUP] = floralMarkup
-                prefs[Keys.DEFAULT_HARDGOODS_MARKUP] = hardgoodsMarkup
-                prefs[Keys.DEFAULT_WASTE_PCT] = wastePct
-            }
         }
     }
 

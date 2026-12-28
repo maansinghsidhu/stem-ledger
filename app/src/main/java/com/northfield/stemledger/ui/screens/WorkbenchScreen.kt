@@ -14,13 +14,16 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.DeleteOutline
@@ -90,7 +93,7 @@ fun WorkbenchScreen(
         modifier = modifier
             .fillMaxSize()
             .testTag("screen_recipes_workbench"),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 104.dp),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item(key = "workbench_actions_header") {
@@ -354,6 +357,7 @@ private fun RecipeQuantityRow(
             text = stringResource(R.string.recipe_arrangement_qty_label),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f),
         )
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -593,6 +597,7 @@ private fun NewRecipeFormBody(
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
             .semantics { testTagsAsResourceId = true },
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -713,6 +718,7 @@ private fun AddStemToRecipeDialog(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
                     .semantics { testTagsAsResourceId = true },
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -820,6 +826,7 @@ private fun NewVarietyDialog(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
                     .semantics { testTagsAsResourceId = true },
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -924,7 +931,9 @@ private fun ColorToneSwatchRow(
                 } else {
                     MaterialTheme.colorScheme.surfaceContainerHigh
                 },
-                modifier = Modifier.height(36.dp),
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .height(48.dp),
             ) {
                 Box(
                     modifier = Modifier.padding(horizontal = 10.dp),

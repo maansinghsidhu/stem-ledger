@@ -84,7 +84,7 @@ object CoolerPullWidgetUpdater {
     }
 
     suspend fun readSnapshot(context: Context): CoolerPullWidgetSnapshot {
-        val raw = StudioPreferencesRepository(context).getSnapshot().widgetSnapshotJson
+        val raw = StudioPreferencesRepository(context).getWidgetSnapshotJson()
         if (raw.isBlank()) return CoolerPullWidgetSnapshot()
         return runCatching { json.decodeFromString<CoolerPullWidgetSnapshot>(raw) }
             .getOrDefault(CoolerPullWidgetSnapshot())

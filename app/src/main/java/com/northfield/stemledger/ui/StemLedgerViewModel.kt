@@ -4,7 +4,9 @@ import android.app.Activity
 import android.app.Application
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import androidx.room.withTransaction
 import com.northfield.stemledger.data.ai.FloralAiRepository
 import com.northfield.stemledger.data.billing.PlayBillingManager
 import com.northfield.stemledger.data.export.BackupJsonManager
@@ -109,6 +111,7 @@ sealed interface StudioSideEffect {
 
 class StemLedgerViewModel @JvmOverloads constructor(
     application: Application,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
     private val db: StemLedgerDatabase = StemLedgerDatabase.getInstance(application),
     private val prefsRepo: StudioPreferencesRepository = StudioPreferencesRepository(application),
 ) : AndroidViewModel(application) {
@@ -119,13 +122,19 @@ class StemLedgerViewModel @JvmOverloads constructor(
     private val cloudSyncRepo = CloudSyncRepository(application, dao)
     private val json = Json { ignoreUnknownKeys = true }
 
-    private val activeTabFlow = MutableStateFlow(StudioWorkbenchTab.RECIPES)
-    private val selectedVarietyIdFlow = MutableStateFlow<Long?>(null)
-    private val coolerUnpackedOnlyFlow = MutableStateFlow(false)
+    private val activeTabFlow = MutableStateFlow(
+        savedStateHandle.get<String>(KEY_ACTIVE_TAB)
+            ?.let { name -> StudioWorkbenchTab.entries.firstOrNull { it.name == name } }
+            ?: StudioWorkbenchTab.RECIPES,
+    )
+    private val selectedVarietyIdFlow = MutableStateFlow(savedStateHandle.get<Long?>(KEY_SELECTED_VARIETY_ID))
+    private val coolerUnpackedOnlyFlow = MutableStateFlow(
+        savedStateHandle.get<Boolean>(KEY_COOLER_UNPACKED_ONLY) ?: false,
+    )
     private val aiResultFlow = MutableStateFlow<MoodboardSubstitutionResult?>(null)
     private val aiBusyFlow = MutableStateFlow(false)
-    private val paywallSheetFlow = MutableStateFlow(false)
-    private val newRecipeDialogFlow = MutableStateFlow(false)
+    private val paywallSheetFlow = MutableStateFlow(savedStateHandle.get<Boolean>(KEY_SHOW_PAYWALL) ?: false)
+    private val newRecipeDialogFlow = MutableStateFlow(savedStateHandle.get<Boolean>(KEY_SHOW_NEW_RECIPE) ?: false)
     private val isSeededFlow = MutableStateFlow(false)
 
     private val _sideEffects = MutableSharedFlow<StudioSideEffect>(extraBufferCapacity = 8)
@@ -214,7 +223,7 @@ class StemLedgerViewModel @JvmOverloads constructor(
 
     init {
         viewModelScope.launch {
-            val seededEventId = StarterStudioSeeder.seedIfEmpty(dao)
+            val seededEventId = StarterStudioSeeder.seedIfEmpty(db)
             val currentPrefs = prefsRepo.getSnapshot()
             if (currentPrefs.activeEventId <= 0L) {
                 prefsRepo.setActiveEventId(seededEventId)
@@ -232,16 +241,22 @@ class StemLedgerViewModel @JvmOverloads constructor(
         }
     }
 
+    override fun onCleared() {
+        super.onCleared()
+        billingManager.close()
+    }
+
     fun selectTab(tab: StudioWorkbenchTab) {
         activeTabFlow.value = tab
+        savedStateHandle[KEY_ACTIVE_TAB] = tab.name
     }
 
     fun handleIntentRoute(routeExtra: String?) {
         when (routeExtra) {
-            "cooler" -> activeTabFlow.value = StudioWorkbenchTab.COOLER
+            "cooler" -> selectTab(StudioWorkbenchTab.COOLER)
             "new_recipe" -> {
-                activeTabFlow.value = StudioWorkbenchTab.RECIPES
-                newRecipeDialogFlow.value = true
+                selectTab(StudioWorkbenchTab.RECIPES)
+                setShowNewRecipeDialog(true)
             }
         }
     }
@@ -253,10 +268,12 @@ class StemLedgerViewModel @JvmOverloads constructor(
 
     fun selectVarietyForInspection(varietyId: Long) {
         selectedVarietyIdFlow.value = varietyId
+        savedStateHandle[KEY_SELECTED_VARIETY_ID] = varietyId
     }
 
     fun toggleCoolerUnpackedOnly(unpackedOnly: Boolean) {
         coolerUnpackedOnlyFlow.value = unpackedOnly
+        savedStateHandle[KEY_COOLER_UNPACKED_ONLY] = unpackedOnly
     }
 
     fun toggleRecipeExpanded(recipe: ArrangementRecipe) {
@@ -266,14 +283,17 @@ class StemLedgerViewModel @JvmOverloads constructor(
     }
 
     fun adjustRecipeQuantity(recipe: ArrangementRecipe, delta: Int) {
-        val nextQty = max(0, recipe.quantity + delta)
         viewModelScope.launch(Dispatchers.IO) {
-            dao.upsertRecipe(recipe.copy(quantity = nextQty).toEntity())
+            db.withTransaction {
+                val fresh = dao.getRecipeById(recipe.id) ?: return@withTransaction
+                dao.upsertRecipe(fresh.copy(quantity = max(0, fresh.quantity + delta)))
+            }
         }
     }
 
     fun setShowNewRecipeDialog(show: Boolean) {
         newRecipeDialogFlow.value = show
+        savedStateHandle[KEY_SHOW_NEW_RECIPE] = show
     }
 
     fun createRecipe(draft: NewRecipeDraft) {
@@ -312,12 +332,15 @@ class StemLedgerViewModel @JvmOverloads constructor(
     }
 
     fun adjustStemLine(line: RecipeStemLine, delta: Int) {
-        val next = line.stemsPerUnit + delta
         viewModelScope.launch(Dispatchers.IO) {
-            if (next <= 0) {
-                dao.deleteLineById(line.id)
-            } else {
-                dao.upsertLine(line.copy(stemsPerUnit = next).toEntity())
+            db.withTransaction {
+                val fresh = dao.getLineById(line.id) ?: return@withTransaction
+                val next = fresh.stemsPerUnit + delta
+                if (next <= 0) {
+                    dao.deleteLineById(fresh.id)
+                } else {
+                    dao.upsertLine(fresh.copy(stemsPerUnit = next))
+                }
             }
         }
     }
@@ -325,19 +348,19 @@ class StemLedgerViewModel @JvmOverloads constructor(
     fun addStemLineToRecipe(recipeId: Long, varietyId: Long, stemsPerUnit: Int) {
         if (stemsPerUnit <= 0) return
         viewModelScope.launch(Dispatchers.IO) {
-            val existing = uiState.value.lines.firstOrNull {
-                it.recipeId == recipeId && it.varietyId == varietyId
-            }
-            if (existing != null) {
-                dao.upsertLine(existing.copy(stemsPerUnit = existing.stemsPerUnit + stemsPerUnit).toEntity())
-            } else {
-                dao.upsertLine(
-                    RecipeStemLineEntity(
-                        recipeId = recipeId,
-                        varietyId = varietyId,
-                        stemsPerUnit = stemsPerUnit,
-                    ),
-                )
+            db.withTransaction {
+                val existing = dao.findLine(recipeId, varietyId)
+                if (existing != null) {
+                    dao.upsertLine(existing.copy(stemsPerUnit = existing.stemsPerUnit + stemsPerUnit))
+                } else {
+                    dao.upsertLine(
+                        RecipeStemLineEntity(
+                            recipeId = recipeId,
+                            varietyId = varietyId,
+                            stemsPerUnit = stemsPerUnit,
+                        ),
+                    )
+                }
             }
         }
     }
@@ -559,15 +582,24 @@ class StemLedgerViewModel @JvmOverloads constructor(
             }
             val parsed = BackupJsonManager.parseBackup(bytes)
             parsed.onSuccess { bundle ->
-                bundle.events.forEach { dao.upsertEvent(it.toEntity()) }
-                bundle.varieties.forEach { dao.upsertVariety(it.toEntity()) }
-                bundle.recipes.forEach { dao.upsertRecipe(it.toEntity()) }
-                bundle.lines.forEach { dao.upsertLine(it.toEntity()) }
-                _sideEffects.emit(
-                    StudioSideEffect.ShowMessage(
-                        "Restored ${bundle.events.size} events and ${bundle.recipes.size} recipes.",
-                    ),
-                )
+                runCatching {
+                    db.withTransaction {
+                        bundle.events.forEach { dao.upsertEvent(it.toEntity()) }
+                        bundle.varieties.forEach { dao.upsertVariety(it.toEntity()) }
+                        bundle.recipes.forEach { dao.upsertRecipe(it.toEntity()) }
+                        bundle.lines.forEach { dao.upsertLine(it.toEntity()) }
+                    }
+                }.onSuccess {
+                    _sideEffects.emit(
+                        StudioSideEffect.ShowMessage(
+                            "Restored ${bundle.events.size} events and ${bundle.recipes.size} recipes.",
+                        ),
+                    )
+                }.onFailure { err ->
+                    _sideEffects.emit(
+                        StudioSideEffect.ShowMessage(err.localizedMessage ?: "Failed to restore backup."),
+                    )
+                }
             }.onFailure { err ->
                 _sideEffects.emit(StudioSideEffect.ShowMessage(err.localizedMessage ?: "Invalid backup JSON."))
             }
@@ -584,6 +616,7 @@ class StemLedgerViewModel @JvmOverloads constructor(
 
     fun setShowPaywallSheet(show: Boolean) {
         paywallSheetFlow.value = show
+        savedStateHandle[KEY_SHOW_PAYWALL] = show
     }
 
     fun launchBillingPurchase(activity: Activity, productId: String) {
@@ -634,4 +667,12 @@ class StemLedgerViewModel @JvmOverloads constructor(
         val priceHistory: List<PriceHistoryEntity>,
         val isSeeded: Boolean,
     )
+
+    companion object {
+        private const val KEY_ACTIVE_TAB = "active_tab"
+        private const val KEY_SELECTED_VARIETY_ID = "selected_variety_id"
+        private const val KEY_COOLER_UNPACKED_ONLY = "cooler_unpacked_only"
+        private const val KEY_SHOW_PAYWALL = "show_paywall"
+        private const val KEY_SHOW_NEW_RECIPE = "show_new_recipe"
+    }
 }

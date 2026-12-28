@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.withTransaction
 import com.northfield.stemledger.domain.StemColorTone
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -41,27 +42,33 @@ abstract class StemLedgerDatabase : RoomDatabase() {
 
 object StarterStudioSeeder {
 
-    suspend fun seedIfEmpty(dao: StemLedgerDao): Long = withContext(Dispatchers.IO) {
+    suspend fun seedIfEmpty(db: StemLedgerDatabase): Long = withContext(Dispatchers.IO) {
+        val dao = db.dao()
         if (dao.countEvents() > 0) {
             return@withContext dao.getAllEvents().firstOrNull()?.id ?: 1L
         }
 
-        val eventId = dao.upsertEvent(
-            EventEntity(
-                name = "Sutton Estate Autumn Wedding",
-                clientName = "Clara & Henrik Sutton",
-                eventDateLabel = "Oct 18",
-                wasteShrinkagePct = 10.0,
-                floralMarkupMultiplier = 3.5,
-                hardgoodsMarkupMultiplier = 2.0,
-                laborPct = 25.0,
-                strikeFee = 275.0,
-            ),
-        )
-        val varietyIds = seedVarieties(dao)
-        seedRecipesAndLines(dao, eventId, varietyIds)
-        seedPriceHistory(dao)
-        eventId
+        db.withTransaction {
+            if (dao.countEvents() > 0) {
+                return@withTransaction dao.getAllEvents().firstOrNull()?.id ?: 1L
+            }
+            val eventId = dao.upsertEvent(
+                EventEntity(
+                    name = "Sutton Estate Autumn Wedding",
+                    clientName = "Clara & Henrik Sutton",
+                    eventDateLabel = "Oct 18",
+                    wasteShrinkagePct = 10.0,
+                    floralMarkupMultiplier = 3.5,
+                    hardgoodsMarkupMultiplier = 2.0,
+                    laborPct = 25.0,
+                    strikeFee = 275.0,
+                ),
+            )
+            val varietyIds = seedVarieties(dao)
+            seedRecipesAndLines(dao, eventId, varietyIds)
+            seedPriceHistory(dao)
+            eventId
+        }
     }
 
     private suspend fun seedVarieties(dao: StemLedgerDao): SeedVarietyIds {
